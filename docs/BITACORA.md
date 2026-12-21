@@ -8,3 +8,4 @@
   - deshacer el voto, compartir, «Cómo se juega», accesibilidad y un solo HTML con PWA;
   - prueba corta en el archivo armado: el modo En orden con contexto, deshacer, una Clasificatoria hasta el
     final, 0 errores y sin desborde a 412 px.
+- 2026-12-21 · Se trajo el prompt de sesión actualizado desde unonexus (`docs/PROMPT-SESION.md`, § 0: el repositorio y «si lo dice pierde puntos»). ✅
