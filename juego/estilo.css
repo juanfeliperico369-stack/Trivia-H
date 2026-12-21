@@ -73,3 +73,12 @@ input[type=text]{flex:1;width:100%;min-height:46px;border:2px solid var(--tinta)
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .campo.cero{margin:0}
+/* F2 · cartas especiales: tinta índigo con la puntada en ocre */
+.carta.especial{--c:var(--tinta);background:var(--tinta);color:var(--lino)}
+.carta.especial::after{border-color:var(--ocre)}
+.carta.especial .tipo{background:var(--ocre)}
+.carta.especial .ilu{background:rgba(255,255,255,.1)}
+.carta.especial svg{stroke:var(--lino)}.carta.especial svg .r{fill:var(--lino)}
+.cartas .carta:nth-child(4){animation-delay:.24s}
+.esp-txt{max-width:540px;margin:4px auto 10px;padding:10px 14px;border-left:4px solid var(--ocre);background:rgba(201,143,31,.14);border-radius:0 10px 10px 0;text-align:left;font:.98rem/1.4 system-ui,sans-serif}
+.chips.centro{justify-content:center}

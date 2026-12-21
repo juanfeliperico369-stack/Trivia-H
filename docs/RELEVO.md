@@ -1,7 +1,9 @@
 # Relevo y prompt de HILVANA (nombre provisional) · Cartas para Historias
 
-> Estado (21‑dic‑2026): versión 1.0.0 con la F1 casi completa. Lo que sigue: la APK, la activación de Pages por el
-> titular y la F2, con su estado en `docs/PLAN-FASES.md`. Construir: `node tools/build.js`.
+> Estado (21‑dic‑2026, noche): versión **1.1.0**. F1 completa (falta solo que el titular active Pages) y la F2 con
+> las cartas especiales y los retos. Lo que sigue, en orden: la partida guiada, los mazos temáticos (F2) y la APK 1.1.0
+> con una etiqueta `v1.1.0` (la firma la CI). Estados en `docs/PLAN-FASES.md`. Construir: `node tools/build.js`.
+> Bot: `node tools/bot.js 200` (Playwright; si no lo encuentra, `NODE_PATH=$(npm root -g)`).
 > APK: `bash tools/apk.sh`, con `ANDROID_BT`, `ANDROID_JAR`, `HILVANA_KS` y `HILVANA_KS_PASS`. La llave la tiene el titular.
 > Huella SHA‑256 del certificado: `3fe1e023d5d73e2d29383053eee41044567ee2079971c494b137298e4641d213`.
 > Ninguna IA genera otra llave sin que el titular lo pida.

@@ -31,8 +31,10 @@ atrás a pulir cuando haga falta.
 
 | Pedido | Estado |
 |---|---|
-| Cartas especiales: Giro inesperado, Flashback, Narrador mentiroso y Comodín (cada una se puede apagar) | 💡 |
-| Retos de propósito: «tu historia debe terminar bien», «sin decir la palabra…» | 💡 |
+| Cartas especiales: Giro inesperado, Flashback, Narrador mentiroso y Comodín (cada una se puede apagar), v1.1.0 | ✅ Salen en 1 de cada 4 turnos, nunca dos seguidas; cumplirla suma +1; el Comodín cambia una carta. El bot: 200 partidas por modo, de −6 % a +1 % de turnos (meta ≤ 20 %) |
+| Retos de propósito: «tu historia debe terminar bien», «sin decir la palabra…» | ✅ Como la carta especial «Reto», con 20 retos (`contenido.js`) |
+| Bot de partidas (`node tools/bot.js 200`): cada modo con y sin especiales, desborde a 360 y 412 px y errores de consola | ✅ |
+| La partida guiada (primer turno explicado en pantalla) | ⏳ |
 | Mazos temáticos: Colombia, terror, ciencia ficción, escuela y familia | 💡 |
 
 ## F3 · En grupo y producto

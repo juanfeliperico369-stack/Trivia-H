@@ -12,8 +12,9 @@ description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivi
 | `juego/iconos.js` | `window.HILVANA_ICONOS`: un SVG de línea por cada nombre de carta (viewBox 64; `.r` = relleno) |
 | `juego/app.js` | Pantallas, modos, contexto, reloj, votos, deshacer, vidas, compartir y fin (`VERSION`) |
 | `tools/apk.sh` + `android/` | La APK sin Gradle; el puente `AndroidApp.compartir` y `HilvanaAtras()` para el botón atrás |
+| `tools/bot.js` | El bot: `node tools/bot.js 200` juega cada modo con y sin cartas especiales (Playwright) |
 | `tools/build.js` | `dist/web` (PWA de un archivo con CSP por hash) y `dist/HILVANA-<v>.html` |
-| `juego/contenido.js` | `window.HISTORIAS`: `cartas` ([tipo, emoji, nombre]) y `propositos` |
+| `juego/contenido.js` | `window.HISTORIAS`: `cartas` ([tipo, emoji, nombre]), `propositos` y `retos` (F2). Las cartas especiales están en `ESP` de `app.js` y su dibujo en `iconos.js` |
 | `docs/DISENO.md` | Diseño |
 | `docs/PLAN-FASES.md` | Plan con estados |
 | `docs/RELEVO.md` | Prompt del relevo |

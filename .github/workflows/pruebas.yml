@@ -16,5 +16,5 @@ jobs:
           persist-credentials: false
       - run: node --check juego/app.js && node --check juego/iconos.js && node --check juego/contenido.js
       - run: |
-          node -e "global.window={};require('./juego/iconos.js');require('./juego/contenido.js');const f=window.HISTORIAS.cartas.filter(c=>!window.HILVANA_ICONOS[c[2]]);if(f.length)throw new Error('Cartas sin dibujo: '+f.map(c=>c[2]))"
+          node -e "global.window={};require('./juego/iconos.js');require('./juego/contenido.js');const f=window.HISTORIAS.cartas.filter(c=>!window.HILVANA_ICONOS[c[2]]);if(f.length)throw new Error('Cartas sin dibujo: '+f.map(c=>c[2]));const e=["Giro inesperado","Flashback","Narrador mentiroso","Comodín","Reto"].filter(n=>!window.HILVANA_ICONOS[n]);if(e.length||!(window.HISTORIAS.retos||[]).length)throw new Error("Especiales sin dibujo o sin retos: "+e)"
       - run: node tools/build.js
