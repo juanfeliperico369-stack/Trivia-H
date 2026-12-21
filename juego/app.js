@@ -3,8 +3,8 @@
  * Sin internet y sin datos personales: la configuración se guarda solo en este dispositivo. */
 (function () {
   'use strict';
-  const VERSION = '1.0.0';
-  const H = window.HISTORIAS, ICO = window.HILVANA_ICONOS || {};
+  const VERSION = '1.1.0';
+  const H = window.HISTORIAS, ICO = window.HILVANA_ICONOS || {}, E = window.HILVANA_ESP || null;
   const $ = s => document.querySelector(s), app = () => $('#app');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const limpiar = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 16);
@@ -17,12 +17,13 @@
   };
   const CONTEXTOS = { azar: 'Propósito al azar', grupo: 'El grupo lo escribe', ambos: 'Los dos' };
   const CLAVE = 'hilvana.v1';
-  let CFG = { modo: 'clasico', tiempo: 60, meta: 10, contexto: 'azar', jugadores: ['Jugador 1', 'Jugador 2', 'Jugador 3'] };
+  let CFG = { modo: 'clasico', tiempo: 60, meta: 10, contexto: 'azar', jugadores: ['Jugador 1', 'Jugador 2', 'Jugador 3'], esp: E ? E.validar() : [] };
   try { // configuración guardada (validada)
     const g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
     if (g && MODOS[g.modo]) {
       CFG.modo = g.modo; CFG.tiempo = MODOS[g.modo].tiempos.indexOf(+g.tiempo) >= 0 ? +g.tiempo : MODOS[g.modo].t;
       CFG.meta = [5, 10, 15].indexOf(+g.meta) >= 0 ? +g.meta : 10; CFG.contexto = CONTEXTOS[g.contexto] ? g.contexto : 'azar';
+      if (E && g.esp) CFG.esp = E.validar(g.esp);
       if (Array.isArray(g.jugadores) && g.jugadores.length >= 2) CFG.jugadores = g.jugadores.slice(0, 10).map(n => limpiar(n) || 'Jugador');
     }
   } catch (e) {}
@@ -47,6 +48,21 @@
   const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="34" height="46" rx="5" fill="#fffcf4" stroke="#1f2a4a" stroke-width="3" transform="rotate(-8 23 33)"/><rect x="22" y="8" width="34" height="46" rx="5" fill="#fffcf4" stroke="#1f2a4a" stroke-width="3" transform="rotate(7 39 31)"/><path d="M14 46c8-14 14 6 22-8s12-4 18-18" fill="none" stroke="#b8322a" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/><path d="M50 12l8-6" stroke="#1f2a4a" stroke-width="3" stroke-linecap="round"/><circle cx="51" cy="11" r="1.6" fill="#1f2a4a"/></svg>';
   const activos = () => S.jug.filter(j => !j.fuera);
   const papel = () => '<div class="papel">' + esc(S.prop) + (S.ctx ? '<span class="ctx">Contexto del grupo: ' + esc(S.ctx) + '</span>' : '') + '</div>';
+  // F2: la carta especial o el reto del turno (juego/especiales.js)
+  const espDe = () => E && S.esp ? E.CARTAS[S.esp] : null;
+  const bonus = () => (espDe() || S.reto) ? 1 : 0;
+  function especial() {
+    const c = espDe();
+    if (c) return '<div class="esp"><svg viewBox="0 0 64 64" aria-hidden="true">' + c.ico + '</svg><div><b>' + esc(c.n) + ' · +1 extra</b>' + esc(S.M.cadena ? c.dc : c.d) + '</div></div>';
+    if (S.reto) return '<div class="esp reto"><svg viewBox="0 0 64 64" aria-hidden="true">' + E.ICO_RETO + '</svg><div><b>Reto · +1 extra</b>' + esc(S.reto) + '</div></div>';
+    return '';
+  }
+  function cambiar(i) {
+    const c = espDe();
+    if (!c || !c.comodin || S.cambio || !S.mias[i]) return;
+    S.mias[i] = sacar(S.M.cadena ? null : S.mias[i][0]); S.cambio = true;
+    pitido(740, 0.08); aviso('Carta cambiada'); pintarVer();
+  }
   // ---------- pantallas ----------
   function inicio() {
     clearInterval(reloj); salirPend = false; enInicio = true;
@@ -58,6 +74,7 @@
       '<span class="campo">De qué trata la historia</span><div class="chips">' + Object.keys(CONTEXTOS).map(k => '<button class="chip' + (CFG.contexto === k ? ' on' : '') + '" data-a="contexto" data-v="' + k + '" aria-pressed="' + (CFG.contexto === k) + '">' + CONTEXTOS[k] + '</button>').join('') + '</div>' +
       '<span class="campo">Tiempo por turno</span><div class="chips">' + M.tiempos.map(t => '<button class="chip' + (CFG.tiempo === t ? ' on' : '') + '" data-a="tiempo" data-v="' + t + '" aria-pressed="' + (CFG.tiempo === t) + '">' + t + ' s</button>').join('') + '</div>' +
       (M.vidas ? '' : '<span class="campo">Gana quien llegue a</span><div class="chips">' + [5, 10, 15].map(m => '<button class="chip' + (CFG.meta === m ? ' on' : '') + '" data-a="meta" data-v="' + m + '" aria-pressed="' + (CFG.meta === m) + '">' + m + ' puntos</button>').join('') + '</div>') +
+      (E ? '<span class="campo">Cartas especiales' + (CFG.modo === 'rapido' ? ' (no salen en Rápido)' : '') + '</span><div class="chips">' + Object.keys(E.OPCIONES).map(k => '<button class="chip' + (CFG.esp.indexOf(k) >= 0 ? ' on' : '') + '" data-a="esp" data-v="' + k + '" aria-pressed="' + (CFG.esp.indexOf(k) >= 0) + '">' + E.OPCIONES[k] + '</button>').join('') + '</div>' : '') +
       '<span class="campo">Jugadores (' + CFG.jugadores.length + ' de 2 a 10)</span>' +
       CFG.jugadores.map((n, i) => '<div class="fila"><input type="text" data-i="' + i + '" value="' + esc(n) + '" maxlength="16" aria-label="Nombre del jugador ' + (i + 1) + '" autocomplete="off"><button class="mini" data-a="quitar" data-i="' + i + '" aria-label="Quitar"' + (CFG.jugadores.length <= 2 ? ' disabled' : '') + '>✕</button></div>').join('') +
       '<button class="btn sec" data-a="mas"' + (CFG.jugadores.length >= 10 ? ' disabled' : '') + '>+ Agregar jugador</button>' +
@@ -70,6 +87,7 @@
       '<li><b>El propósito.</b> Un papelito dice de qué trata la historia: un misterio, un comercial, una leyenda… El grupo también puede poner su propio contexto.</li>' +
       '<li><b>Tus cartas.</b> Te salen personajes, objetos y lugares. Mira las tuyas sin que los demás vean.</li>' +
       '<li><b>¡A contar!</b> Corre el reloj. Tu historia debe usar tus cartas y tener lógica con el propósito y con lo que ya se contó.</li>' +
+      '<li><b>Especiales.</b> A veces sale una carta especial (giro, flashback, mentira o comodín) o un reto. Si lo cumples, +1 extra. Se apagan en el inicio.</li>' +
       '<li><b>El grupo decide.</b> ¿Fue verosímil y usó las cartas? Sí suma, a medias suma poco, no resta. Si alguien se equivocó al votar, se deshace.</li></ol>' +
       '<p class="nota"><b>Regla de oro:</b> si no tiene lógica con el propósito o con lo que ya se contó, no vale. Nada de ideas al azar solo por completar.</p>' +
       '<div class="cartas peq">' + [H.cartas[0], H.cartas[17], H.cartas[34]].map(c => carta(c)).join('') + '</div>' +
@@ -112,11 +130,17 @@
       (S.prev ? '<button class="btn sec" data-a="deshacer">Deshacer el último voto</button>' : '') + '</div>';
   }
   function ver() {
-    const j = S.jug[S.turno];
     S.mias = S.M.cadena ? [sacar()] : barajar([sacar('personaje'), sacar('objeto'), sacar('lugar')]);
+    const t = E ? E.tirar(CFG.esp, S.modo) : { esp: null, reto: null };
+    S.esp = t.esp; S.reto = t.reto; S.cambio = false;
     pitido(520, 0.08);
+    if (S.esp) setTimeout(() => pitido(990, 0.1), 120);
+    pintarVer();
+  }
+  function pintarVer() {
+    const j = S.jug[S.turno], c = espDe(), cambia = c && c.comodin && !S.cambio;
     app().innerHTML = '<div class="pag centro"><p class="campo">Cartas de ' + esc(j.nombre) + '</p><div class="cartas">' +
-      S.mias.map((c, i) => carta(c, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div>' +
+      S.mias.map((x, i) => cambia ? '<button class="toca" data-a="cambiar" data-i="' + i + '" aria-label="Cambiar ' + esc(x[2]) + '">' + carta(x, S.modo === 'orden' ? i + 1 : 0) + '</button>' : carta(x, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div>' + especial() +
       '<p class="nota">' + (S.M.cadena ? (S.hilo.length ? 'Continúa la historia con tu carta. Que tenga lógica con lo que ya se contó y con el propósito.' : 'Empieza la historia con tu carta y el propósito.') : S.modo === 'orden' ? 'Usa las 3 cartas en este orden: 1, 2 y 3.' : 'Usa las 3 cartas en una historia verosímil.') + '</p>' +
       papel() + '<button class="btn hilo" data-a="contar">¡A contar! · ' + S.t + ' s</button></div>';
   }
@@ -125,7 +149,7 @@
     const pinta = () => { const r = $('#reloj'); if (!r) return; r.querySelector('span').textContent = quedan; r.style.setProperty('--p', (quedan / S.t * 100) + '%'); r.classList.toggle('urge', quedan <= 3); };
     app().innerHTML = '<div class="pag centro"><div class="cartas peq">' + S.mias.map((c, i) => carta(c, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div>' +
       '<div id="reloj" class="reloj" role="timer" aria-live="off"><span>' + quedan + '</span></div><p class="sr" aria-live="assertive" id="sr"></p>' +
-      papel() + '<button class="btn musgo" data-a="termine">Terminé</button></div>';
+      especial() + papel() + '<button class="btn musgo" data-a="termine">Terminé</button></div>';
     pinta(); pitido(660, 0.12);
     reloj = setInterval(() => {
       quedan--; pinta();
@@ -141,18 +165,21 @@
     app().innerHTML = '<div class="pag centro"><h2>' + (agotado ? '¡Tiempo!' : esc(j.nombre) + ' terminó') + '</h2>' +
       '<p class="lema">El grupo decide: ¿la historia fue verosímil y usó ' + (S.M.cadena ? 'su carta' : 'sus cartas') + '?</p>' +
       '<div class="cartas peq">' + S.mias.map(c => carta(c)).join('') + '</div>' +
-      '<button class="btn musgo" data-a="voto" data-v="si">Sí, ¡bien hilada! · +' + puntosSi() + '</button>' +
+      especial() +
+      (espDe() && espDe().mentira
+        ? '<button class="btn musgo" data-a="voto" data-v="si" data-x="1">Sí, y nadie halló la mentira · +' + (puntosSi() + 1) + '</button><button class="btn musgo" data-a="voto" data-v="si">Sí, pero la descubrieron · +' + puntosSi() + '</button>'
+        : '<button class="btn musgo" data-a="voto" data-v="si"' + (bonus() ? ' data-x="1"' : '') + '>Sí, ¡bien hilada! · +' + (puntosSi() + bonus()) + '</button>') +
       (S.M.cadena ? '' : '<button class="btn ocre" data-a="voto" data-v="medio">A medias · +1</button>') +
       '<button class="btn hilo" data-a="voto" data-v="no">' + (agotado ? 'No alcanzó a decir nada' : 'No, sin lógica') + ' · ' + (S.M.vidas ? '−1 vida' : '−1') + '</button></div>';
   }
   const puntosSi = () => S.M.cadena ? 1 : (S.modo === 'orden' ? 3 : 2);
-  function voto(v) {
+  function voto(v, x) {
     const j = S.jug[S.turno];
-    S.prev = JSON.stringify({ jug: S.jug, turno: S.turno, hilo: S.hilo, historias: S.historias, prop: S.prop, mias: S.mias });
-    if (v === 'si') j.pts += puntosSi();
+    S.prev = JSON.stringify({ jug: S.jug, turno: S.turno, hilo: S.hilo, historias: S.historias, prop: S.prop, mias: S.mias, esp: S.esp, reto: S.reto, cambio: S.cambio });
+    if (v === 'si') j.pts += puntosSi() + (x ? 1 : 0);
     else if (v === 'medio') j.pts += 1;
     else { j.pts -= 1; if (S.M.vidas) { j.vidas--; if (j.vidas <= 0) { j.fuera = true; aviso(j.nombre + ' queda fuera'); } } }
-    if (S.M.cadena) { if (v === 'si') S.hilo.push({ c: S.mias[0], j: j.nombre }); }
+    if (S.M.cadena) { if (v === 'si') S.hilo[S.esp === 'flashback' ? 'unshift' : 'push']({ c: S.mias[0], j: j.nombre }); }
     else S.historias.push({ j: j.nombre, prop: S.prop, cartas: S.mias.map(c => c[2]), v });
     const vivos = activos();
     if (S.M.vidas ? vivos.length <= 1 : S.jug.some(x => x.pts >= S.meta)) return final();
@@ -202,7 +229,9 @@
     mas: () => { if (CFG.jugadores.length < 10) CFG.jugadores.push('Jugador ' + (CFG.jugadores.length + 1)); guardar(); inicio(); },
     quitar: b => { if (CFG.jugadores.length > 2) CFG.jugadores.splice(+b.dataset.i, 1); guardar(); inicio(); },
     empezar, como, inicio, ver, contar, ctxListo, deshacer, compartir,
-    termine: () => votar(false), voto: b => voto(b.dataset.v),
+    termine: () => votar(false), voto: b => voto(b.dataset.v, b.dataset.x === '1'),
+    cambiar: b => cambiar(+b.dataset.i),
+    esp: b => { const k = b.dataset.v, i = CFG.esp.indexOf(k); if (i >= 0) CFG.esp.splice(i, 1); else CFG.esp.push(k); guardar(); inicio(); },
     nuevoProp: () => { S.prop = proposito(); cubierta(); },
     salir: b => { if (!salirPend) { salirPend = true; b.textContent = '¿Seguro? Toca otra vez'; return; } S = null; inicio(); }
   };

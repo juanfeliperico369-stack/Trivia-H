@@ -13,6 +13,7 @@ description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivi
 | `juego/app.js` | Pantallas, modos, contexto, reloj, votos, deshacer, vidas, compartir y fin (`VERSION`) |
 | `tools/apk.sh` + `android/` | La APK sin Gradle; el puente `AndroidApp.compartir` y `HilvanaAtras()` para el botón atrás |
 | `tools/build.js` | `dist/web` (PWA de un archivo con CSP por hash) y `dist/HILVANA-<v>.html` |
+| `juego/especiales.js` | `window.HILVANA_ESP` (F2): las 4 cartas especiales, 20 retos, `tirar(activas, modo)` y `validar()`; se apagan con `CFG.esp` |
 | `juego/contenido.js` | `window.HISTORIAS`: `cartas` ([tipo, emoji, nombre]) y `propositos` |
 | `docs/DISENO.md` | Diseño |
 | `docs/PLAN-FASES.md` | Plan con estados |
@@ -25,7 +26,7 @@ description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivi
 2. **Idioma:** español de Colombia, para todo público, sin datos personales.
 3. **Una carta nueva necesita su dibujo** en `iconos.js` con el mismo nombre; si no lo tiene, se ve el emoji de
    respaldo.
-4. **Pruebas:** comprueba la sintaxis (`node --check juego/app.js juego/contenido.js`) y juega una partida corta de
+4. **Pruebas:** comprueba la sintaxis (`node --check juego/app.js juego/contenido.js juego/especiales.js`) y juega una partida corta de
    cada modo que toques. Las pruebas largas solo cuando el autor las pida.
 5. **Al cerrar:** marca los estados en `docs/PLAN-FASES.md`, deja una entrada corta en la bitácora y actualiza
    `docs/RELEVO.md`.

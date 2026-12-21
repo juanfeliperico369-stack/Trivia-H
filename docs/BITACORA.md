@@ -10,3 +10,4 @@
   - prueba corta en el archivo armado: el modo En orden con contexto, deshacer, una Clasificatoria hasta el
     final, 0 errores y sin desborde a 412 px.
 - 2026-12-21 · Se trajo el prompt de sesión actualizado desde unonexus (`docs/PROMPT-SESION.md`, § 0: el repositorio y «si lo dice pierde puntos»). ✅
+- 2026-12-21 · **1.1.0 (F2):** cartas especiales y retos (`juego/especiales.js`, se apagan en el inicio, +1 extra, no salen en Rápido); coordinación entre IA en `docs/COORDINACION.md`; integrada la skill compartida `like-music-desarrollo`. Prueba de humo: 4 modos hasta el final, sin errores ni desbordes a 360 px. ✅
