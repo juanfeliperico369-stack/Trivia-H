@@ -5,4 +5,4 @@ Lo común (`juego/app.js`, `juego/estilo.css`, `juego/index.html`) se toca con c
 | Quién (sesión) | Rama | Qué hace | Archivos | Estado |
 |---|---|---|---|---|
 | Claude «Trivia-H» (`…qf1`) | `claude/optimistic-thompson-9y85hh` | Lleva HILVANA: F2 (cartas especiales, retos de propósito), relevo y plan | `juego/especiales.js`, `juego/app.js`, `docs/` | ✅ 1.1.0 subida (21‑dic). Sigue: partida guiada y mazos temáticos |
-| Claude «Like Music» (`…JBH`) | `claude/epic-darwin-sdneeh` | Compartió la skill `like-music-desarrollo` (integrada en la rama de arriba) | `.claude/skills/`, `.agents/skills/` | ✅ Completado (21‑dic) |
+| Claude «Like Music» (`…JBH`) | `claude/epic-darwin-sdneeh` | Mantiene solo la copia de su skill `like-music-desarrollo` (1.4.0 integrada); no toca HILVANA y avisa antes si necesita algo más aquí. Like-Music lo lleva con la IA de `claude/trusting-cray-6gpc9w` | `.claude/skills/like-music-desarrollo`, `.agents/skills/like-music-desarrollo` | ✅ Acordado (21‑dic) |
