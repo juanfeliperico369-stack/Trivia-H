@@ -7,8 +7,11 @@ description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivi
 ## Mapa
 | Archivo | Qué es |
 |---|---|
-| `juego/index.html` | Estilos y CSP |
-| `juego/app.js` | Pantallas, modos, reloj, votos, vidas y fin |
+| `juego/index.html` | La página de desarrollo (carga los archivos por separado) |
+| `juego/estilo.css` | La identidad: lino, índigo, hilo rojo y la puntada |
+| `juego/iconos.js` | `window.HILVANA_ICONOS`: un SVG de línea por cada nombre de carta (viewBox 64; `.r` = relleno) |
+| `juego/app.js` | Pantallas, modos, contexto, reloj, votos, deshacer, vidas, compartir y fin (`VERSION`) |
+| `tools/build.js` | `dist/web` (PWA de un archivo con CSP por hash) y `dist/HILVANA-<v>.html` |
 | `juego/contenido.js` | `window.HISTORIAS`: `cartas` ([tipo, emoji, nombre]) y `propositos` |
 | `docs/DISENO.md` | Diseño |
 | `docs/PLAN-FASES.md` | Plan con estados |
@@ -19,8 +22,10 @@ description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivi
 1. **Formato:** un solo HTML al final, sin internet y sin librerías; el texto que escriben los jugadores se escapa
    (`esc`) y se limita (`limpiar`).
 2. **Idioma:** español de Colombia, para todo público, sin datos personales.
-3. **Pruebas:** comprueba la sintaxis (`node --check juego/app.js juego/contenido.js`) y juega una partida corta de
+3. **Una carta nueva necesita su dibujo** en `iconos.js` con el mismo nombre; si no lo tiene, se ve el emoji de
+   respaldo.
+4. **Pruebas:** comprueba la sintaxis (`node --check juego/app.js juego/contenido.js`) y juega una partida corta de
    cada modo que toques. Las pruebas largas solo cuando el autor las pida.
-4. **Al cerrar:** marca los estados en `docs/PLAN-FASES.md`, deja una entrada corta en la bitácora y actualiza
+5. **Al cerrar:** marca los estados en `docs/PLAN-FASES.md`, deja una entrada corta en la bitácora y actualiza
    `docs/RELEVO.md`.
-5. **Inspiración, no copia:** de juegos parecidos se toman solo mecánicas.
+6. **Inspiración, no copia:** de juegos parecidos se toman solo mecánicas.
