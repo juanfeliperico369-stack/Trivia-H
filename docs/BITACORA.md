@@ -6,6 +6,7 @@
 - **2026‑12‑21 · versión 1.0.0, F1 casi completa** (solo falta la APK):
   - 50 ilustraciones propias, nueva identidad (lino, índigo e hilo) y el contexto del grupo;
   - deshacer el voto, compartir, «Cómo se juega», accesibilidad y un solo HTML con PWA;
+  - APK 1.0.0 con su llave nueva (huella `3fe1e023…4641d213`), `tools/apk.sh` y la CI;
   - prueba corta en el archivo armado: el modo En orden con contexto, deshacer, una Clasificatoria hasta el
     final, 0 errores y sin desborde a 412 px.
 - 2026-12-21 · Se trajo el prompt de sesión actualizado desde unonexus (`docs/PROMPT-SESION.md`, § 0: el repositorio y «si lo dice pierde puntos»). ✅

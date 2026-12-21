@@ -27,7 +27,7 @@
     }
   } catch (e) {}
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(CFG)); } catch (e) {} };
-  let S = null, reloj = 0, ctx = null, salirPend = false;
+  let S = null, reloj = 0, ctx = null, salirPend = false, enInicio = true;
   const barajar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function sacar(tipo) {
     if (!S.mazo.length) S.mazo = barajar(H.cartas.slice());
@@ -49,7 +49,7 @@
   const papel = () => '<div class="papel">' + esc(S.prop) + (S.ctx ? '<span class="ctx">Contexto del grupo: ' + esc(S.ctx) + '</span>' : '') + '</div>';
   // ---------- pantallas ----------
   function inicio() {
-    clearInterval(reloj); salirPend = false;
+    clearInterval(reloj); salirPend = false; enInicio = true;
     const M = MODOS[CFG.modo];
     app().innerHTML = '<div class="pag"><div class="marca">' + LOGO + '<h1>HILVANA<small>Cartas para historias</small></h1></div>' +
       '<p class="lema">Inventa rápido. Que tenga lógica.</p><hr class="puntada">' +
@@ -65,6 +65,7 @@
       '<p class="creditos">Un juego de <b>OneZero</b> por <b>Infinite Tree</b> · v' + VERSION + '</p></div>';
   }
   function como() {
+    enInicio = false;
     app().innerHTML = '<div class="pag"><h2>Cómo se juega</h2><ol class="pasos">' +
       '<li><b>El propósito.</b> Un papelito dice de qué trata la historia: un misterio, un comercial, una leyenda… El grupo también puede poner su propio contexto.</li>' +
       '<li><b>Tus cartas.</b> Te salen personajes, objetos y lugares. Mira las tuyas sin que los demás vean.</li>' +
@@ -75,6 +76,7 @@
       '<button class="btn hilo" data-a="inicio">Entendido</button></div>';
   }
   function empezar() {
+    enInicio = false;
     guardar();
     const M = MODOS[CFG.modo];
     S = { modo: CFG.modo, M, t: CFG.tiempo, meta: CFG.meta, mazo: barajar(H.cartas.slice()), props: barajar(H.propositos.slice()), turno: 0, hilo: [], historias: [], prev: null, ctx: '', prop: '',
@@ -184,6 +186,7 @@
   }
   async function compartir() {
     const t = textoHistoria();
+    if (window.AndroidApp && AndroidApp.compartir) { AndroidApp.compartir(t); return; }
     try { if (navigator.share) { await navigator.share({ title: 'HILVANA', text: t }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(t); aviso('Historia copiada'); } catch (e) { aviso('No se pudo copiar'); }
   }
@@ -206,6 +209,12 @@
   document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && ACC[b.dataset.a]) ACC[b.dataset.a](b); });
   document.addEventListener('input', e => { const t = e.target; if (t.tagName === 'INPUT' && t.dataset.i != null) { CFG.jugadores[+t.dataset.i] = limpiar(t.value); guardar(); } });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'ctx') ctxListo(); });
+  // Botón atrás de Android: en partida pide confirmar la salida; fuera de partida vuelve al inicio
+  window.HilvanaAtras = () => {
+    if (!S) { if (!enInicio) { inicio(); return true; } return false; }
+    const b = $('#bSalir'); if (b) { ACC.salir(b); return true; }
+    return true;
+  };
   window.Historias = { ACC, MODOS, get S() { return S; }, VERSION };
   inicio();
 })();

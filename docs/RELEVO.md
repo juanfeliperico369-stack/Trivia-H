@@ -2,6 +2,9 @@
 
 > Estado (21‑dic‑2026): versión 1.0.0 con la F1 casi completa. Lo que sigue: la APK, la activación de Pages por el
 > titular y la F2, con su estado en `docs/PLAN-FASES.md`. Construir: `node tools/build.js`.
+> APK: `bash tools/apk.sh`, con `ANDROID_BT`, `ANDROID_JAR`, `HILVANA_KS` y `HILVANA_KS_PASS`. La llave la tiene el titular.
+> Huella SHA‑256 del certificado: `3fe1e023d5d73e2d29383053eee41044567ee2079971c494b137298e4641d213`.
+> Ninguna IA genera otra llave sin que el titular lo pida.
 > Cópialo entero en la sesión nueva (Claude, Codex, Gemini u otra IA) que se encargará de este juego.
 > Escrito el 19‑dic‑2026 por el Claude encargado de Nexus Caos. «HILVANA» es un nombre **provisional**:
 > viene de *hilvanar*, unir con puntadas rápidas, que es lo que hace el jugador con sus cartas. El autor decide el final.

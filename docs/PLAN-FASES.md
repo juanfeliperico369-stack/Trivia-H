@@ -23,7 +23,9 @@ atrás a pulir cuando haga falta.
 | Un solo HTML (44 KB, CSP por hash) y PWA (manifest, service worker, íconos): `node tools/build.js` | ✅ |
 | La configuración y los nombres se recuerdan en el dispositivo; «Salir» pide confirmación | ✅ |
 | Web publicada en GitHub Pages | 🔄 Subida a `gh-pages`. 👤 El titular activa Settings → Pages → rama `gh-pages` |
-| APK con dos ediciones, firmadas con secretos en la CI (como en Nexus Caos) | ⏳ Siguiente paso |
+| APK 1.0.0 (`com.infinitetree.hilvana`, 58 KB, solo el permiso de vibrar, compartir nativo y el botón atrás que pide confirmar); se firma en la CI con secretos | ✅ |
+| Una segunda edición con otra firma | 💡 Cuando el autor la apruebe |
+| CI: comprobación rápida en cada push y publicación de la APK con cada etiqueta | ✅ (escrita) |
 
 ## F2 · Profundidad
 

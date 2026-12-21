@@ -11,6 +11,7 @@ description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivi
 | `juego/estilo.css` | La identidad: lino, índigo, hilo rojo y la puntada |
 | `juego/iconos.js` | `window.HILVANA_ICONOS`: un SVG de línea por cada nombre de carta (viewBox 64; `.r` = relleno) |
 | `juego/app.js` | Pantallas, modos, contexto, reloj, votos, deshacer, vidas, compartir y fin (`VERSION`) |
+| `tools/apk.sh` + `android/` | La APK sin Gradle; el puente `AndroidApp.compartir` y `HilvanaAtras()` para el botón atrás |
 | `tools/build.js` | `dist/web` (PWA de un archivo con CSP por hash) y `dist/HILVANA-<v>.html` |
 | `juego/contenido.js` | `window.HISTORIAS`: `cartas` ([tipo, emoji, nombre]) y `propositos` |
 | `docs/DISENO.md` | Diseño |
