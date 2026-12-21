@@ -16,6 +16,9 @@
 - **El repositorio.** HILVANA vive en `juanfeliperico369-stack/Trivia-H` (desde el 20‑dic). El código está en
   `juego/`, y el plan, las reglas y el relevo en `docs/`. Las rutas `ideas/cartas-para-historias/…` de abajo son
   de donde nació, en `unonexus`. Lee primero `docs/REGLAS-DE-TRABAJO.md` y `docs/PLAN-FASES.md`.
+- **El estado de hoy.** HILVANA ya va en la **1.0.0** (identidad propia, 50 ilustraciones, contexto del grupo,
+  deshacer, compartir, un solo HTML y PWA). `docs/RELEVO.md` y `docs/PLAN-FASES.md` mandan sobre el § 2 y el § 3,
+  que cuentan cómo empezó.
 - **«Si lo dice pierde puntos».** El autor escribió que, en el modo rápido, «si lo dice pierde puntos». Se lee como
   **«si no lo dice a tiempo, pierde puntos»**, que es lo que hace el prototipo. Anótalo como pregunta abierta y deja
   el comportamiento en un ajuste.
