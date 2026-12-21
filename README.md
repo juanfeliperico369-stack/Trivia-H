@@ -17,5 +17,6 @@ Es un juego de **OneZero** por **Infinite Tree**, hermano de [Nexus Caos](https:
   - `CLAUDE.md` / `AGENTS.md` / `GEMINI.md`;
   - `docs/REGLAS-DE-TRABAJO.md`;
   - `docs/RELEVO.md`;
-  - `docs/PLAN-FASES.md`.
+  - `docs/PLAN-FASES.md`;
+  - `docs/PROMPT-SESION.md`, el prompt para abrir una sesión nueva con todo el contexto.
 - **Licencia:** todos los derechos reservados (`LICENSE`).
