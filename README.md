@@ -12,7 +12,8 @@ Juega con 50 cartas de personajes, objetos y lugares, 100 propósitos y 5 modos:
 
 Es un juego de **OneZero** por **Infinite Tree**, hermano de [Nexus Caos](https://github.com/juanfeliperico369-stack/unonexus).
 
-- **Jugar:** abre `juego/index.html`. Prototipo en línea: https://juanfeliperico369-stack.github.io/unonexus/historias/
+- **Jugar:** abre `juego/index.html`, o el archivo único `dist/HILVANA-<versión>.html` (`node tools/build.js`).
+  Web: https://juanfeliperico369-stack.github.io/Trivia-H/ (cuando el titular active Pages). Prototipo en línea: https://juanfeliperico369-stack.github.io/unonexus/historias/
 - **Para quien continúe (persona o IA):**
   - `CLAUDE.md` / `AGENTS.md` / `GEMINI.md`;
   - `docs/REGLAS-DE-TRABAJO.md`;

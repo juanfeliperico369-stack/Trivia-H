@@ -10,18 +10,20 @@ atrás a pulir cuando haga falta.
 | Skills compartidas e instrucciones para cada IA (`docs/SKILLS.md`) | ✅ |
 | Los 5 modos del prototipo se juegan de principio a fin (Chromium, 360 px, sin errores) | ✅ |
 
-## F1 · 1.0 profesional (siguiente)
+## F1 · 1.0 profesional (21‑dic‑2026)
 
 | Pedido | Estado |
 |---|---|
-| Identidad gráfica original: cartas ilustradas en SVG propio (no emojis), paleta y tipografía propias, inspiradas en el estilo de Nexus Caos sin copiarlo | ⏳ |
-| El «contexto del grupo»: papelito al azar, escrito por el grupo o los dos | ⏳ |
-| Reloj de 5 a 90 s con un sonido claro y un aviso a los 3 s | 🔄 (existe; falta pulir) |
-| Voto con desempate, deshacer el último voto y el marcador siempre visible | 🔄 |
-| «La historia va así»: el hilo para compartir como texto | 🔄 |
-| Tutorial de 30 s (una partida guiada) | ⏳ |
-| Un solo HTML y PWA (manifest, service worker) | ⏳ |
-| APK con dos ediciones, firmadas con secretos en la CI (como en Nexus Caos) | ⏳ |
+| Identidad gráfica original: 50 ilustraciones de línea propias (`juego/iconos.js`), paleta de lino, tinta índigo e hilo rojo, la puntada como motivo y el logo de aguja e hilo | ✅ |
+| El «contexto del grupo»: propósito al azar, escrito por el grupo o los dos | ✅ |
+| Reloj de 5 a 90 s con un sonido claro y un aviso a los 3 s (pitido, vibración y lector de pantalla) | ✅ |
+| Deshacer el último voto y el marcador siempre visible (el desempate es la regla en mesa: decide quien sigue) | ✅ |
+| «La historia va así» con dibujos; compartir la historia por el menú del celular o copiándola | ✅ |
+| «Cómo se juega» en 4 pasos con la regla de oro (la partida guiada queda para la F2) | ✅ |
+| Un solo HTML (44 KB, CSP por hash) y PWA (manifest, service worker, íconos): `node tools/build.js` | ✅ |
+| La configuración y los nombres se recuerdan en el dispositivo; «Salir» pide confirmación | ✅ |
+| Web publicada en GitHub Pages | 🔄 Subida a `gh-pages`. 👤 El titular activa Settings → Pages → rama `gh-pages` |
+| APK con dos ediciones, firmadas con secretos en la CI (como en Nexus Caos) | ⏳ Siguiente paso |
 
 ## F2 · Profundidad
 
