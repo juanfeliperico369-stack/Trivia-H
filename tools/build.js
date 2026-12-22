@@ -1,6 +1,7 @@
 // HILVANA · construye la versión publicable:
 //   node tools/build.js  →  dist/web/ (un solo index.html con CSP por hash, manifest, service worker e íconos)
 //                            dist/HILVANA-<versión>.html (un solo archivo: doble clic, sin internet)
+//                            dist/web/descargas/ (ese HTML, la APK si está en dist/, sumas y página: tools/descargas.js)
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const R = path.join(__dirname, '..'), J = f => fs.readFileSync(path.join(R, 'juego', f), 'utf8');
@@ -37,4 +38,7 @@ fs.writeFileSync(path.join(W, 'sw.js'), "const C='" + CACHE + "',A=['./','./inde
   "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});\n" +
   "self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});\n");
 fs.writeFileSync(path.join(W, '.nojekyll'), '');
+const DD = path.join(W, 'descargas'); fs.mkdirSync(DD, { recursive: true });
+for (const f of ['HILVANA-' + VERSION + '.html', 'HILVANA-' + VERSION + '.apk']) { const o = path.join(R, 'dist', f); if (fs.existsSync(o)) fs.copyFileSync(o, path.join(DD, f)); }
+require('./descargas.js');
 console.log('HILVANA ' + VERSION + ' → dist/web (' + (fs.statSync(path.join(W, 'index.html')).size / 1024).toFixed(0) + ' KB) y dist/HILVANA-' + VERSION + '.html');

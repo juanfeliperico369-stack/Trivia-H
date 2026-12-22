@@ -1,6 +1,7 @@
 # Relevo y prompt de HILVANA (nombre provisional) · Cartas para Historias
 
 > Estado (22‑dic‑2026): **versión 1.2.0**: cartas especiales y retos (`juego/especiales.js`, F2) y la partida guiada. Web: https://juanfeliperico369-stack.github.io/Trivia-H/ (descargas en `/descargas/`). Hay varias IA a la vez: mira `docs/COORDINACION.md` antes de empezar.
+> **Publicar en `gh-pages`:** `node tools/build.js`, copia `dist/web/` encima (sin borrar `descargas/` viejas) y corre `node tools/descargas.js <gh-pages>/descargas` para rehacer la página y las sumas.
 > Antes (21‑dic): versión 1.0.0 con la F1 casi completa. Lo que sigue: la APK, la activación de Pages por el
 > titular y la F2, con su estado en `docs/PLAN-FASES.md`. Construir: `node tools/build.js`.
 > APK: `bash tools/apk.sh`, con `ANDROID_BT`, `ANDROID_JAR`, `HILVANA_KS` y `HILVANA_KS_PASS`. La llave la tiene el titular.

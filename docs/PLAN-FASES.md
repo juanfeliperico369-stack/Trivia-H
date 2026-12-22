@@ -22,7 +22,8 @@ atrás a pulir cuando haga falta.
 | «Cómo se juega» en 4 pasos con la regla de oro (la partida guiada queda para la F2) | ✅ |
 | Un solo HTML (44 KB, CSP por hash) y PWA (manifest, service worker, íconos): `node tools/build.js` | ✅ |
 | La configuración y los nombres se recuerdan en el dispositivo; «Salir» pide confirmación | ✅ |
-| Web publicada en GitHub Pages | 🔄 Subida a `gh-pages`. 👤 El titular activa Settings → Pages → rama `gh-pages` |
+| Web publicada en GitHub Pages (el titular la activó) | ✅ |
+| Página de descargas (`/descargas/`): `tools/descargas.js` la arma con las sumas SHA‑256; `build.js` la llama | ✅ 22‑dic. 👤/IA: falta subirla a `gh-pages` |
 | APK 1.0.0 (`com.infinitetree.hilvana`, 58 KB, solo el permiso de vibrar, compartir nativo y el botón atrás que pide confirmar); se firma en la CI con secretos | ✅ |
 | Una segunda edición con otra firma | 💡 Cuando el autor la apruebe |
 | CI: comprobación rápida en cada push y publicación de la APK con cada etiqueta | ✅ (escrita) |
