@@ -1,8 +1,8 @@
 # Relevo y prompt de HILVANA (nombre provisional) · Cartas para Historias
 
-> Estado (21‑dic‑2026, noche): versión **1.1.0**. F1 completa (falta solo que el titular active Pages) y la F2 con
-> las cartas especiales y los retos. Lo que sigue, en orden: la partida guiada, los mazos temáticos (F2) y la APK 1.1.0
-> con una etiqueta `v1.1.0` (la firma la CI). Estados en `docs/PLAN-FASES.md`. Construir: `node tools/build.js`.
+> Estado (22‑dic‑2026): versión **1.2.0**. F1 completa con la web activa (https://juanfeliperico369-stack.github.io/Trivia-H/)
+> y la F2 con las cartas especiales, los retos y la partida guiada. Lo que sigue, en orden: los mazos temáticos (F2;
+> cada carta nueva con su dibujo) y unir la rama a `main` por PR. La APK sale de la CI al subir una etiqueta `vX.Y.Z`. Estados en `docs/PLAN-FASES.md`. Construir: `node tools/build.js`.
 > Bot: `node tools/bot.js 200` (Playwright; si no lo encuentra, `NODE_PATH=$(npm root -g)`).
 > APK: `bash tools/apk.sh`, con `ANDROID_BT`, `ANDROID_JAR`, `HILVANA_KS` y `HILVANA_KS_PASS`. La llave la tiene el titular.
 > Huella SHA‑256 del certificado: `3fe1e023d5d73e2d29383053eee41044567ee2079971c494b137298e4641d213`.

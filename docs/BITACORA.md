@@ -14,3 +14,6 @@
   Reto (20 retos), cada una con su dibujo y su interruptor; cumplirla suma +1. Nuevo `tools/bot.js`: 200 partidas
   por modo con y sin especiales, sin errores ni desborde; las especiales no alargan la partida (−6 % a +1 %). ✅
   Falta: la partida guiada, los mazos temáticos y que el titular active Pages.
+- **2026‑12‑22 · versión 1.2.0:** la partida guiada (una nota «Guía» en cada pantalla del primer turno, que se apaga
+  sola al votar y se enciende en la configuración). El bot: 100 partidas por modo, 0 errores, sin desborde. La web
+  1.2.0 subida a `gh-pages`; la APK 1.2.0 se pide a la CI con la etiqueta `v1.2.0` (la firma con la llave del titular). ✅
