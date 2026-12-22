@@ -73,15 +73,17 @@ input[type=text]{flex:1;width:100%;min-height:46px;border:2px solid var(--tinta)
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .campo.cero{margin:0}
-/* F2 · cartas especiales: tinta índigo con la puntada en ocre */
-.carta.especial{--c:var(--tinta);background:var(--tinta);color:var(--lino)}
-.carta.especial::after{border-color:var(--ocre)}
-.carta.especial .tipo{background:var(--ocre)}
-.carta.especial .ilu{background:rgba(255,255,255,.1)}
-.carta.especial svg{stroke:var(--lino)}.carta.especial svg .r{fill:var(--lino)}
-.cartas .carta:nth-child(4){animation-delay:.24s}
-.esp-txt{max-width:540px;margin:4px auto 10px;padding:10px 14px;border-left:4px solid var(--ocre);background:rgba(201,143,31,.14);border-radius:0 10px 10px 0;text-align:left;font:.98rem/1.4 system-ui,sans-serif}
-.chips.centro{justify-content:center}
-/* Partida guiada: una nota de hilo rojo que solo sale en el primer turno */
-.guia{max-width:540px;margin:8px auto;padding:10px 14px;border:2px dashed var(--hilo);border-radius:12px;background:var(--blanco);text-align:left;font:.95rem/1.4 system-ui,sans-serif}
-.guia b{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:8px;background:var(--hilo);color:#fff;font:800 .68rem ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;vertical-align:1px}
+/* F2 · cartas especiales y retos */
+.esp{display:flex;gap:12px;align-items:center;max-width:540px;margin:10px auto;padding:10px 14px;background:var(--tinta);color:var(--lino);border-radius:12px;text-align:left;font:.92rem/1.35 system-ui,sans-serif;box-shadow:0 4px 0 var(--hilo);animation:entra .35s ease-out backwards}
+.esp b{display:block;color:#ffd98a;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.esp svg{flex:0 0 44px;width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.esp svg .r{fill:currentColor;stroke:none}
+.esp.reto{background:var(--musgo);box-shadow:0 4px 0 var(--tinta)}
+.toca{background:none;border:0;padding:0;cursor:pointer;border-radius:14px;outline-offset:4px}
+.toca .carta{animation:tiembla 1.6s ease-in-out infinite}
+@keyframes tiembla{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.toca .carta,.esp{animation:none}}
+/* Partida guiada */
+.guia{position:relative;max-width:540px;margin:10px auto;padding:12px 14px 12px 16px;background:#fff6d8;border:2px solid var(--ocre);border-left-width:8px;border-radius:10px;text-align:left;font:.92rem/1.4 system-ui,sans-serif;color:var(--tinta)}
+.guia b{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ocre);margin-bottom:2px}
+.guia .mini{display:block;margin:8px 0 0 auto;min-height:44px;padding:6px 14px}

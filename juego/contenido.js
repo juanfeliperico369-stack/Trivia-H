@@ -38,13 +38,5 @@ window.HISTORIAS = {
     'Una inundación en la cocina', 'Un día sin internet', 'Un robot aprende a sentir', 'La verdad sobre el ratón Pérez', 'Un viaje a la Luna en bicicleta',
     'Una telenovela en 1 minuto', 'Un cuento de hadas moderno', 'Un apagón en el estadio', 'La primera vez que llovió', 'Un tren que viaja al pasado',
     'Un pueblo donde nadie miente', 'Un mapa que dibuja el futuro', 'Un concurso de mentiras', 'Una despedida feliz', 'La historia que nadie se atrevía a contar', 'Un héroe que llega tarde a todo'
-  ],
-  // F2 · retos para la carta especial «Reto» (sirven para una historia entera o para un turno de la cadena)
-  retos: [
-    'Que termine bien', 'Que termine mal, pero con lógica', 'Sin decir el nombre de tu carta', 'Con un diálogo entre dos personajes',
-    'Que suene como noticiero', 'Que alguien diga «¡no puede ser!»', 'Con la frase «de repente»', 'Sin decir la palabra «entonces»',
-    'Que aparezca un color', 'Que pase de noche', 'Que esté lloviendo', 'Con un sonido hecho con la boca',
-    'Que aparezca un número exacto', 'Como si fuera un secreto, en voz baja', 'Que alguien pida perdón', 'Que aparezca un olor',
-    'Con una rima al final', 'Que alguien llegue tarde', 'Como una carta a la abuela', 'Que todo pase en un solo minuto'
   ]
 };

@@ -10,10 +10,6 @@
   - prueba corta en el archivo armado: el modo En orden con contexto, deshacer, una Clasificatoria hasta el
     final, 0 errores y sin desborde a 412 px.
 - 2026-12-21 · Se trajo el prompt de sesión actualizado desde unonexus (`docs/PROMPT-SESION.md`, § 0: el repositorio y «si lo dice pierde puntos»). ✅
-- **2026‑12‑21 · versión 1.1.0, F2 (cartas especiales):** Giro inesperado, Flashback, Narrador mentiroso, Comodín y
-  Reto (20 retos), cada una con su dibujo y su interruptor; cumplirla suma +1. Nuevo `tools/bot.js`: 200 partidas
-  por modo con y sin especiales, sin errores ni desborde; las especiales no alargan la partida (−6 % a +1 %). ✅
-  Falta: la partida guiada, los mazos temáticos y que el titular active Pages.
-- **2026‑12‑22 · versión 1.2.0:** la partida guiada (una nota «Guía» en cada pantalla del primer turno, que se apaga
-  sola al votar y se enciende en la configuración). El bot: 100 partidas por modo, 0 errores, sin desborde. La web
-  1.2.0 subida a `gh-pages`; la APK 1.2.0 se pide a la CI con la etiqueta `v1.2.0` (la firma con la llave del titular). ✅
+- 2026-12-21 · **1.1.0 (F2):** cartas especiales y retos (`juego/especiales.js`, se apagan en el inicio, +1 extra, no salen en Rápido); coordinación entre IA en `docs/COORDINACION.md`; integrada la skill compartida `like-music-desarrollo`. Prueba de humo: 4 modos hasta el final, sin errores ni desbordes a 360 px. ✅
+- 2026-12-22 · **1.2.0:** la partida guiada (primera ronda con «Paso a paso» en cada pantalla, se apaga sola o con «Entendido», se repite desde «Cómo se juega»). Humo: 4 modos sin errores. ✅
+- 2026-12-22 · **Bot de partidas** (`node tools/bot.js 100`, Playwright): cada modo con y sin especiales y retos, deshacer, comodín, desborde a 360 y 412 px y errores de consola. Sobre la 1.2.0: 0 errores, sin desborde; las especiales no alargan la partida (de −26 % a +5 % de turnos; la meta de la F2 era ≤ 20 % más). ✅

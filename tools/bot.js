@@ -16,13 +16,13 @@ const URL = 'file://' + path.join(__dirname, '..', 'juego', 'index.html');
   pag.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
   await pag.goto(URL);
   const res = await pag.evaluate(N => {
-    const { ACC, MODOS, ESP } = window.Historias, H = window.Historias;
-    const b = (v, i) => ({ dataset: { v, i }, textContent: '' });
+    const { ACC, MODOS } = window.Historias, H = window.Historias, OPC = Object.keys(window.HILVANA_ESP.OPCIONES);
+    const b = (v, i, x) => ({ dataset: { v, i, x }, textContent: '', closest: () => null });
     const ancho = () => document.documentElement.scrollWidth > innerWidth + 1;
     let desborde = 0, comodines = 0, especiales = 0;
     function partida(modo, esp) {
       ACC.modo(b(modo)); window.localStorage.clear();
-      for (const k of Object.keys(ESP)) {
+      for (const k of OPC) {
         const on = !!document.querySelector('[data-a="esp"][data-v="' + k + '"].on');
         if (on !== esp) ACC.esp(b(k));
       }
@@ -31,16 +31,16 @@ const URL = 'file://' + path.join(__dirname, '..', 'juego', 'index.html');
       while (H.S && turnos < 2000) {
         const S = H.S;
         ACC.ver(); turnos++;
-        if (S.esp) especiales++;
+        if (S.esp || S.reto) especiales++;
         if (ancho()) desborde++;
         if (S.esp === 'comodin' && Math.random() < 0.5) { ACC.cambiar(b('', 0)); comodines++; }
         ACC.termine();
         if (ancho()) desborde++;
         const r = Math.random();
         let v = r < 0.5 ? 'si' : r < 0.7 ? (S.M.cadena ? 'si' : 'medio') : 'no';
-        if (v === 'si' && S.esp && S.esp !== 'comodin' && Math.random() < 0.5) v = 'esp';
-        ACC.voto(b(v));
-        if (Math.random() < 0.02 && H.S && H.S.prev) { ACC.deshacer(); ACC.voto(b(v)); }
+        const x = v === 'si' && (S.reto || (S.esp && S.esp !== 'comodin')) && Math.random() < 0.5 ? '1' : '';
+        ACC.voto(b(v, '', x));
+        if (Math.random() < 0.02 && H.S && H.S.prev) { ACC.deshacer(); ACC.voto(b(v, '', x)); }
         if (document.querySelector('[data-a="compartir"]')) break; // pantalla final
       }
       if (turnos >= 2000) throw new Error('Partida sin fin en ' + modo);

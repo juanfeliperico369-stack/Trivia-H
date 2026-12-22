@@ -37,19 +37,8 @@ Pasar el celular entre jugadores: configuración (modo, tiempo, meta, jugadores)
 cuenta regresiva con sonido y vibración, voto del grupo, marcador, vidas, "la historia va así" (hilo de la
 cadena) y pantalla final con la historia completa. Sin internet y sin datos personales.
 
-## 5b. Cartas especiales (v1.1.0)
-Salen en 1 de cada 4 turnos, nunca dos seguidas, junto a las cartas normales. Cada una se apaga en la configuración.
-| Carta | El desafío | Si lo cumple |
-|---|---|---|
-| Giro inesperado | Lo que iba bien sale mal, o al revés (en la cadena, tu parte cambia el rumbo) | +1 |
-| Flashback | Empieza por el final (en la cadena, tu parte pasó antes y explica lo contado; no sale en el primer turno) | +1 |
-| Narrador mentiroso | Esconde una mentira; si el grupo no la adivina, cumpliste | +1 |
-| Reto | Uno de 20 retos: «que termine bien», «sin decir el nombre de tu carta»… | +1 |
-| Comodín | Una ayuda: cambias una de tus cartas una vez | — |
-
-El voto suma un botón «Sí, y cumplió…». El bot muestra que no alargan la partida (de −6 % a +1 % de turnos).
-
 ## 6. Ideas para versiones futuras
+- **Cartas especiales**: "Giro inesperado" (el siguiente debe cambiar el rumbo), "Flashback", "Narrador mentiroso".
 - **Mazos temáticos**: terror, ciencia ficción, Colombia, escuela, familia.
 - **Modo en línea o LAN** (reutilizando el motor de red de Nexus Caos).
 - **Juez asistido** (opcional, con IA) que propone si la historia usó las cartas; el grupo siempre decide.

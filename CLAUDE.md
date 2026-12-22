@@ -14,5 +14,5 @@ Nexus Caos (`unonexus`). Lee en este orden:
   - Cómo instalarlas en cada IA: `docs/SKILLS.md`.
 - **Jugar:** abre `juego/index.html`, o la web cuando Pages esté activo.
 - **Comprobar rápido:** `node --check juego/app.js juego/contenido.js`.
-- **Ramas:** nadie sube directo a `main`. Rama y PR.
+- **Ramas:** nadie sube directo a `main`. Rama y PR. **Varias IA a la vez:** `docs/COORDINACION.md`.
 - **Al terminar:** marca los estados en el plan, deja una línea en la bitácora y actualiza el relevo.

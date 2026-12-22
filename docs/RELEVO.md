@@ -1,9 +1,8 @@
 # Relevo y prompt de HILVANA (nombre provisional) · Cartas para Historias
 
-> Estado (22‑dic‑2026): versión **1.2.0**. F1 completa con la web activa (https://juanfeliperico369-stack.github.io/Trivia-H/)
-> y la F2 con las cartas especiales, los retos y la partida guiada. Lo que sigue, en orden: los mazos temáticos (F2;
-> cada carta nueva con su dibujo) y unir la rama a `main` por PR. La APK sale de la CI al subir una etiqueta `vX.Y.Z`. Estados en `docs/PLAN-FASES.md`. Construir: `node tools/build.js`.
-> Bot: `node tools/bot.js 200` (Playwright; si no lo encuentra, `NODE_PATH=$(npm root -g)`).
+> Estado (22‑dic‑2026): **versión 1.2.0**: cartas especiales y retos (`juego/especiales.js`, F2) y la partida guiada. Web: https://juanfeliperico369-stack.github.io/Trivia-H/ (descargas en `/descargas/`). Hay varias IA a la vez: mira `docs/COORDINACION.md` antes de empezar.
+> Antes (21‑dic): versión 1.0.0 con la F1 casi completa. Lo que sigue: la APK, la activación de Pages por el
+> titular y la F2, con su estado en `docs/PLAN-FASES.md`. Construir: `node tools/build.js`.
 > APK: `bash tools/apk.sh`, con `ANDROID_BT`, `ANDROID_JAR`, `HILVANA_KS` y `HILVANA_KS_PASS`. La llave la tiene el titular.
 > Huella SHA‑256 del certificado: `3fe1e023d5d73e2d29383053eee41044567ee2079971c494b137298e4641d213`.
 > Ninguna IA genera otra llave sin que el titular lo pida.
@@ -41,6 +40,7 @@ El juego está en `juego/` y los documentos en `docs/`:
 | Archivo | Qué es |
 |---|---|
 | `docs/DISENO.md` | Documento de diseño: concepto, componentes, 5 modos, cómo se juzga, ideas futuras |
+| `juego/especiales.js` | F2: cartas especiales (Giro, Flashback, Narrador mentiroso y Comodín) y 20 retos, cada uno se apaga en el inicio |
 | `juego/contenido.js` | 50 cartas (17 personajes, 17 objetos, 16 lugares) y 100 propósitos |
 | `juego/app.js` + `juego/index.html` | Prototipo jugable pasando el celular: configuración, reloj con sonido y vibración, voto del grupo, marcador, vidas, el hilo de la historia y la pantalla final |
 | `docs/RELEVO.md` | Este documento |

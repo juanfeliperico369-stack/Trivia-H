@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const R = path.join(__dirname, '..'), J = f => fs.readFileSync(path.join(R, 'juego', f), 'utf8');
 const VERSION = (J('app.js').match(/VERSION = '([\d.]+)'/) || [])[1];
-const js = ['iconos.js', 'contenido.js', 'app.js'].map(J).join('\n;\n');
+const js = ['iconos.js', 'contenido.js', 'especiales.js', 'app.js'].map(J).join('\n;\n');
 if (/<\/script/i.test(js)) throw new Error('El JS contiene </script>');
 const css = J('estilo.css');
 const sha = s => "'sha256-" + crypto.createHash('sha256').update(s, 'utf8').digest('base64') + "'";
@@ -18,7 +18,7 @@ function html(web) {
     .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '<meta http-equiv="Content-Security-Policy" content="' + csp + '">')
     .replace('<link rel="icon" href="icono.svg" type="image/svg+xml">', '<link rel="icon" href="' + ico + '" type="image/svg+xml">' + (web ? '\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icono-180.png">' : ''))
     .replace('<link rel="stylesheet" href="estilo.css">', () => '<style>' + css + '</style>')
-    .replace(/<script src="iconos\.js"><\/script><script src="contenido\.js"><\/script><script src="app\.js"><\/script>/, () => scripts.map(s => '<script>' + s + '</script>').join(''));
+    .replace(/<script src="iconos\.js"><\/script><script src="contenido\.js"><\/script><script src="especiales\.js"><\/script><script src="app\.js"><\/script>/, () => scripts.map(s => '<script>' + s + '</script>').join(''));
 }
 const W = path.join(R, 'dist', 'web');
 fs.mkdirSync(W, { recursive: true });
