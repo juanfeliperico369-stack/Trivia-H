@@ -83,3 +83,7 @@ input[type=text]{flex:1;width:100%;min-height:46px;border:2px solid var(--tinta)
 .toca .carta{animation:tiembla 1.6s ease-in-out infinite}
 @keyframes tiembla{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){.toca .carta,.esp{animation:none}}
+/* Partida guiada */
+.guia{position:relative;max-width:540px;margin:10px auto;padding:12px 14px 12px 16px;background:#fff6d8;border:2px solid var(--ocre);border-left-width:8px;border-radius:10px;text-align:left;font:.92rem/1.4 system-ui,sans-serif;color:var(--tinta)}
+.guia b{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ocre);margin-bottom:2px}
+.guia .mini{display:block;margin:8px 0 0 auto;min-height:44px;padding:6px 14px}

@@ -3,7 +3,7 @@
  * Sin internet y sin datos personales: la configuración se guarda solo en este dispositivo. */
 (function () {
   'use strict';
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const H = window.HISTORIAS, ICO = window.HILVANA_ICONOS || {}, E = window.HILVANA_ESP || null;
   const $ = s => document.querySelector(s), app = () => $('#app');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17,13 +17,14 @@
   };
   const CONTEXTOS = { azar: 'Propósito al azar', grupo: 'El grupo lo escribe', ambos: 'Los dos' };
   const CLAVE = 'hilvana.v1';
-  let CFG = { modo: 'clasico', tiempo: 60, meta: 10, contexto: 'azar', jugadores: ['Jugador 1', 'Jugador 2', 'Jugador 3'], esp: E ? E.validar() : [] };
+  let CFG = { modo: 'clasico', tiempo: 60, meta: 10, contexto: 'azar', jugadores: ['Jugador 1', 'Jugador 2', 'Jugador 3'], esp: E ? E.validar() : [], guia: true };
   try { // configuración guardada (validada)
     const g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
     if (g && MODOS[g.modo]) {
       CFG.modo = g.modo; CFG.tiempo = MODOS[g.modo].tiempos.indexOf(+g.tiempo) >= 0 ? +g.tiempo : MODOS[g.modo].t;
       CFG.meta = [5, 10, 15].indexOf(+g.meta) >= 0 ? +g.meta : 10; CFG.contexto = CONTEXTOS[g.contexto] ? g.contexto : 'azar';
       if (E && g.esp) CFG.esp = E.validar(g.esp);
+      CFG.guia = g.guia !== false;
       if (Array.isArray(g.jugadores) && g.jugadores.length >= 2) CFG.jugadores = g.jugadores.slice(0, 10).map(n => limpiar(n) || 'Jugador');
     }
   } catch (e) {}
@@ -63,6 +64,14 @@
     S.mias[i] = sacar(S.M.cadena ? null : S.mias[i][0]); S.cambio = true;
     pitido(740, 0.08); aviso('Carta cambiada'); pintarVer();
   }
+  // Partida guiada: la primera ronda explica cada paso en pantalla; se apaga sola al terminarla o con «Entendido».
+  const GUIA = {
+    cubierta: 'Cada turno empieza así: el celular pasa a quien le toca y los demás no miran sus cartas.',
+    ver: 'Estas son tus cartas. Piensa un momento cómo unirlas con el propósito; el reloj arranca cuando toques «¡A contar!».',
+    contar: 'Cuenta en voz alta. Si terminas antes, toca «Terminé». Al final del tiempo suena y vibra.',
+    votar: 'Ahora vota el grupo, no tú. Si alguien se equivoca, en el siguiente turno se puede deshacer el voto.'
+  };
+  const guia = k => S && S.guia && GUIA[k] ? '<div class="guia" role="note"><b>Paso a paso</b>' + GUIA[k] + '<button class="mini" data-a="sinGuia" aria-label="Quitar la guía">Entendido</button></div>' : '';
   // ---------- pantallas ----------
   function inicio() {
     clearInterval(reloj); salirPend = false; enInicio = true;
@@ -91,13 +100,13 @@
       '<li><b>El grupo decide.</b> ¿Fue verosímil y usó las cartas? Sí suma, a medias suma poco, no resta. Si alguien se equivocó al votar, se deshace.</li></ol>' +
       '<p class="nota"><b>Regla de oro:</b> si no tiene lógica con el propósito o con lo que ya se contó, no vale. Nada de ideas al azar solo por completar.</p>' +
       '<div class="cartas peq">' + [H.cartas[0], H.cartas[17], H.cartas[34]].map(c => carta(c)).join('') + '</div>' +
-      '<button class="btn hilo" data-a="inicio">Entendido</button></div>';
+      '<button class="btn hilo" data-a="guiar">Jugar una partida guiada</button><button class="btn sec" data-a="inicio">Entendido</button></div>';
   }
   function empezar() {
     enInicio = false;
     guardar();
     const M = MODOS[CFG.modo];
-    S = { modo: CFG.modo, M, t: CFG.tiempo, meta: CFG.meta, mazo: barajar(H.cartas.slice()), props: barajar(H.propositos.slice()), turno: 0, hilo: [], historias: [], prev: null, ctx: '', prop: '',
+    S = { guia: CFG.guia, modo: CFG.modo, M, t: CFG.tiempo, meta: CFG.meta, mazo: barajar(H.cartas.slice()), props: barajar(H.propositos.slice()), turno: 0, hilo: [], historias: [], prev: null, ctx: '', prop: '',
       jug: CFG.jugadores.map(n => ({ nombre: limpiar(n) || 'Jugador', pts: 0, vidas: M.vidas || 0, fuera: false })) };
     S.prop = proposito();
     if (CFG.contexto === 'azar') return cubierta();
@@ -124,7 +133,7 @@
     app().innerHTML = '<div class="pag centro"><div class="barra"><span class="campo cero">' + MODOS[S.modo].n + (S.M.vidas ? '' : ' · meta ' + S.meta) + '</span><button class="chip" data-a="salir" id="bSalir">Salir</button></div>' + marcador() +
       '<p class="campo">De qué trata la historia</p>' + papel() +
       (S.M.cadena && S.hilo.length ? '<p class="campo">La historia va así</p><div class="hilo">' + S.hilo.map(x => nodo(x.c)).join('<span class="s">┄</span>') + '</div>' : '') +
-      '<p class="campo">Pasa el celular a</p><h2>' + esc(j.nombre) + '</h2>' +
+      '<p class="campo">Pasa el celular a</p><h2>' + esc(j.nombre) + '</h2>' + guia('cubierta') +
       '<button class="btn ocre" data-a="ver">' + (S.M.cadena ? 'Sacar mi carta' : 'Ver mis cartas') + '</button>' +
       (S.M.cadena && S.hilo.length ? '' : (CFG.contexto === 'grupo' ? '' : '<button class="btn sec" data-a="nuevoProp">Cambiar propósito</button>')) +
       (S.prev ? '<button class="btn sec" data-a="deshacer">Deshacer el último voto</button>' : '') + '</div>';
@@ -142,14 +151,14 @@
     app().innerHTML = '<div class="pag centro"><p class="campo">Cartas de ' + esc(j.nombre) + '</p><div class="cartas">' +
       S.mias.map((x, i) => cambia ? '<button class="toca" data-a="cambiar" data-i="' + i + '" aria-label="Cambiar ' + esc(x[2]) + '">' + carta(x, S.modo === 'orden' ? i + 1 : 0) + '</button>' : carta(x, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div>' + especial() +
       '<p class="nota">' + (S.M.cadena ? (S.hilo.length ? 'Continúa la historia con tu carta. Que tenga lógica con lo que ya se contó y con el propósito.' : 'Empieza la historia con tu carta y el propósito.') : S.modo === 'orden' ? 'Usa las 3 cartas en este orden: 1, 2 y 3.' : 'Usa las 3 cartas en una historia verosímil.') + '</p>' +
-      papel() + '<button class="btn hilo" data-a="contar">¡A contar! · ' + S.t + ' s</button></div>';
+      papel() + guia('ver') + '<button class="btn hilo" data-a="contar">¡A contar! · ' + S.t + ' s</button></div>';
   }
   function contar() {
     let quedan = S.t;
     const pinta = () => { const r = $('#reloj'); if (!r) return; r.querySelector('span').textContent = quedan; r.style.setProperty('--p', (quedan / S.t * 100) + '%'); r.classList.toggle('urge', quedan <= 3); };
     app().innerHTML = '<div class="pag centro"><div class="cartas peq">' + S.mias.map((c, i) => carta(c, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div>' +
       '<div id="reloj" class="reloj" role="timer" aria-live="off"><span>' + quedan + '</span></div><p class="sr" aria-live="assertive" id="sr"></p>' +
-      especial() + papel() + '<button class="btn musgo" data-a="termine">Terminé</button></div>';
+      especial() + papel() + guia('contar') + '<button class="btn musgo" data-a="termine">Terminé</button></div>';
     pinta(); pitido(660, 0.12);
     reloj = setInterval(() => {
       quedan--; pinta();
@@ -165,7 +174,7 @@
     app().innerHTML = '<div class="pag centro"><h2>' + (agotado ? '¡Tiempo!' : esc(j.nombre) + ' terminó') + '</h2>' +
       '<p class="lema">El grupo decide: ¿la historia fue verosímil y usó ' + (S.M.cadena ? 'su carta' : 'sus cartas') + '?</p>' +
       '<div class="cartas peq">' + S.mias.map(c => carta(c)).join('') + '</div>' +
-      especial() +
+      especial() + guia('votar') +
       (espDe() && espDe().mentira
         ? '<button class="btn musgo" data-a="voto" data-v="si" data-x="1">Sí, y nadie halló la mentira · +' + (puntosSi() + 1) + '</button><button class="btn musgo" data-a="voto" data-v="si">Sí, pero la descubrieron · +' + puntosSi() + '</button>'
         : '<button class="btn musgo" data-a="voto" data-v="si"' + (bonus() ? ' data-x="1"' : '') + '>Sí, ¡bien hilada! · +' + (puntosSi() + bonus()) + '</button>') +
@@ -183,10 +192,13 @@
     else S.historias.push({ j: j.nombre, prop: S.prop, cartas: S.mias.map(c => c[2]), v });
     const vivos = activos();
     if (S.M.vidas ? vivos.length <= 1 : S.jug.some(x => x.pts >= S.meta)) return final();
+    const antes = S.turno;
     do { S.turno = (S.turno + 1) % S.jug.length; } while (S.jug[S.turno].fuera);
+    if (S.guia && S.turno <= antes) finGuia();
     if (!S.M.cadena && CFG.contexto !== 'grupo') S.prop = proposito();
     cubierta();
   }
+  function finGuia() { S.guia = false; if (CFG.guia) { CFG.guia = false; guardar(); aviso('Ya conocen el juego: la guía se apaga'); } }
   function deshacer() {
     if (!S || !S.prev) return;
     const p = JSON.parse(S.prev);
@@ -231,6 +243,8 @@
     empezar, como, inicio, ver, contar, ctxListo, deshacer, compartir,
     termine: () => votar(false), voto: b => voto(b.dataset.v, b.dataset.x === '1'),
     cambiar: b => cambiar(+b.dataset.i),
+    sinGuia: b => { finGuia(); const g = b.closest('.guia'); if (g) g.remove(); },
+    guiar: () => { CFG.guia = true; guardar(); empezar(); },
     esp: b => { const k = b.dataset.v, i = CFG.esp.indexOf(k); if (i >= 0) CFG.esp.splice(i, 1); else CFG.esp.push(k); guardar(); inicio(); },
     nuevoProp: () => { S.prop = proposito(); cubierta(); },
     salir: b => { if (!salirPend) { salirPend = true; b.textContent = '¿Seguro? Toca otra vez'; return; } S = null; inicio(); }
