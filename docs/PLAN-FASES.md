@@ -62,3 +62,9 @@ atrás a pulir cuando haga falta.
   - verosimilitud obligatoria (un propósito más el contexto del grupo);
   - el reloj de 5 s y la clasificatoria por eliminación;
   - el orden obligatorio de las cartas.
+
+## Pruebas
+
+| Pedido | Estado |
+|---|---|
+| Bot de partidas `node tools/bot.js [N]` (con `NODE_PATH=$(npm root -g)` si no halla Playwright): mide que las especiales no alarguen la partida más de un 20 % | ✅ 1.2.0: de −26 % a +5 %, 0 errores |
