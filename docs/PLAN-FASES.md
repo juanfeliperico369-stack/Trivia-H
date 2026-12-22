@@ -33,6 +33,8 @@ atrás a pulir cuando haga falta.
 |---|---|
 | Cartas especiales: Giro inesperado, Flashback (en la cadena va al comienzo del hilo), Narrador mentiroso (el grupo vota si halló la mentira) y Comodín (cambias una carta); +1 extra; cada una se apaga en el inicio; no salen en Rápido (`juego/especiales.js`, v1.1.0) | ✅ |
 | Retos de propósito: 20 retos, +1 extra, se apagan con «Retos» | ✅ |
+| Web 1.2.0 publicada en Pages (https://juanfeliperico369-stack.github.io/Trivia-H/) | ✅ |
+| APK 1.2.0 firmada | ⏳ 👤 La firma la CI con los secretos del titular al subir la etiqueta `v1.2.0`; desde la sesión en la nube no se pueden subir etiquetas |
 | Medir que las especiales no alargan la partida más de un 20 % (bot de 500 partidas) | ⏳ Para la auditoría final |
 | La partida guiada: la primera ronda explica cada paso en pantalla y se apaga sola; se repite desde «Cómo se juega» (v1.2.0) | ✅ |
 | Mazos temáticos: Colombia, terror, ciencia ficción, escuela y familia | 💡 |
