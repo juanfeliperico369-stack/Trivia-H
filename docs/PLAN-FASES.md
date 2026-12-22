@@ -35,6 +35,7 @@ atrás a pulir cuando haga falta.
 | Retos de propósito: 20 retos, +1 extra, se apagan con «Retos» | ✅ |
 | Web 1.2.0 publicada en Pages (https://juanfeliperico369-stack.github.io/Trivia-H/) | ✅ |
 | APK 1.2.0 firmada | ⏳ 👤 La firma la CI con los secretos del titular al subir la etiqueta `v1.2.0`; desde la sesión en la nube no se pueden subir etiquetas |
+| Reporte del estado, valor, lanzamiento y simulación de ganancias (`docs/REPORTE-ESTADO.md`, `tools/simular-mercado.js`) | ✅ |
 | Medir que las especiales no alargan la partida más de un 20 % (bot de 500 partidas) | ⏳ Para la auditoría final |
 | La partida guiada: la primera ronda explica cada paso en pantalla y se apaga sola; se repite desde «Cómo se juega» (v1.2.0) | ✅ |
 | Mazos temáticos: Colombia, terror, ciencia ficción, escuela y familia | 💡 |

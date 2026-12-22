@@ -12,3 +12,4 @@
 - 2026-12-21 · Se trajo el prompt de sesión actualizado desde unonexus (`docs/PROMPT-SESION.md`, § 0: el repositorio y «si lo dice pierde puntos»). ✅
 - 2026-12-21 · **1.1.0 (F2):** cartas especiales y retos (`juego/especiales.js`, se apagan en el inicio, +1 extra, no salen en Rápido); coordinación entre IA en `docs/COORDINACION.md`; integrada la skill compartida `like-music-desarrollo`. Prueba de humo: 4 modos hasta el final, sin errores ni desbordes a 360 px. ✅
 - 2026-12-22 · **1.2.0:** la partida guiada (primera ronda con «Paso a paso» en cada pantalla, se apaga sola o con «Entendido», se repite desde «Cómo se juega»). Humo: 4 modos sin errores. ✅
+- 2026-12-22 · Reporte del estado, valoración, plan de lanzamiento y simulación de 12 meses (`docs/REPORTE-ESTADO.md`, `node tools/simular-mercado.js`). ✅
