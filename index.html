@@ -2,7 +2,7 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NLzxcMsnQhAoXZbBMKrKF7eJ6W57IDSigm7UUo3Z6Zw=' 'sha256-Sgf0N+YdysXIrGRMM3vGFQ+x8QUuCHvJtJkb8b5cawo='; style-src 'sha256-fxRUQpLCSUMoQOVsrzzyxAsIv+b3CH86yDmsJxu6jbQ='; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jR0ax8+nWs08kgXQNYbu5KRJQxbxt8VcETpOIJOpvU0=' 'sha256-Sgf0N+YdysXIrGRMM3vGFQ+x8QUuCHvJtJkb8b5cawo='; style-src 'sha256-T/3/TtK3Dcq2fmdZGlAtHX7/WB4lNjxz3QgX5mYozoQ='; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1f2a4a">
@@ -86,6 +86,20 @@ input[type=text]{flex:1;width:100%;min-height:46px;border:2px solid var(--tinta)
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .campo.cero{margin:0}
+/* F2 · cartas especiales y retos */
+.esp{display:flex;gap:12px;align-items:center;max-width:540px;margin:10px auto;padding:10px 14px;background:var(--tinta);color:var(--lino);border-radius:12px;text-align:left;font:.92rem/1.35 system-ui,sans-serif;box-shadow:0 4px 0 var(--hilo);animation:entra .35s ease-out backwards}
+.esp b{display:block;color:#ffd98a;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.esp svg{flex:0 0 44px;width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.esp svg .r{fill:currentColor;stroke:none}
+.esp.reto{background:var(--musgo);box-shadow:0 4px 0 var(--tinta)}
+.toca{background:none;border:0;padding:0;cursor:pointer;border-radius:14px;outline-offset:4px}
+.toca .carta{animation:tiembla 1.6s ease-in-out infinite}
+@keyframes tiembla{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.toca .carta,.esp{animation:none}}
+/* Partida guiada */
+.guia{position:relative;max-width:540px;margin:10px auto;padding:12px 14px 12px 16px;background:#fff6d8;border:2px solid var(--ocre);border-left-width:8px;border-radius:10px;text-align:left;font:.92rem/1.4 system-ui,sans-serif;color:var(--tinta)}
+.guia b{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ocre);margin-bottom:2px}
+.guia .mini{display:block;margin:8px 0 0 auto;min-height:44px;padding:6px 14px}
 </style>
 </head>
 <body><main id="app"></main><div id="aviso" class="aviso" role="status" aria-live="polite"></div>
@@ -197,13 +211,56 @@ window.HISTORIAS = {
 };
 
 ;
+/* HILVANA · F2: cartas especiales y retos de propósito. Cada una se puede apagar en la pantalla de inicio.
+ * Una carta especial sale con el turno, más o menos 1 de cada 3, y da +1 extra si el grupo vota «Sí».
+ * Dibujos propios con el mismo trazo de hilo de las 50 cartas (viewBox 0 0 64 64). */
+window.HILVANA_ESP = (function () {
+  'use strict';
+  const p = d => '<path d="' + d + '"/>';
+  // k: clave · n: nombre · d: qué hacer (normal) · dc: qué hacer en la cadena · ico: dibujo
+  const CARTAS = {
+    giro: { n: 'Giro inesperado', d: 'A mitad de tu historia, algo lo cambia todo: lo que iba bien sale mal, o al revés.', dc: 'Tu parte le da la vuelta a lo que se venía contando, sin perder la lógica.',
+      ico: p('M14 24a18 18 0 0 1 32-6') + p('M46 10v8h-8') + p('M50 40a18 18 0 0 1-32 6') + p('M18 54v-8h8') },
+    flashback: { n: 'Flashback', d: 'Cuenta tu historia empezando por el final y luego explica cómo se llegó ahí.', dc: 'Cuenta algo que pasó ANTES de todo lo que se ha contado. Tu carta va al comienzo del hilo.',
+      ico: '<circle cx="34" cy="34" r="18"/>' + p('M34 22v12l-8 5') + p('M10 22l6 8 8-5') + p('M16 30a20 20 0 0 1 4-12') },
+    mentiroso: { n: 'Narrador mentiroso', d: 'Mete una mentira en tu historia. Si el grupo no descubre cuál fue, ganas el extra.', dc: 'Mete una mentira en tu parte. Si el grupo no descubre cuál fue, ganas el extra.',
+      ico: p('M10 16h44v26H30l-10 10v-10H10z') + p('M18 29l5-5 5 5 5-5 5 5 5-5 5 5'), mentira: true },
+    comodin: { n: 'Comodín', d: 'Antes de empezar, toca una de tus cartas para cambiarla por otra del mismo tipo.', dc: 'Antes de empezar, toca tu carta para cambiarla por otra.',
+      ico: '<rect x="16" y="10" width="32" height="44" rx="5"/>' + p('M32 20l3.5 7.5 8 1-6 5.5 1.6 8-7.1-4-7.1 4 1.6-8-6-5.5 8-1z'), comodin: true }
+  };
+  // Retos de propósito: una condición más para la historia (también +1 extra).
+  const RETOS = [
+    'Tu historia debe terminar bien.', 'Tu historia debe terminar mal, pero con gracia.', 'Sin decir el nombre de tus cartas: descríbelas.',
+    'Alguien de tu historia debe pedir perdón.', 'Debe aparecer un sonido: imítalo.', 'Cuéntala como si fuera una noticia de última hora.',
+    'Cuéntala susurrando, como un secreto.', 'Tiene que pasar en un solo día.', 'Debe haber un malentendido.', 'Un personaje cambia de opinión.',
+    'Termina con una pregunta.', 'Empieza con «Nadie lo creía, pero…».', 'Sin decir la palabra «entonces».', 'Debe haber una promesa que se cumple.',
+    'Que el lugar sea tan importante como el personaje.', 'Debe aparecer un animal que no está en tus cartas.', 'Cuéntala como una abuela en la cocina.',
+    'Que tenga una moraleja al final.', 'Alguien encuentra algo que no buscaba.', 'Debe llover en algún momento.'
+  ];
+  const ICO_RETO = '<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="11"/><circle class="r" cx="32" cy="32" r="3"/>' + p('M46 18l10-10M50 8h6v6');
+  const OPCIONES = { giro: 'Giro', flashback: 'Flashback', mentiroso: 'Mentiroso', comodin: 'Comodín', retos: 'Retos' };
+  const PROB = 0.34, PROB_RETO = 0.2;
+  // Decide qué especial y qué reto tocan en este turno. al: función de azar (Math.random por defecto, para el bot).
+  function tirar(activas, modo, al) {
+    al = al || Math.random;
+    if (!Array.isArray(activas) || modo === 'rapido') return { esp: null, reto: null };
+    const disp = activas.filter(k => CARTAS[k]);
+    const esp = disp.length && al() < PROB ? disp[Math.floor(al() * disp.length)] : null;
+    const reto = activas.indexOf('retos') >= 0 && !esp && al() < PROB_RETO ? RETOS[Math.floor(al() * RETOS.length)] : null;
+    return { esp, reto };
+  }
+  const validar = a => Array.isArray(a) ? Object.keys(OPCIONES).filter(k => a.indexOf(k) >= 0) : Object.keys(OPCIONES);
+  return { CARTAS, RETOS, ICO_RETO, OPCIONES, tirar, validar };
+})();
+
+;
 /* HILVANA (nombre provisional) · Cartas para Historias. Un juego de OneZero por Infinite Tree.
  * Se juega pasando el celular. Modos: Clásico, En orden, Cadena, Rápido y Clasificatoria.
  * Sin internet y sin datos personales: la configuración se guarda solo en este dispositivo. */
 (function () {
   'use strict';
-  const VERSION = '1.0.0';
-  const H = window.HISTORIAS, ICO = window.HILVANA_ICONOS || {};
+  const VERSION = '1.2.0';
+  const H = window.HISTORIAS, ICO = window.HILVANA_ICONOS || {}, E = window.HILVANA_ESP || null;
   const $ = s => document.querySelector(s), app = () => $('#app');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const limpiar = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 16);
@@ -216,12 +273,14 @@ window.HISTORIAS = {
   };
   const CONTEXTOS = { azar: 'Propósito al azar', grupo: 'El grupo lo escribe', ambos: 'Los dos' };
   const CLAVE = 'hilvana.v1';
-  let CFG = { modo: 'clasico', tiempo: 60, meta: 10, contexto: 'azar', jugadores: ['Jugador 1', 'Jugador 2', 'Jugador 3'] };
+  let CFG = { modo: 'clasico', tiempo: 60, meta: 10, contexto: 'azar', jugadores: ['Jugador 1', 'Jugador 2', 'Jugador 3'], esp: E ? E.validar() : [], guia: true };
   try { // configuración guardada (validada)
     const g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
     if (g && MODOS[g.modo]) {
       CFG.modo = g.modo; CFG.tiempo = MODOS[g.modo].tiempos.indexOf(+g.tiempo) >= 0 ? +g.tiempo : MODOS[g.modo].t;
       CFG.meta = [5, 10, 15].indexOf(+g.meta) >= 0 ? +g.meta : 10; CFG.contexto = CONTEXTOS[g.contexto] ? g.contexto : 'azar';
+      if (E && g.esp) CFG.esp = E.validar(g.esp);
+      CFG.guia = g.guia !== false;
       if (Array.isArray(g.jugadores) && g.jugadores.length >= 2) CFG.jugadores = g.jugadores.slice(0, 10).map(n => limpiar(n) || 'Jugador');
     }
   } catch (e) {}
@@ -246,6 +305,29 @@ window.HISTORIAS = {
   const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="34" height="46" rx="5" fill="#fffcf4" stroke="#1f2a4a" stroke-width="3" transform="rotate(-8 23 33)"/><rect x="22" y="8" width="34" height="46" rx="5" fill="#fffcf4" stroke="#1f2a4a" stroke-width="3" transform="rotate(7 39 31)"/><path d="M14 46c8-14 14 6 22-8s12-4 18-18" fill="none" stroke="#b8322a" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/><path d="M50 12l8-6" stroke="#1f2a4a" stroke-width="3" stroke-linecap="round"/><circle cx="51" cy="11" r="1.6" fill="#1f2a4a"/></svg>';
   const activos = () => S.jug.filter(j => !j.fuera);
   const papel = () => '<div class="papel">' + esc(S.prop) + (S.ctx ? '<span class="ctx">Contexto del grupo: ' + esc(S.ctx) + '</span>' : '') + '</div>';
+  // F2: la carta especial o el reto del turno (juego/especiales.js)
+  const espDe = () => E && S.esp ? E.CARTAS[S.esp] : null;
+  const bonus = () => (espDe() || S.reto) ? 1 : 0;
+  function especial() {
+    const c = espDe();
+    if (c) return '<div class="esp"><svg viewBox="0 0 64 64" aria-hidden="true">' + c.ico + '</svg><div><b>' + esc(c.n) + ' · +1 extra</b>' + esc(S.M.cadena ? c.dc : c.d) + '</div></div>';
+    if (S.reto) return '<div class="esp reto"><svg viewBox="0 0 64 64" aria-hidden="true">' + E.ICO_RETO + '</svg><div><b>Reto · +1 extra</b>' + esc(S.reto) + '</div></div>';
+    return '';
+  }
+  function cambiar(i) {
+    const c = espDe();
+    if (!c || !c.comodin || S.cambio || !S.mias[i]) return;
+    S.mias[i] = sacar(S.M.cadena ? null : S.mias[i][0]); S.cambio = true;
+    pitido(740, 0.08); aviso('Carta cambiada'); pintarVer();
+  }
+  // Partida guiada: la primera ronda explica cada paso en pantalla; se apaga sola al terminarla o con «Entendido».
+  const GUIA = {
+    cubierta: 'Cada turno empieza así: el celular pasa a quien le toca y los demás no miran sus cartas.',
+    ver: 'Estas son tus cartas. Piensa un momento cómo unirlas con el propósito; el reloj arranca cuando toques «¡A contar!».',
+    contar: 'Cuenta en voz alta. Si terminas antes, toca «Terminé». Al final del tiempo suena y vibra.',
+    votar: 'Ahora vota el grupo, no tú. Si alguien se equivoca, en el siguiente turno se puede deshacer el voto.'
+  };
+  const guia = k => S && S.guia && GUIA[k] ? '<div class="guia" role="note"><b>Paso a paso</b>' + GUIA[k] + '<button class="mini" data-a="sinGuia" aria-label="Quitar la guía">Entendido</button></div>' : '';
   // ---------- pantallas ----------
   function inicio() {
     clearInterval(reloj); salirPend = false; enInicio = true;
@@ -257,6 +339,7 @@ window.HISTORIAS = {
       '<span class="campo">De qué trata la historia</span><div class="chips">' + Object.keys(CONTEXTOS).map(k => '<button class="chip' + (CFG.contexto === k ? ' on' : '') + '" data-a="contexto" data-v="' + k + '" aria-pressed="' + (CFG.contexto === k) + '">' + CONTEXTOS[k] + '</button>').join('') + '</div>' +
       '<span class="campo">Tiempo por turno</span><div class="chips">' + M.tiempos.map(t => '<button class="chip' + (CFG.tiempo === t ? ' on' : '') + '" data-a="tiempo" data-v="' + t + '" aria-pressed="' + (CFG.tiempo === t) + '">' + t + ' s</button>').join('') + '</div>' +
       (M.vidas ? '' : '<span class="campo">Gana quien llegue a</span><div class="chips">' + [5, 10, 15].map(m => '<button class="chip' + (CFG.meta === m ? ' on' : '') + '" data-a="meta" data-v="' + m + '" aria-pressed="' + (CFG.meta === m) + '">' + m + ' puntos</button>').join('') + '</div>') +
+      (E ? '<span class="campo">Cartas especiales' + (CFG.modo === 'rapido' ? ' (no salen en Rápido)' : '') + '</span><div class="chips">' + Object.keys(E.OPCIONES).map(k => '<button class="chip' + (CFG.esp.indexOf(k) >= 0 ? ' on' : '') + '" data-a="esp" data-v="' + k + '" aria-pressed="' + (CFG.esp.indexOf(k) >= 0) + '">' + E.OPCIONES[k] + '</button>').join('') + '</div>' : '') +
       '<span class="campo">Jugadores (' + CFG.jugadores.length + ' de 2 a 10)</span>' +
       CFG.jugadores.map((n, i) => '<div class="fila"><input type="text" data-i="' + i + '" value="' + esc(n) + '" maxlength="16" aria-label="Nombre del jugador ' + (i + 1) + '" autocomplete="off"><button class="mini" data-a="quitar" data-i="' + i + '" aria-label="Quitar"' + (CFG.jugadores.length <= 2 ? ' disabled' : '') + '>✕</button></div>').join('') +
       '<button class="btn sec" data-a="mas"' + (CFG.jugadores.length >= 10 ? ' disabled' : '') + '>+ Agregar jugador</button>' +
@@ -269,16 +352,17 @@ window.HISTORIAS = {
       '<li><b>El propósito.</b> Un papelito dice de qué trata la historia: un misterio, un comercial, una leyenda… El grupo también puede poner su propio contexto.</li>' +
       '<li><b>Tus cartas.</b> Te salen personajes, objetos y lugares. Mira las tuyas sin que los demás vean.</li>' +
       '<li><b>¡A contar!</b> Corre el reloj. Tu historia debe usar tus cartas y tener lógica con el propósito y con lo que ya se contó.</li>' +
+      '<li><b>Especiales.</b> A veces sale una carta especial (giro, flashback, mentira o comodín) o un reto. Si lo cumples, +1 extra. Se apagan en el inicio.</li>' +
       '<li><b>El grupo decide.</b> ¿Fue verosímil y usó las cartas? Sí suma, a medias suma poco, no resta. Si alguien se equivocó al votar, se deshace.</li></ol>' +
       '<p class="nota"><b>Regla de oro:</b> si no tiene lógica con el propósito o con lo que ya se contó, no vale. Nada de ideas al azar solo por completar.</p>' +
       '<div class="cartas peq">' + [H.cartas[0], H.cartas[17], H.cartas[34]].map(c => carta(c)).join('') + '</div>' +
-      '<button class="btn hilo" data-a="inicio">Entendido</button></div>';
+      '<button class="btn hilo" data-a="guiar">Jugar una partida guiada</button><button class="btn sec" data-a="inicio">Entendido</button></div>';
   }
   function empezar() {
     enInicio = false;
     guardar();
     const M = MODOS[CFG.modo];
-    S = { modo: CFG.modo, M, t: CFG.tiempo, meta: CFG.meta, mazo: barajar(H.cartas.slice()), props: barajar(H.propositos.slice()), turno: 0, hilo: [], historias: [], prev: null, ctx: '', prop: '',
+    S = { guia: CFG.guia, modo: CFG.modo, M, t: CFG.tiempo, meta: CFG.meta, mazo: barajar(H.cartas.slice()), props: barajar(H.propositos.slice()), turno: 0, hilo: [], historias: [], prev: null, ctx: '', prop: '',
       jug: CFG.jugadores.map(n => ({ nombre: limpiar(n) || 'Jugador', pts: 0, vidas: M.vidas || 0, fuera: false })) };
     S.prop = proposito();
     if (CFG.contexto === 'azar') return cubierta();
@@ -305,26 +389,32 @@ window.HISTORIAS = {
     app().innerHTML = '<div class="pag centro"><div class="barra"><span class="campo cero">' + MODOS[S.modo].n + (S.M.vidas ? '' : ' · meta ' + S.meta) + '</span><button class="chip" data-a="salir" id="bSalir">Salir</button></div>' + marcador() +
       '<p class="campo">De qué trata la historia</p>' + papel() +
       (S.M.cadena && S.hilo.length ? '<p class="campo">La historia va así</p><div class="hilo">' + S.hilo.map(x => nodo(x.c)).join('<span class="s">┄</span>') + '</div>' : '') +
-      '<p class="campo">Pasa el celular a</p><h2>' + esc(j.nombre) + '</h2>' +
+      '<p class="campo">Pasa el celular a</p><h2>' + esc(j.nombre) + '</h2>' + guia('cubierta') +
       '<button class="btn ocre" data-a="ver">' + (S.M.cadena ? 'Sacar mi carta' : 'Ver mis cartas') + '</button>' +
       (S.M.cadena && S.hilo.length ? '' : (CFG.contexto === 'grupo' ? '' : '<button class="btn sec" data-a="nuevoProp">Cambiar propósito</button>')) +
       (S.prev ? '<button class="btn sec" data-a="deshacer">Deshacer el último voto</button>' : '') + '</div>';
   }
   function ver() {
-    const j = S.jug[S.turno];
     S.mias = S.M.cadena ? [sacar()] : barajar([sacar('personaje'), sacar('objeto'), sacar('lugar')]);
+    const t = E ? E.tirar(CFG.esp, S.modo) : { esp: null, reto: null };
+    S.esp = t.esp; S.reto = t.reto; S.cambio = false;
     pitido(520, 0.08);
+    if (S.esp) setTimeout(() => pitido(990, 0.1), 120);
+    pintarVer();
+  }
+  function pintarVer() {
+    const j = S.jug[S.turno], c = espDe(), cambia = c && c.comodin && !S.cambio;
     app().innerHTML = '<div class="pag centro"><p class="campo">Cartas de ' + esc(j.nombre) + '</p><div class="cartas">' +
-      S.mias.map((c, i) => carta(c, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div>' +
+      S.mias.map((x, i) => cambia ? '<button class="toca" data-a="cambiar" data-i="' + i + '" aria-label="Cambiar ' + esc(x[2]) + '">' + carta(x, S.modo === 'orden' ? i + 1 : 0) + '</button>' : carta(x, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div>' + especial() +
       '<p class="nota">' + (S.M.cadena ? (S.hilo.length ? 'Continúa la historia con tu carta. Que tenga lógica con lo que ya se contó y con el propósito.' : 'Empieza la historia con tu carta y el propósito.') : S.modo === 'orden' ? 'Usa las 3 cartas en este orden: 1, 2 y 3.' : 'Usa las 3 cartas en una historia verosímil.') + '</p>' +
-      papel() + '<button class="btn hilo" data-a="contar">¡A contar! · ' + S.t + ' s</button></div>';
+      papel() + guia('ver') + '<button class="btn hilo" data-a="contar">¡A contar! · ' + S.t + ' s</button></div>';
   }
   function contar() {
     let quedan = S.t;
     const pinta = () => { const r = $('#reloj'); if (!r) return; r.querySelector('span').textContent = quedan; r.style.setProperty('--p', (quedan / S.t * 100) + '%'); r.classList.toggle('urge', quedan <= 3); };
     app().innerHTML = '<div class="pag centro"><div class="cartas peq">' + S.mias.map((c, i) => carta(c, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div>' +
       '<div id="reloj" class="reloj" role="timer" aria-live="off"><span>' + quedan + '</span></div><p class="sr" aria-live="assertive" id="sr"></p>' +
-      papel() + '<button class="btn musgo" data-a="termine">Terminé</button></div>';
+      especial() + papel() + guia('contar') + '<button class="btn musgo" data-a="termine">Terminé</button></div>';
     pinta(); pitido(660, 0.12);
     reloj = setInterval(() => {
       quedan--; pinta();
@@ -340,25 +430,31 @@ window.HISTORIAS = {
     app().innerHTML = '<div class="pag centro"><h2>' + (agotado ? '¡Tiempo!' : esc(j.nombre) + ' terminó') + '</h2>' +
       '<p class="lema">El grupo decide: ¿la historia fue verosímil y usó ' + (S.M.cadena ? 'su carta' : 'sus cartas') + '?</p>' +
       '<div class="cartas peq">' + S.mias.map(c => carta(c)).join('') + '</div>' +
-      '<button class="btn musgo" data-a="voto" data-v="si">Sí, ¡bien hilada! · +' + puntosSi() + '</button>' +
+      especial() + guia('votar') +
+      (espDe() && espDe().mentira
+        ? '<button class="btn musgo" data-a="voto" data-v="si" data-x="1">Sí, y nadie halló la mentira · +' + (puntosSi() + 1) + '</button><button class="btn musgo" data-a="voto" data-v="si">Sí, pero la descubrieron · +' + puntosSi() + '</button>'
+        : '<button class="btn musgo" data-a="voto" data-v="si"' + (bonus() ? ' data-x="1"' : '') + '>Sí, ¡bien hilada! · +' + (puntosSi() + bonus()) + '</button>') +
       (S.M.cadena ? '' : '<button class="btn ocre" data-a="voto" data-v="medio">A medias · +1</button>') +
       '<button class="btn hilo" data-a="voto" data-v="no">' + (agotado ? 'No alcanzó a decir nada' : 'No, sin lógica') + ' · ' + (S.M.vidas ? '−1 vida' : '−1') + '</button></div>';
   }
   const puntosSi = () => S.M.cadena ? 1 : (S.modo === 'orden' ? 3 : 2);
-  function voto(v) {
+  function voto(v, x) {
     const j = S.jug[S.turno];
-    S.prev = JSON.stringify({ jug: S.jug, turno: S.turno, hilo: S.hilo, historias: S.historias, prop: S.prop, mias: S.mias });
-    if (v === 'si') j.pts += puntosSi();
+    S.prev = JSON.stringify({ jug: S.jug, turno: S.turno, hilo: S.hilo, historias: S.historias, prop: S.prop, mias: S.mias, esp: S.esp, reto: S.reto, cambio: S.cambio });
+    if (v === 'si') j.pts += puntosSi() + (x ? 1 : 0);
     else if (v === 'medio') j.pts += 1;
     else { j.pts -= 1; if (S.M.vidas) { j.vidas--; if (j.vidas <= 0) { j.fuera = true; aviso(j.nombre + ' queda fuera'); } } }
-    if (S.M.cadena) { if (v === 'si') S.hilo.push({ c: S.mias[0], j: j.nombre }); }
+    if (S.M.cadena) { if (v === 'si') S.hilo[S.esp === 'flashback' ? 'unshift' : 'push']({ c: S.mias[0], j: j.nombre }); }
     else S.historias.push({ j: j.nombre, prop: S.prop, cartas: S.mias.map(c => c[2]), v });
     const vivos = activos();
     if (S.M.vidas ? vivos.length <= 1 : S.jug.some(x => x.pts >= S.meta)) return final();
+    const antes = S.turno;
     do { S.turno = (S.turno + 1) % S.jug.length; } while (S.jug[S.turno].fuera);
+    if (S.guia && S.turno <= antes) finGuia();
     if (!S.M.cadena && CFG.contexto !== 'grupo') S.prop = proposito();
     cubierta();
   }
+  function finGuia() { S.guia = false; if (CFG.guia) { CFG.guia = false; guardar(); aviso('Ya conocen el juego: la guía se apaga'); } }
   function deshacer() {
     if (!S || !S.prev) return;
     const p = JSON.parse(S.prev);
@@ -401,7 +497,11 @@ window.HISTORIAS = {
     mas: () => { if (CFG.jugadores.length < 10) CFG.jugadores.push('Jugador ' + (CFG.jugadores.length + 1)); guardar(); inicio(); },
     quitar: b => { if (CFG.jugadores.length > 2) CFG.jugadores.splice(+b.dataset.i, 1); guardar(); inicio(); },
     empezar, como, inicio, ver, contar, ctxListo, deshacer, compartir,
-    termine: () => votar(false), voto: b => voto(b.dataset.v),
+    termine: () => votar(false), voto: b => voto(b.dataset.v, b.dataset.x === '1'),
+    cambiar: b => cambiar(+b.dataset.i),
+    sinGuia: b => { finGuia(); const g = b.closest('.guia'); if (g) g.remove(); },
+    guiar: () => { CFG.guia = true; guardar(); empezar(); },
+    esp: b => { const k = b.dataset.v, i = CFG.esp.indexOf(k); if (i >= 0) CFG.esp.splice(i, 1); else CFG.esp.push(k); guardar(); inicio(); },
     nuevoProp: () => { S.prop = proposito(); cubierta(); },
     salir: b => { if (!salirPend) { salirPend = true; b.textContent = '¿Seguro? Toca otra vez'; return; } S = null; inicio(); }
   };
