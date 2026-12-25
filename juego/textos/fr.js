@@ -359,7 +359,7 @@ Lavande
 Ardoise
 Encre rouge
 Aurore
-Ligne
+Tissu et encre
 Marqueur
 Double ligne
 Faufil

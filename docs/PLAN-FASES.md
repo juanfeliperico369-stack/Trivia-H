@@ -11,15 +11,17 @@ atrás a pulir cuando haga falta.
 | Gratis desde cero: 100 objetos que se ganan jugando, uno por nivel | ✅ |
 | Un anuncio por nivel superado, 100 como máximo; «todo abierto» de 3 USD; objetos sueltos; donación | ✅ en el juego. ⏳ 👤 Las cuentas de AdMob, Google Play y Apple para conectar el cobro real |
 | Página gratis con todo abierto, donar, descargas y dónde comprar | ✅ Publicada el 25‑dic, con permiso del autor. ⏳ 👤 Los enlaces de `juego/config.js` |
-| Estética de cómic ruda y cambiante | ✅ |
+| Estética de cómic ruda y cambiante | ✅ Reemplazada en la 2.2.0 |
 | Gráficos vectoriales en 2D: 16 escenarios, 18 personajes y color en las cartas (`juego/escenas.js`) | ✅ |
 | 10 idiomas, 710 textos cada uno (`node tools/textos.js`) | ✅ ⏳ 👤 Revisión de personas nativas |
-| Optimizar | ✅ Con el procesador 6 veces más lento abre en 0,4 s y va a 60 cuadros |
+| Optimizar | ✅ Con el procesador 6 veces más lento abre en 0,5 s y va a 60 cuadros |
 | Programas de Windows, Mac y Linux, y la edición de pago | ✅ armados. ⏳ 👤 Probarlos en un Windows y un Mac de verdad |
-| APK 2.1.0 de prueba | ✅ ⏳ 👤 Probarla en celulares; la definitiva sale con la etiqueta `v2.1.0` |
+| APK 2.2.0 de prueba | ✅ ⏳ 👤 Probarla en celulares; la definitiva sale con la etiqueta `v2.2.0` |
 | Negocio, lanzamiento, comunidad, historia y diseños | ✅ |
-| AAB para Google Play y app de iPhone | ⏳ Después de las cuentas |
-| Ventana propia en el programa de computador (Steam) | ⏳ |
+| AAB para Google Play (`tools/aab.sh`), ficha en 10 idiomas, capturas (`tools/capturas.js`) y política de privacidad | ✅ |
+| App de iPhone | ⏳ Necesita la cuenta de Apple y un Mac |
+| Programa de computador en su propia ventana | ✅ Usa el Edge o Chrome del equipo. 💡 Meterle un navegador propio para Steam: unos 100 MB más |
+| **2.2.0:** que no parezca hecho por IA: tela y tinta, tipografías nuevas, personajes detallados, 17 objetos redibujados, nombre e ícono | ✅ ⏳ Publicarla en la página, con permiso del autor |
 | **2.1.0:** los cinco ajustes de la historia: la caja se abre en los tres finales, el perdón del mago, voz para el gato y el granjero, tres decisiones y el tomo 11 | ✅ Publicada en la página el 25‑dic |
 
 ## F0 · Base (20‑dic‑2026)
@@ -55,7 +57,7 @@ atrás a pulir cuando haga falta.
 | Cartas especiales: Giro inesperado, Flashback (en la cadena va al comienzo del hilo), Narrador mentiroso (el grupo vota si halló la mentira) y Comodín (cambias una carta); +1 extra; cada una se apaga en el inicio; no salen en Rápido (`juego/especiales.js`, v1.1.0) | ✅ |
 | Retos de propósito: 20 retos, +1 extra, se apagan con «Retos» | ✅ |
 | Web 1.2.0 publicada en Pages (https://juanfeliperico369-stack.github.io/Trivia-H/) | ✅ |
-| APK 1.2.0 firmada | Reemplazada por la 2.1.0 |
+| APK 1.2.0 firmada | Reemplazada por la 2.2.0 |
 | Reporte del estado, valor, lanzamiento y simulación de ganancias (`docs/REPORTE-ESTADO.md`) | ✅ |
 | Medir que las especiales no alargan la partida más de un 20 % (bot de 500 partidas) | ⏳ Para la auditoría final |
 | La partida guiada: la primera ronda explica cada paso en pantalla y se apaga sola; se repite desde «Cómo se juega» (v1.2.0) | ✅ |

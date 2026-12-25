@@ -1,7 +1,7 @@
 /* HILVANA · Núcleo (2.0): lo que comparten todas las pantallas. Ajustes, idioma, avisos, ventanas, cartas y acciones de los botones. */
 (function () {
   'use strict';
-  const VERSION = '2.1.0', ID = window.Idiomas, T = ID.T, C = window.Coleccion, S = window.Sonido, K = window.Comic, H = window.Hilos, CA = window.HISTORIAS.cartas;
+  const VERSION = '2.2.0', ID = window.Idiomas, T = ID.T, C = window.Coleccion, S = window.Sonido, K = window.Comic, H = window.Hilos, CA = window.HISTORIAS.cartas;
   const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const limpiar = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 16);
   const leer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, escribir = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -16,6 +16,7 @@
   const ajustar = (k, v) => { AJ[k] = v; escribir('hilvana.ajustes', AJ); if (k === 'idioma') ID.poner(v); vestir(); S.musica(); };
   ID.poner(AJ.idioma || ID.delEquipo());
 
+  document.body.insertAdjacentHTML('afterbegin', window.Escenas.telas);
   const ACC = {}, ATRAS = { f: null };
   let limpia = [];
   // Cambia de pantalla. atras: qué hace el botón atrás (null: salir del juego)

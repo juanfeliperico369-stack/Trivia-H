@@ -28,7 +28,7 @@
 | `play`, `ios` | De cero | Uno por nivel superado, 100 como máximo | Todo abierto, objetos y donación |
 | `pago` | Todo abierto | Ninguno | Ninguna |
 
-**La estética:** tinta gruesa, trama de puntos, papel y dos colores que cambian con cada tomo. Se ve completa en `docs/DISENOS.html`, y la historia en `docs/HISTORIA.md`.
+**La estética:** todo está cosido, como el pueblo. Los lugares son retazos estampados con pespunte; los personajes, tinta índigo pegada con hilván rojo; los botones, parches con corte de tijera de zigzag; los retratos, bordados en su bastidor. Dos colores cambian con cada tomo. **Para no volver a lo genérico:** nada de marcos negros parejos, sombras de bloque, trama de puntos ni íconos de catálogo; todo trazo pasa por `mano()` y todo personaje es asimétrico y tiene un remiendo. Se ve completa en `docs/DISENOS.html`, y la historia en `docs/HISTORIA.md`.
 
 
 ## 1. Concepto

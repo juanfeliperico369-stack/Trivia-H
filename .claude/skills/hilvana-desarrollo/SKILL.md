@@ -18,7 +18,8 @@ description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivi
 | `comic.js` | Viñetas, símbolos, reversos, retratos y golpes |
 | `nucleo.js` | `VERSION`, ajustes, cartas, botones y ayudas comunes (`HV`) |
 | `solo.js`, `tienda.js`, `mesa.js` | Campaña y modos para una persona; colección y tienda; los 5 modos en grupo |
-| `estilo.css` | El cómic: `--ac` y `--cielo` cambian con `.tomo-0` a `.tomo-9` |
+| `estilo.css` | El libro de tela: `--ac` y `--cielo` cambian con `.tomo-0` a `.tomo-9`; `--zz` es el corte de tijera, `--cos` el pespunte y `--ra` la esquina recortada a mano |
+| `fuente.css` | Las dos letras. No se edita: sale de `tools/fuentes.py` (solo si entran caracteres nuevos) |
 
 ## Herramientas
 | Comando | Qué hace |

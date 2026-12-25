@@ -1,6 +1,6 @@
 # HILVANA · Plan de lanzamiento por etapas
 
-*Versión 2.1.0 · 25 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
+*Versión 2.2.0 · 25 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
 
 ## Lo esencial
 
@@ -46,8 +46,10 @@
 | Cuenta de desarrollador (25 USD, una vez) y verificación de identidad | 👤 |
 | Prueba cerrada: 12 personas inscritas durante 14 días seguidos, si la cuenta es personal | 👤 |
 | Cuenta de AdMob y de pagos, y crear los productos de la tabla de abajo | 👤 |
-| Paquete AAB con anuncios y compras conectados | 🤖 cuando existan las cuentas |
-| Ficha en 10 idiomas, capturas, video y política de privacidad | 🤖 prepara, 👤 sube |
+| Paquete AAB (`bash tools/aab.sh`) | ✅ listo; se firma con la llave del titular |
+| Conectar anuncios y compras | 🤖 cuando existan las cuentas |
+| Ficha en 10 idiomas (`docs/FICHA-TIENDAS.md`), capturas (`node tools/capturas.js`) y política de privacidad | ✅ listas, 👤 sube |
+| Video corto | 🤖 cuando el autor diga |
 
 **Decisión tuya:** declararlo para mayores de 13 años o también para niños. Recomiendo **13 en adelante**. Con niños solo se permiten redes de anuncios certificadas y se gana menos. El uso en salones no cambia: los docentes pueden usar la página, que no tiene anuncios ajenos.
 
@@ -78,7 +80,7 @@
 | Lugar | Versión | Comando |
 |---|---|---|
 | Página oficial, itch.io y descargas directas | Normal, gratis | `bash tools/escritorio.sh && node tools/build.js` |
-| Google Play | Normal, con anuncios y compras | `bash tools/apk.sh` (falta el AAB) |
+| Google Play | Normal, con anuncios y compras | `bash tools/aab.sh` |
 | App Store | Normal, con anuncios y compras | `node tools/build.js --canal=ios --salida=archivo.html` (falta la app) |
 | Steam, Epic, Microsoft | Completa, sin anuncios | `bash tools/escritorio.sh pago` |
 

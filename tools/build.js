@@ -26,10 +26,11 @@ if (SALIDA) { fs.mkdirSync(path.dirname(path.resolve(SALIDA)), { recursive: true
 const W = path.join(R, 'dist', 'web'), D = path.join(R, 'dist');
 fs.mkdirSync(W, { recursive: true });
 fs.writeFileSync(path.join(W, 'index.html'), html(true)); fs.writeFileSync(path.join(D, 'HILVANA-' + VERSION + '.html'), html(false));
+fs.mkdirSync(path.join(W, 'privacidad'), { recursive: true }); fs.copyFileSync(path.join(R, 'juego/privacidad.html'), path.join(W, 'privacidad/index.html'));
 for (const f of ['icono.svg', 'icono-180.png', 'icono-192.png', 'icono-512.png']) fs.copyFileSync(path.join(R, 'juego', f), path.join(W, f));
 fs.writeFileSync(path.join(W, 'manifest.webmanifest'), JSON.stringify({
   name: 'HILVANA · Cartas para Historias', short_name: 'HILVANA', lang: 'es-CO', start_url: './', scope: './', display: 'standalone',
-  background_color: '#f1e8d4', theme_color: '#15130f', categories: ['games', 'entertainment'], description: 'Inventa historias con cartas: campaña de 100 niveles y juego en grupo, sin internet.',
+  background_color: '#d6e2da', theme_color: '#1c1b3f', categories: ['games', 'entertainment'], description: 'Inventa historias con cartas: campaña de 100 niveles y juego en grupo, sin internet.',
   icons: [{ src: 'icono.svg', sizes: 'any', type: 'image/svg+xml' }, { src: 'icono-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icono-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
 }, null, 1));
 fs.writeFileSync(path.join(W, 'sw.js'), "const C='hilvana-v" + VERSION + "',A=['./','./index.html','./manifest.webmanifest','./icono.svg'];\n" +

@@ -2,7 +2,7 @@
 # Construye la APK de HILVANA sin Gradle: aapt2 + javac + d8 + zipalign + apksigner.
 # Variables: ANDROID_BT (build-tools 35), ANDROID_JAR (android.jar de la plataforma 35),
 #            HILVANA_KS (llave .p12, NUNCA en el repositorio) y HILVANA_KS_PASS (su contraseña).
-# bash tools/apk.sh --prueba   → APK de prueba: llave de un solo uso y otro nombre de paquete, se instala al lado de la publicada.
+# bash tools/apk.sh --prueba   → APK de prueba: llave desechable (fuera del repositorio) y otro nombre de paquete, se instala al lado de la publicada.
 # HILVANA_CANAL (play por defecto): play = se gana jugando · web = todo abierto · pago = todo abierto y sin anuncios.
 set -euo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd)
@@ -13,8 +13,9 @@ B=$R/dist/apk-build; rm -rf "$B"; mkdir -p "$B/classes" "$B/dex" "$B/assets" "$B
 SAL=$R/dist/HILVANA-$VERSION.apk; EXTRA=()
 if [ -n "$PRUEBA" ]; then
   SAL=$R/dist/HILVANA-$VERSION-prueba.apk; EXTRA=(--rename-manifest-package com.infinitetree.hilvana.prueba)
-  export HILVANA_KS_PASS=desechable; KS=$B/prueba.p12
-  keytool -genkeypair -keystore "$KS" -storetype PKCS12 -storepass desechable -alias hilvana -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=HILVANA prueba" 2>/dev/null
+  # La llave de prueba se reusa en el mismo equipo: así una APK de prueba nueva se instala encima de la anterior. No sirve para publicar.
+  export HILVANA_KS_PASS=desechable; KS=${HILVANA_KS_PRUEBA:-$HOME/.hilvana-prueba.p12}
+  [ -s "$KS" ] || keytool -genkeypair -keystore "$KS" -storetype PKCS12 -storepass desechable -alias hilvana -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=HILVANA prueba" 2>/dev/null
 else KS=${HILVANA_KS:?Falta HILVANA_KS}; fi
 node "$R/tools/build.js" --canal="$CANAL" --salida="$B/assets/index.html" >/dev/null; node "$R/tools/build.js" >/dev/null
 cp -r "$R/android/res/." "$B/res/"

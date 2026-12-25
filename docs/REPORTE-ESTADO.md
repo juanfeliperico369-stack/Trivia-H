@@ -1,10 +1,10 @@
 # HILVANA · Estado del proyecto
 
-*Versión 2.1.0 · 25 de diciembre de 2026.*
+*Versión 2.2.0 · 25 de diciembre de 2026.*
 
 ## Lo esencial
 
-**El juego está completo y se puede probar de principio a fin.** Lo que falta para venderlo no es juego: son tus cuentas en las tiendas, conectar el cobro real y probar en equipos de verdad.
+**El juego está terminado: no le falta ninguna parte y se puede jugar de principio a fin.** Lo que falta para venderlo no es juego: probarlo en equipos de verdad, tus cuentas en las tiendas y, con ellas, conectar los anuncios y el cobro.
 
 ## De qué trata
 
@@ -18,20 +18,24 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 | Hilo del día, Hilo infinito y Mi libro | ✅ |
 | 5 modos en grupo, cartas especiales y retos | ✅ |
 | 16 escenarios, 18 personajes, 50 cartas y 100 objetos | ✅ |
+| Diseño propio de tela y tinta, dos letras nuevas, nombre e ícono (2.2.0) | ✅ |
 | 10 idiomas | ✅ Falta que los revisen personas nativas |
 | Gratis, un anuncio por nivel, 3 USD por todo, donación | ✅ en el juego. El cobro real espera tus cuentas |
-| Página y programas de Windows, Mac y Linux | ✅ La página oficial tiene la 2.1.0, con las descargas |
+| Página y programas de Windows, Mac y Linux | ✅ hechos. La página oficial sigue en la 2.1.0 hasta que autorices la 2.2.0 |
 | APK | ✅ de prueba. La definitiva se firma con tu llave |
-| Google Play (AAB), iPhone y ventana propia para Steam | ⏳ |
+| Google Play: paquete AAB, ficha en 10 idiomas, capturas y política de privacidad | ✅ El AAB se firma con tu llave |
+| Anuncios y cobro reales; app de iPhone | ⏳ Necesitan tus cuentas |
+| Steam | 🔄 El programa ya abre en su propia ventana, pero usa el Edge o Chrome del equipo. Falta decidir si se le mete uno propio (pesaría unos 100 MB más) |
 
 ## Qué se comprobó
 
 - Un robot terminó la campaña desde cero: 300 de 300 estrellas y los 100 objetos, sin pagar.
 - Salieron 100 anuncios, uno por nivel. Repetir un nivel no muestra otro. La edición de pago no muestra ninguno.
 - Los 5 modos en grupo terminan bien.
-- 10 idiomas en 4 tamaños de pantalla y 22 pantallas: nada se sale ni queda muy chico.
-- Con el procesador 6 veces más lento, abre en 0,4 segundos y va a 60 cuadros.
-- El programa de Linux abre.
+- 10 idiomas en 4 tamaños de pantalla y 25 pantallas: nada se sale ni queda muy chico.
+- Con el procesador 6 veces más lento, abre en 0,5 segundos y va a 60 cuadros.
+- El programa de Linux arranca y carga la 2.2.0.
+- El AAB pasa la revisión de la herramienta oficial de Google (bundletool).
 
 **Sin comprobar:** la APK en un celular de verdad, los programas en Windows y Mac, y si a la gente le divierte. Eso último solo lo dicen personas jugando.
 
@@ -41,7 +45,7 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 |---|---|---|
 | 1 | Probar la APK, leer la historia y mirar los diseños | Decirme qué cambiar |
 | 2 | Confirmar el nombre y la edad mínima | Sin nombre no hay marca ni ficha |
-| 3 | Unir el PR #5 y crear la etiqueta `v2.1.0` | La APK definitiva sale firmada sola |
+| 3 | Unir el PR #5 y crear la etiqueta `v2.2.0` | La APK y el AAB definitivos salen firmados solos |
 | 4 | Enlace para donar y grupo de la comunidad | Se ponen en `juego/config.js` |
 | 5 | Cuentas de Google Play y AdMob | Conectar anuncios y compras |
 

@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#f1e8d4"));
+        web.setBackgroundColor(Color.parseColor("#d6e2da"));
         setContentView(web);
         if (Build.VERSION.SDK_INT >= 30) {
             web.setOnApplyWindowInsetsListener((View v, WindowInsets in) -> {

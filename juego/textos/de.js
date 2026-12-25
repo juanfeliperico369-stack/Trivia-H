@@ -359,7 +359,7 @@ Lavendel
 Schiefertafel
 Rote Tinte
 Morgenröte
-Linie
+Stoff und Tinte
 Marker
 Doppellinie
 Heftnaht

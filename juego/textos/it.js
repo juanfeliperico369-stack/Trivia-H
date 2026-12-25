@@ -359,7 +359,7 @@ Lavanda
 Lavagna
 Inchiostro rosso
 Aurora
-Linea
+Stoffa e inchiostro
 Pennarello
 Doppia linea
 Imbastitura

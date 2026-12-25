@@ -359,7 +359,7 @@ Lavender
 Blackboard
 Red ink
 Aurora
-Line
+Cloth and ink
 Marker
 Double line
 Basting

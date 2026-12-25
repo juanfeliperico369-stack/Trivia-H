@@ -19,9 +19,9 @@ const versiones = [...new Set(files.map(f => ver(f).join('.')))];
 const filas = versiones.map((v, i) => '<section><h2>Versión ' + esc(v) + (i === 0 ? ' <span>la más nueva</span>' : '') + '</h2><ul>' +
   sums.filter(s => ver(s[1]).join('.') === v).map(s => '<li><a href="' + esc(s[1]) + '" download>' + esc(tipo(s[1])) + '</a> <small>' + esc(kb(s[1])) +
     '</small><code>SHA-256 ' + esc(s[0]) + '</code></li>').join('') + '</ul></section>').join('');
-const css = 'body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f1e8d4;color:#15130f}main{max-width:640px;margin:auto;padding:24px 16px 48px}' +
+const css = 'body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#d6e2da;color:#1c1b3f}main{max-width:640px;margin:auto;padding:24px 16px 48px}' +
   'h1{font-size:1.6rem;margin:0 0 4px}h1+p{margin:0 0 24px}h2{font-size:1.1rem;border-bottom:2px dashed #b8322a;padding-bottom:4px}h2 span{font-size:.75rem;background:#b8322a;color:#fff;padding:2px 8px;vertical-align:middle}' +
-  'ul{list-style:none;padding:0;margin:0}li{margin:0 0 14px}a{display:inline-flex;align-items:center;min-height:44px;color:#15130f;font-weight:600}small{margin-left:6px;opacity:.75}' +
+  'ul{list-style:none;padding:0;margin:0}li{margin:0 0 14px}a{display:inline-flex;align-items:center;min-height:44px;color:#1c1b3f;font-weight:600}small{margin-left:6px;opacity:.75}' +
   'code{display:block;font-size:.72rem;word-break:break-all;opacity:.7}footer{margin-top:32px;font-size:.85rem;opacity:.8}';
 const csp = "default-src 'none'; style-src 'sha256-" + crypto.createHash('sha256').update(css, 'utf8').digest('base64') + "'; img-src 'self'; base-uri 'none'; form-action 'none'";
 fs.writeFileSync(path.join(D, 'index.html'), '<!DOCTYPE html><html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +

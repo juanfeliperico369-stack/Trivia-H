@@ -359,7 +359,7 @@ Lavanda
 Pizarra
 Tinta roja
 Aurora
-Línea
+Tela y tinta
 Marcador
 Doble línea
 Hilván

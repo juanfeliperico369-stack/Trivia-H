@@ -1,6 +1,6 @@
 # Retazo · La historia de HILVANA
 
-*Versión 2.1.0. Se arma sola desde `juego/historia.js` con `node tools/documentos.js`: si cambias la historia, corrígela allá. La versión ilustrada está en `docs/HISTORIA.html`.*
+*Versión 2.2.0. Se arma sola desde `juego/historia.js` con `node tools/documentos.js`: si cambias la historia, corrígela allá. La versión ilustrada está en `docs/HISTORIA.html`.*
 
 ## De qué trata
 

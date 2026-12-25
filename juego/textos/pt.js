@@ -359,7 +359,7 @@ Lavanda
 Lousa
 Tinta vermelha
 Aurora
-Linha
+Tecido e tinta
 Marcador
 Linha dupla
 Alinhavo
