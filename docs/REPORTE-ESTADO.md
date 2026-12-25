@@ -20,7 +20,7 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 | 16 escenarios, 18 personajes, 50 cartas y 100 objetos | ✅ |
 | 10 idiomas | ✅ Falta que los revisen personas nativas |
 | Gratis, un anuncio por nivel, 3 USD por todo, donación | ✅ en el juego. El cobro real espera tus cuentas |
-| Página y programas de Windows, Mac y Linux | ✅ La página oficial tiene la 2.0.0, con las descargas. La 2.1.0 está lista en la rama y falta tu permiso para publicarla |
+| Página y programas de Windows, Mac y Linux | ✅ La página oficial tiene la 2.1.0, con las descargas |
 | APK | ✅ de prueba. La definitiva se firma con tu llave |
 | Google Play (AAB), iPhone y ventana propia para Steam | ⏳ |
 

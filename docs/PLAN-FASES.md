@@ -13,14 +13,14 @@ atrás a pulir cuando haga falta.
 | Página gratis con todo abierto, donar, descargas y dónde comprar | ✅ Publicada el 25‑dic, con permiso del autor. ⏳ 👤 Los enlaces de `juego/config.js` |
 | Estética de cómic ruda y cambiante | ✅ |
 | Gráficos vectoriales en 2D: 16 escenarios, 18 personajes y color en las cartas (`juego/escenas.js`) | ✅ |
-| 10 idiomas, 655 textos cada uno (`node tools/textos.js`) | ✅ ⏳ 👤 Revisión de personas nativas |
+| 10 idiomas, 710 textos cada uno (`node tools/textos.js`) | ✅ ⏳ 👤 Revisión de personas nativas |
 | Optimizar | ✅ Con el procesador 6 veces más lento abre en 0,4 s y va a 60 cuadros |
 | Programas de Windows, Mac y Linux, y la edición de pago | ✅ armados. ⏳ 👤 Probarlos en un Windows y un Mac de verdad |
 | APK 2.1.0 de prueba | ✅ ⏳ 👤 Probarla en celulares; la definitiva sale con la etiqueta `v2.1.0` |
 | Negocio, lanzamiento, comunidad, historia y diseños | ✅ |
 | AAB para Google Play y app de iPhone | ⏳ Después de las cuentas |
 | Ventana propia en el programa de computador (Steam) | ⏳ |
-| **2.1.0:** los cinco ajustes de la historia: la caja se abre en los tres finales, el perdón del mago, voz para el gato y el granjero, tres decisiones y el tomo 11 | ✅ ⏳ 👤 Falta tu permiso para publicarla en la página |
+| **2.1.0:** los cinco ajustes de la historia: la caja se abre en los tres finales, el perdón del mago, voz para el gato y el granjero, tres decisiones y el tomo 11 | ✅ Publicada en la página el 25‑dic |
 
 ## F0 · Base (20‑dic‑2026)
 
