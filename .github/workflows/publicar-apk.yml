@@ -36,4 +36,6 @@ jobs:
           ANDROID_BT="$S/android-15" ANDROID_JAR="$S/android-35/android.jar" HILVANA_KS="$RUNNER_TEMP/k.p12" HILVANA_KS_PASS="$P" bash tools/apk.sh
           ANDROID_BT="$S/android-15" ANDROID_JAR="$S/android-35/android.jar" HILVANA_KS="$RUNNER_TEMP/k.p12" HILVANA_KS_PASS="$P" bash tools/aab.sh
           rm -f "$RUNNER_TEMP/k.p12"
-          gh release create "$TAG" dist/HILVANA-*.apk dist/HILVANA-*.aab dist/HILVANA-*.html dist/SHA256SUMS.txt --title "HILVANA $TAG" --generate-notes --verify-tag
+          # Si la etiqueta se creó desde la página de versiones de GitHub, la versión ya existe: solo se le suben los archivos.
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "HILVANA $TAG" --generate-notes --verify-tag
+          gh release upload "$TAG" dist/HILVANA-*.apk dist/HILVANA-*.aab dist/HILVANA-*.html dist/SHA256SUMS.txt --clobber
