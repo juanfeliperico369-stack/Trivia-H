@@ -1,10 +1,15 @@
 # Relevo y prompt de HILVANA (nombre provisional) · Cartas para Historias
 
-> Estado (21‑dic‑2026): versión 1.0.0 con la F1 casi completa. Lo que sigue: la APK, la activación de Pages por el
-> titular y la F2, con su estado en `docs/PLAN-FASES.md`. Construir: `node tools/build.js`.
-> APK: `bash tools/apk.sh`, con `ANDROID_BT`, `ANDROID_JAR`, `HILVANA_KS` y `HILVANA_KS_PASS`. La llave la tiene el titular.
+> **Estado (25‑dic‑2026): versión 2.2.0, completa,** en la rama `claude/confident-turing-nh28px` (PR #5). La página oficial ya tiene la 2.2.0; `main` sigue atrás. Detalle: `docs/REPORTE-ESTADO.md`.
+> **Lo que sigue, en orden:** 1) lo que el autor corrija después de probarla; 2) unir el PR y la etiqueta `v2.2.0` (👤); 3) anuncios, compras y app de iPhone cuando existan las cuentas; 4) decidir si el programa de Steam lleva navegador propio.
+> **Arte (2.2.0):** todo sale de `juego/escenas.js`: `mano()` tuerce el trazo, `retazo()` hace la tela de los lugares y `tinta()` los personajes y objetos. Las reglas para no caer en lo genérico están en `docs/DISENO.md`. El ícono sale de `tools/icono.js`.
+> **Mapa del código:** la skill `hilvana-desarrollo`. **Comprobar:** `node tools/textos.js`, `node tools/semillas.js` y `node tools/bot.js campana|gente|idiomas` (se pueden correr a la vez).
+> **Publicar en `gh-pages`** (cada vez con permiso del autor): `bash tools/escritorio.sh`, `node tools/build.js`, copia `dist/web/` encima sin borrar las `descargas/` viejas, y corre `node tools/descargas.js <gh-pages>/descargas`.
+> **APK:** `bash tools/apk.sh`, con `ANDROID_BT`, `ANDROID_JAR`, `HILVANA_KS` y `HILVANA_KS_PASS`; con `--prueba` usa una llave desechable y otro paquete, y se instala al lado de la publicada. La llave de verdad la tiene el titular.
+> **AAB de Google Play:** `bash tools/aab.sh`, con las mismas variables (`--prueba` lo arma sin firmar). La etiqueta `vX.Y.Z` arma y firma los dos. **Tiendas:** `docs/FICHA-TIENDAS.md` y `node tools/capturas.js <idioma>`.
 > Huella SHA‑256 del certificado: `3fe1e023d5d73e2d29383053eee41044567ee2079971c494b137298e4641d213`.
-> Ninguna IA genera otra llave sin que el titular lo pida.
+> Ninguna IA genera otra llave de publicación sin que el titular lo pida.
+> **Lo de abajo es el prompt original del 19‑dic.** Sirve para la idea y las reglas; en el estado y el código manda lo de arriba.
 > Cópialo entero en la sesión nueva (Claude, Codex, Gemini u otra IA) que se encargará de este juego.
 > Escrito el 19‑dic‑2026 por el Claude encargado de Nexus Caos. «HILVANA» es un nombre **provisional**:
 > viene de *hilvanar*, unir con puntadas rápidas, que es lo que hace el jugador con sus cartas. El autor decide el final.
@@ -39,6 +44,7 @@ El juego está en `juego/` y los documentos en `docs/`:
 | Archivo | Qué es |
 |---|---|
 | `docs/DISENO.md` | Documento de diseño: concepto, componentes, 5 modos, cómo se juzga, ideas futuras |
+| `juego/especiales.js` | F2: cartas especiales (Giro, Flashback, Narrador mentiroso y Comodín) y 20 retos, cada uno se apaga en el inicio |
 | `juego/contenido.js` | 50 cartas (17 personajes, 17 objetos, 16 lugares) y 100 propósitos |
 | `juego/app.js` + `juego/index.html` | Prototipo jugable pasando el celular: configuración, reloj con sonido y vibración, voto del grupo, marcador, vidas, el hilo de la historia y la pantalla final |
 | `docs/RELEVO.md` | Este documento |

@@ -2,16 +2,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.infinitetree.hilvana">
     <uses-permission android:name="android.permission.VIBRATE" />
+    <supports-screens android:resizeable="true" android:largeScreens="true" android:xlargeScreens="true" />
     <application
-        android:label="HILVANA"
+        android:label="@string/nombre"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:usesCleartextTraffic="false"
         android:hardwareAccelerated="true"
+        android:appCategory="game"
         android:theme="@style/Tema">
         <activity
-            android:name=".MainActivity"
+            android:name="com.infinitetree.hilvana.MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density"

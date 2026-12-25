@@ -1,5 +1,35 @@
 # Cartas para Historias — documento de diseño (idea original de OneZero)
-*Nombre provisional: **HILVANA** (de «hilvanar» una historia; 19‑dic‑2026). Otras propuestas: "Hilo", "Cuentacartas", "Relato Rápido", "Nexo de Historias". Prompt para su sesión: [`PROMPT-SESION-HILVANA.md`](PROMPT-SESION-HILVANA.md).*
+*Nombre provisional: **HILVANA** (de «hilvanar» una historia; 19‑dic‑2026). Otras propuestas: "Hilo", "Cuentacartas", "Relato Rápido", "Nexo de Historias". Desde la 2.0 manda el § 0; lo demás sigue vigente para los modos en grupo.*
+
+## 0. Cómo es la 2.0
+
+**Dos juegos con las mismas 50 cartas.** Solo: coser cartas en la campaña. Con tu gente: contar historias en voz alta.
+
+**Coser.** Cada carta lleva dos de ocho hilos: Misterio, Risa, Susto, Viaje, Magia, Corazón, Ingenio y Fiesta. Dos cartas se unen si comparten al menos uno.
+
+| Regla | Puntos |
+|---|---|
+| Una puntada | 10 |
+| Las dos cartas comparten los dos hilos | 30 |
+| Seguir con el mismo hilo | Multiplica ×2, ×3… hasta ×5 |
+| La cadena trae personaje, objeto y lugar | +20 |
+
+**Un nivel** son tres viñetas. Cada tomo repite este ritmo: cadena larga, hilo pedido, puente entre dos cartas, orden de tipos, puntaje, reloj, hilo cortado, puente, puntaje y duelo. Las cartas entran de a poco: 14 en el primer tomo y las 50 en el último.
+
+**El duelo** es por turnos, con tres vidas y contra quien cuida el lugar.
+
+**Lo que se gana.** Un objeto por nivel, 100 en total. Hay ocho tipos: hilos, reversos, papeles, retratos, trazos, viñetas, golpes y títulos. Ninguno da ventaja. También se cambian por carretes, que salen al jugar.
+
+**Los canales** (`tools/build.js --canal`):
+
+| Canal | Empieza | Anuncios | Compras |
+|---|---|---|---|
+| `web` | Todo abierto | Pausa propia, sin red de anuncios | Donar y enlaces a las tiendas |
+| `play`, `ios` | De cero | Uno por nivel superado, 100 como máximo | Todo abierto, objetos y donación |
+| `pago` | Todo abierto | Ninguno | Ninguna |
+
+**La estética:** todo está cosido, como el pueblo. Los lugares son retazos estampados con pespunte; los personajes, tinta índigo pegada con hilván rojo; los botones, parches con corte de tijera de zigzag; los retratos, bordados en su bastidor. Dos colores cambian con cada tomo. **Para no volver a lo genérico:** nada de marcos negros parejos, sombras de bloque, trama de puntos ni íconos de catálogo; todo trazo pasa por `mano()` y todo personaje es asimétrico y tiene un remiendo. Se ve completa en `docs/DISENOS.html`, y la historia en `docs/HISTORIA.md`.
+
 
 ## 1. Concepto
 Un juego de cartas para contar historias rápidas y **verosímiles**. Cada jugador recibe cartas de **personajes,
@@ -10,7 +40,7 @@ historia tiene sentido y si usó las cartas.
 **Pilares**: pensar rápido · lógica sobre azar · reír en grupo · presión del reloj.
 
 ## 2. Componentes
-- **50 cartas**: 17 personajes, 17 objetos y 16 lugares (ver `contenido.js`; ejemplos: Perro bailarín,
+- **50 cartas**: 17 personajes, 17 objetos y 16 lugares (ver `juego/contenido.js`; ejemplos: Perro bailarín,
   Llave oxidada, Casa en la montaña).
 - **100 papelitos de propósito**: "Un misterio: alguien perdió algo muy importante", "Un comercial de televisión",
   "Una leyenda de tu pueblo"…

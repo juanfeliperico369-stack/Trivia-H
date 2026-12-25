@@ -25,7 +25,7 @@ public class MainActivity extends Activity {
             if (texto == null) return;
             if (texto.length() > 4000) texto = texto.substring(0, 4000);
             final Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texto);
-            runOnUiThread(() -> { try { startActivity(Intent.createChooser(i, "Compartir la historia")); } catch (Exception e) { } });
+            runOnUiThread(() -> { try { startActivity(Intent.createChooser(i, null)); } catch (Exception e) { } });
         }
     }
 
@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#f4eee1"));
+        web.setBackgroundColor(Color.parseColor("#d6e2da"));
         setContentView(web);
         if (Build.VERSION.SDK_INT >= 30) {
             web.setOnApplyWindowInsetsListener((View v, WindowInsets in) -> {

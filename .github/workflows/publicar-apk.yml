@@ -1,5 +1,5 @@
-# Al subir una etiqueta vX.Y.Z: APK firmada con la llave del titular (secretos HILVANA_KS_B64 = base64 -w0 hilvana.p12,
-# HILVANA_KS_PASS = su contraseña) y la versión (Release) con la APK, el HTML y las sumas. Sin secretos, avisa y no publica.
+# Al subir una etiqueta vX.Y.Z: APK y paquete de Google Play (AAB) firmados con la llave del titular (secretos HILVANA_KS_B64 = base64 -w0 hilvana.p12,
+# HILVANA_KS_PASS = su contraseña) y la versión (Release) con la APK, el AAB, el HTML y las sumas. Sin secretos, avisa y no publica.
 name: Publicar APK
 on:
   push:
@@ -34,5 +34,6 @@ jobs:
           unzip -q build-tools_r35.0.1_linux.zip && unzip -q platform-35_r02.zip && cd "$GITHUB_WORKSPACE"
           echo "$K" | base64 -d > "$RUNNER_TEMP/k.p12"
           ANDROID_BT="$S/android-15" ANDROID_JAR="$S/android-35/android.jar" HILVANA_KS="$RUNNER_TEMP/k.p12" HILVANA_KS_PASS="$P" bash tools/apk.sh
+          ANDROID_BT="$S/android-15" ANDROID_JAR="$S/android-35/android.jar" HILVANA_KS="$RUNNER_TEMP/k.p12" HILVANA_KS_PASS="$P" bash tools/aab.sh
           rm -f "$RUNNER_TEMP/k.p12"
-          gh release create "$TAG" dist/HILVANA-*.apk dist/HILVANA-*.html dist/SHA256SUMS.txt --title "HILVANA $TAG" --generate-notes --verify-tag
+          gh release create "$TAG" dist/HILVANA-*.apk dist/HILVANA-*.aab dist/HILVANA-*.html dist/SHA256SUMS.txt --title "HILVANA $TAG" --generate-notes --verify-tag
