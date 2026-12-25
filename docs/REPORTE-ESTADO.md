@@ -20,7 +20,7 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 | 16 escenarios, 18 personajes, 50 cartas y 100 objetos | ✅ |
 | 10 idiomas | ✅ Falta que los revisen personas nativas |
 | Gratis, un anuncio por nivel, 3 USD por todo, donación | ✅ en el juego. El cobro real espera tus cuentas |
-| Página y programas de Windows, Mac y Linux | ✅ armados. La página pública sigue en la 1.2.0 |
+| Página y programas de Windows, Mac y Linux | ✅ La página oficial ya tiene la 2.0.0, con las descargas |
 | APK | ✅ de prueba. La definitiva se firma con tu llave |
 | Google Play (AAB), iPhone y ventana propia para Steam | ⏳ |
 
@@ -42,9 +42,8 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 | 1 | Probar la APK, leer la historia y mirar los diseños | Decirme qué cambiar |
 | 2 | Confirmar el nombre y la edad mínima | Sin nombre no hay marca ni ficha |
 | 3 | Unir el PR #5 y crear la etiqueta `v2.0.0` | La APK definitiva sale firmada sola |
-| 4 | Autorizar la publicación de la página | Que la 2.0 quede en línea |
-| 5 | Enlace para donar y grupo de la comunidad | Se ponen en `juego/config.js` |
-| 6 | Cuentas de Google Play y AdMob | Conectar anuncios y compras |
+| 4 | Enlace para donar y grupo de la comunidad | Se ponen en `juego/config.js` |
+| 5 | Cuentas de Google Play y AdMob | Conectar anuncios y compras |
 
 ## Qué más se puede hacer
 

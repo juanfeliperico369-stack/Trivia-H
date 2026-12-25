@@ -10,7 +10,7 @@ atrás a pulir cuando haga falta.
 | Hilo del día, Hilo infinito, Mi libro y «Cuéntala en voz alta» | ✅ |
 | Gratis desde cero: 100 objetos que se ganan jugando, uno por nivel | ✅ |
 | Un anuncio por nivel superado, 100 como máximo; «todo abierto» de 3 USD; objetos sueltos; donación | ✅ en el juego. ⏳ 👤 Las cuentas de AdMob, Google Play y Apple para conectar el cobro real |
-| Página gratis con todo abierto, donar, descargas y dónde comprar | ✅ en el código. ⏳ 👤 Permiso para publicarla en `gh-pages`, y los enlaces de `juego/config.js` |
+| Página gratis con todo abierto, donar, descargas y dónde comprar | ✅ Publicada el 25‑dic, con permiso del autor. ⏳ 👤 Los enlaces de `juego/config.js` |
 | Estética de cómic ruda y cambiante | ✅ |
 | Gráficos vectoriales en 2D: 16 escenarios, 18 personajes y color en las cartas (`juego/escenas.js`) | ✅ |
 | 10 idiomas, 655 textos cada uno (`node tools/textos.js`) | ✅ ⏳ 👤 Revisión de personas nativas |

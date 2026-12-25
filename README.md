@@ -10,7 +10,7 @@
 Es un juego de **OneZero** por **Infinite Tree**, hermano de [Nexus Caos](https://github.com/juanfeliperico369-stack/unonexus).
 
 ## Jugar
-Abre `juego/index.html`, o la [página oficial](https://juanfeliperico369-stack.github.io/Trivia-H/) (tiene la 1.2.0 hasta que se publique la 2.0).
+Abre `juego/index.html`, o la [página oficial](https://juanfeliperico369-stack.github.io/Trivia-H/).
 
 ## Armar
 | Qué | Comando |
