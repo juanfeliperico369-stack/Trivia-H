@@ -2,7 +2,7 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5m98OeR4Nd9mwq7MyX8oc3KXesqnwlnrNxPS89v90bY=' 'sha256-Sgf0N+YdysXIrGRMM3vGFQ+x8QUuCHvJtJkb8b5cawo='; style-src 'sha256-UAyv/pLDrbiJCiX5oKdJO9ckY+wsfS/q98O3ZiDtBNo='; img-src 'self' data:; font-src data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NyylwX/73JdKfAI+e3TJKCxZ88QiU45DGuTIudX3W3A=' 'sha256-Sgf0N+YdysXIrGRMM3vGFQ+x8QUuCHvJtJkb8b5cawo='; style-src 'sha256-MgSUsIbwor5VneJC43eZFJGncaFqO9dCwu+2pnU/xCo='; img-src 'self' data:; font-src data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15130f">
@@ -26,7 +26,7 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;to
 .velo .hoja:focus{outline:0}
 #app{transition:none}
 .tomo-0{--ac:#b8322a;--cielo:#e9b9a2}.tomo-1{--ac:#ad4b08;--cielo:#f4c777}.tomo-2{--ac:#3f5272;--cielo:#a9b8c9}.tomo-3{--ac:#17648a;--cielo:#9fcbdc}.tomo-4{--ac:#7d2f86;--cielo:#c9aedb}
-.tomo-5{--ac:#8a3a3a;--cielo:#e3b0b0}.tomo-6{--ac:#1b6a5a;--cielo:#9fd2c2}.tomo-7{--ac:#4c6a12;--cielo:#cbd98a}.tomo-8{--ac:#57429e;--cielo:#b9b2e3}.tomo-9{--ac:#a3243b;--cielo:#f0a58c}
+.tomo-10{--ac:#6a3d74;--cielo:#f3cf8e}.tomo-5{--ac:#8a3a3a;--cielo:#e3b0b0}.tomo-6{--ac:#1b6a5a;--cielo:#9fd2c2}.tomo-7{--ac:#4c6a12;--cielo:#cbd98a}.tomo-8{--ac:#57429e;--cielo:#b9b2e3}.tomo-9{--ac:#a3243b;--cielo:#f0a58c}
 .pag{max-width:680px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
 .centro{text-align:center}
 h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:1;letter-spacing:.01em;margin:.35em 0;text-transform:uppercase}
@@ -252,6 +252,7 @@ No se pudo copiar
 Inventa rápido. Que tenga lógica.
 Campaña
 Nivel {0} · {1}
+Tomo {0}
 Terminada
 Con tu gente
 De 2 a 10 personas, un solo celular
@@ -272,7 +273,6 @@ Seguir
 Saltar
 Siguiente
 Tomos
-Tomo {0}
 Nivel {0}
 Seguir la historia
 Tu historia va en el tomo {0}
@@ -301,6 +301,7 @@ Duelo
 {0} cartas cosidas
 Al superarlo ganas
 Jugar
+Noche {0}
 {0} no cose aquí
 Descoser
 Pista
@@ -333,12 +334,11 @@ Se sostiene con lo que la gente quiera dar. Si te gusta, cuéntaselo a alguien.
 Donar
 Invitar a alguien
 Inventa historias con cartas. Es gratis y no pide internet:
-Había una vez una polilla que tenía hambre de finales…
-Desde entonces, en Retazo dejan una luz prendida.
-La primera puntada es tuya.
 Fin
 Una idea original de OneZero. Hecho por Infinite Tree.
 Gracias por terminar lo que empezaste.
+Cinco noches después del final, con la voz del final que elegiste. Aquí no hay anuncios.
+Leer el cuento completo
 Usa las cartas en ese orden. Que tenga lógica. Nadie graba.
 Terminé
 Buena historia
@@ -647,6 +647,13 @@ Estaba vigilando. Con los ojos cerrados se oye mejor.
 Suena un celular sin batería. Al otro lado, un aleteo.
 Así terminaba: alguien apaga la luz y dice buenas noches. Gracias. Buenas noches.
 Voy a tratar de asustarte. Si no me sale, finge un poquito.
+El celular sigue sonando. ¿Qué haces?
+Contestar
+No cuelgues. Solo quería oír cómo respira alguien que sí termina las cosas.
+Desde que contestaste, el hospital deja una línea abierta para quien no puede dormir.
+Dejarlo sonar
+Sonó siete veces. En la última, una voz dijo «buenas noches» y colgó.
+El celular no volvió a sonar. Yo igual le digo buenas noches, por si acaso.
 El tren que no llega
 El tren nocturno lleva tres días saliendo de la misma estación.
 El mapa está mordido. Se puede navegar sin tierra, pero no sin destino.
@@ -668,14 +675,23 @@ Del castillo quedan una torre, una silla y un príncipe que barre.
 Todos lloraron el final de mi reino. Ahora no recuerdan cuál fue. Eso duele más.
 Yo no tengo poderes. Tengo tiempo. A veces es lo mismo.
 El espejo que miente dice que todo está bien. Por primera vez, alguien se lo agradece.
+Quise comprar el castillo. Me dijeron que lo que falta no tiene precio. Qué grosería tan bonita.
 Barro porque un reino limpio parece que fuera a volver.
 El final era sencillo: la gente se fue, pero se fue junta. Cose eso. Lo demás es piedra.
 Pelearé con cortesía. Perder ya sé.
+El príncipe te ofrece la escoba. ¿Qué haces?
+Barrer a su lado
+Nunca me habían ayudado a limpiar lo que no volvió.
+Ahora barremos entre varios. Los domingos llega gente y cada quien trae su silla.
+Invitarlo a sentarse
+Qué raro. El polvo se ve más bonito cuando uno no pelea con él.
+El castillo sigue lleno de polvo. Puse otra silla al lado de la mía.
 Una nave con goteras
 El roto del pueblo ya se ve desde el espacio. Por ahí se escapan los nombres de las cosas.
 Calculé la tristeza del universo. Me dio fracción.
 La cámara del futuro saca una foto: el pueblo en blanco y una polilla en la mitad, llorando.
 Según mis datos, ella no digiere los finales. Los prueba y no le quedan.
+Le puse alas al tractor y una canaleta a la gotera. Una de las dos funcionó, y no fue la canaleta.
 Alguien dejó un planeta de juguete en la ventana. Tiene un país que se llama Retazo.
 Conclusión: no hay que detenerla. Hay que terminarla. Suena feo, pero es bonito.
 Iniciando duelo. Advertencia: me puedo oxidar de la emoción.
@@ -695,22 +711,61 @@ La caja se abre cuando alguien termina lo que empezó. No la quemes: ya probé.
 El reloj de arena está roto. Aun así, algo se está acabando.
 Llévate los finales que quieras. Ella te espera arriba, donde se ve todo.
 Voy a tener valor durante tres minutos. Cuéntalos tú.
+El dragón te muestra un final que no es tuyo. ¿Qué haces?
+Leerlo
+Ahora sabes cómo termina. Cuídalo: un final contado antes de tiempo se marchita.
+Leíste un final ajeno y no se lo contaste a nadie. Yo todavía presumo de tu silencio.
+Dejarlo cerrado
+Lo dejaste cerrado. Eso también es valor, y del que a mí sí me sale.
+El libro que no abriste sigue aquí. Le puse una nota: «Reservado para quien le toque».
 El último renglón
 Desde la azotea se ve Retazo entero: la mitad cosida, la mitad en blanco.
 Me inventaron una noche y se quedaron dormidos. ¿Sabes lo que es vivir en un «y entonces»?
 Probé todos los finales del pueblo. Ninguno era de mi talla.
 No subiste sin compañía. Todo el pueblo te está prestando hilo.
+Yo te empecé, Polilla, y me quedé dormido. Perdóname. Esta vez me quedo hasta el final.
 Si me terminas mal, me quedo mal para siempre. Piénsalo.
 Espera… Esa puntada sí se siente mía.
 Cose, entonces. Voy a soltar cada puntada que no me crea.
 ¿Cómo termina la historia de la Polilla?
 Se queda en Retazo
 La Polilla dejó de comerse las historias y empezó a contarlas. Dicen que las remata mejor que nadie: sabe lo que duele un cuento a medias.
+Esa noche se abrió la caja que tenía tu nombre. Adentro estaban los finales que ella había mordido, cosidos uno por uno.
+Había una vez una polilla que tenía hambre de finales…
 Vuela hacia la luz
 Le cosiste unas alas con retazos de todo el pueblo. Voló hacia la luz, como le tocaba, y esa noche nadie dejó un cuento a medias.
+Al volver encontraste abierta la caja que tenía tu nombre. Adentro había una linterna prendida y una nota: «Para el camino de regreso».
+Desde entonces, en Retazo dejan una luz prendida.
 Recibe la aguja
-Le entregaste la aguja. Ahora es ella quien cose de noche. Y tu caja por fin se abrió: adentro había una página en blanco.
+Le entregaste la aguja. Ahora es ella quien cose de noche.
+Entonces se abrió la caja que tenía tu nombre. Adentro había una página en blanco.
+La primera puntada es tuya.
 Retazo despertó completo. Al pie de la última página quedó un espacio vacío. Es para la historia que vas a contar esta noche, con tu gente.
+Lo que contó la Polilla
+La tienda cerró tarde. Junto al mostrador había una silla nueva, y alguien con alas esperaba su turno para contar.
+Cada noche llega una carta sin remitente. Huele a luz y trae un pedazo de cuento.
+En la biblioteca queda una lámpara prendida. Ella cose despacio y te va contando lo que cose.
+Esta me la sé completa. Bueno, casi. Por eso te guardé la aguja.
+Hoy vino más gente. La abuela dice que es por el café. Yo sé que es por mí.
+El mago se sentó en primera fila. No cerró los ojos ni una vez.
+Me tembló la voz en la mitad. Nadie se burló. El perro bailó un poquito, para acompañar.
+Esta es la última parte. Mañana cuenta alguien más y yo me siento a escuchar.
+Te escribo desde donde da la luz. Se ve todo, menos lo que uno dejó atrás. Eso hay que contarlo.
+Aquí no se come. Nadie me lo había dicho. Lo raro es que no me hace falta.
+Vi al mago desde arriba. Tiene la ventana abierta por si vuelvo. Iré de visita.
+A veces la luz parpadea. Entonces leo tus puntadas y se me pasa.
+Esta es la última carta. No se acabó el cuento: es que ya puedes seguirlo tú.
+Enhebra tú, que a mí todavía me tiemblan las patas. Yo te digo por dónde va.
+Hoy me pinché. El príncipe dice que eso cuenta como experiencia.
+El mago me trajo hilo. No supo qué decir, así que se quedó hasta tarde.
+Ya sé coser sin mirar. Pero miro, porque me gusta.
+Esta costura la cierras tú. Yo sostengo la tela.
+«Había una vez una polilla que nació en mitad de una frase. Buscó el resto en la luz, en la ropa y en la sopa.»
+«Tenía hambre de finales. Se comió uno alegre, uno de miedo y uno de amor, y seguía vacía: eran de otra gente.»
+«Un día supo quién la había empezado. Quiso enojarse, pero el mago lloraba como lloran quienes sí se acuerdan.»
+«Entonces alguien subió a la azotea con una aguja. No traía un final. Traía tiempo, que es de lo que están hechos.»
+«Y la polilla entendió que su cuento no estaba roto. Estaba abierto, como una puerta cuando esperan a alguien.»
+Ahora sí: fin. O, como decimos en Retazo, buenas noches.
 Todo empezó así
 Una noche cualquiera
 Nadie lo esperaba
@@ -910,6 +965,7 @@ Couldn't copy
 Make it up fast. Make it make sense.
 Campaign
 Level {0} · {1}
+Volume {0}
 Finished
 With your people
 2 to 10 people, one phone
@@ -930,7 +986,6 @@ Continue
 Skip
 Next
 Volumes
-Volume {0}
 Level {0}
 Continue the story
 Your story is in volume {0}
@@ -959,6 +1014,7 @@ Duel
 {0} cards stitched
 Beat it to win
 Play
+Night {0}
 {0} won't stitch here
 Unpick
 Hint
@@ -991,12 +1047,11 @@ It lives on whatever people want to give. If you like it, tell someone.
 Donate
 Invite someone
 Make up stories with cards. It's free and needs no internet:
-Once upon a time there was a moth hungry for endings…
-Ever since, Retazo leaves one light on.
-The first stitch is yours.
 The End
 An original idea by OneZero. Made by Infinite Tree.
 Thank you for finishing what you started.
+Five nights after the ending, in the voice of the ending you chose. No ads here.
+Read the whole tale
 Use the cards in that order. Make it make sense. Nobody is recording.
 I'm done
 Good story
@@ -1305,6 +1360,13 @@ I was on watch. You hear better with your eyes closed.
 A phone with no battery rings. On the other end, a flutter.
 So that's how it ended: someone turns off the light and says good night. Thank you. Good night.
 I'm going to try to scare you. If it doesn't work, pretend a little.
+The phone keeps ringing. What do you do?
+Answer it
+Don't hang up. I just wanted to hear how someone breathes when they do finish things.
+Ever since you answered, the hospital keeps a line open for anyone who can't sleep.
+Let it ring
+It rang seven times. On the last one, a voice said “good night” and hung up.
+The phone never rang again. I still tell it good night, just in case.
 The train that never arrives
 The night train has been leaving the same station for three days.
 The map has been bitten. You can sail without land, but not without a destination.
@@ -1326,14 +1388,23 @@ All that's left of the castle is a tower, a chair and a prince who sweeps.
 Everyone wept at the end of my kingdom. Now they can't remember what it was. That hurts more.
 I have no powers. I have time. Sometimes it's the same thing.
 The lying mirror says everything is fine. For the first time, someone thanks it.
+I tried to buy the castle. They said what's missing has no price. What a lovely insult.
 I sweep because a clean kingdom looks like it might come back.
 The ending was simple: the people left, but they left together. Sew that. The rest is stone.
 I shall fight with courtesy. Losing I already know.
+The prince offers you the broom. What do you do?
+Sweep beside him
+No one had ever helped me clean up what didn't come back.
+Now several of us sweep. People come on Sundays, and everyone brings their own chair.
+Ask him to sit down
+How odd. Dust looks prettier when you stop fighting it.
+The castle is still full of dust. I put another chair next to mine.
 A leaky ship
 The tear in the town can be seen from space now. The names of things are leaking out through it.
 I calculated the sadness of the universe. I got a fraction.
 The camera from the future takes a picture: the town gone blank and a moth in the middle, crying.
 According to my data, she can't digest endings. She tries them on and they don't fit.
+I gave the tractor wings and the leak a gutter. One of the two worked, and it wasn't the gutter.
 Someone left a toy planet by the window. It has a country called Retazo.
 Conclusion: she must not be stopped. She must be finished. It sounds awful, but it's lovely.
 Starting duel. Warning: I may rust with emotion.
@@ -1353,22 +1424,61 @@ The box opens when someone finishes what they started. Don't burn it: I already 
 The hourglass is broken. Even so, something is running out.
 Take all the endings you want. She's waiting up there, where you can see everything.
 I'm going to be brave for three minutes. You count them.
+The dragon shows you an ending that isn't yours. What do you do?
+Read it
+Now you know how it ends. Take care of it: an ending told too soon withers.
+You read someone else's ending and told no one. I still brag about your silence.
+Leave it closed
+You left it closed. That's courage too, and it's the kind I can manage.
+The book you didn't open is still here. I left a note on it: “Reserved for whoever it belongs to.”
 The last line
 From the rooftop you can see all of Retazo: half of it sewn, half of it blank.
 They made me up one night and fell asleep. Do you know what it's like to live inside an “and then”?
 I tried on every ending in town. None of them was my size.
 You didn't come up here alone. The whole town is lending you thread.
+I started you, Moth, and I fell asleep. Forgive me. This time I'm staying to the end.
 If you end me badly, I stay that way forever. Think about it.
 Wait… That stitch does feel like mine.
 Sew, then. I'll undo every stitch I don't believe.
 How does the Moth's story end?
 She stays in Retazo
 The Moth stopped eating stories and started telling them. They say nobody finishes them better: she knows how much a half-told tale hurts.
+That night, the box with your name on it opened. Inside were the endings she had bitten, sewn back one by one.
+Once upon a time there was a moth hungry for endings…
 She flies to the light
 You sewed her wings from scraps of the whole town. She flew to the light, as moths should, and that night nobody left a tale half told.
+When you got back, the box with your name on it was open. Inside was a lit flashlight and a note: “For the way home.”
+Ever since, Retazo leaves one light on.
 She receives the needle
-You handed her the needle. Now she's the one who sews at night. And your box finally opened: inside was a blank page.
+You handed her the needle. Now she's the one who sews at night.
+Then the box with your name on it opened. Inside was a blank page.
+The first stitch is yours.
 Retazo woke up whole. At the foot of the last page there was an empty space left. It's for the story you're going to tell tonight, with your people.
+What the Moth told
+The shop closed late. By the counter there was a new chair, and someone with wings was waiting for a turn to tell.
+Every night a letter arrives with no sender. It smells of light and brings a piece of a tale.
+One lamp stays lit in the library. She sews slowly and tells you what she's sewing.
+I know this one all the way through. Well, almost. That's why I saved you the needle.
+More people came today. Grandma says it's the coffee. I know it's me.
+The wizard sat in the front row. He didn't close his eyes once.
+My voice shook halfway through. No one laughed at me. The dog danced a little, to keep me company.
+This is the last part. Tomorrow someone else tells one, and I'll sit and listen.
+I'm writing from where the light comes from. You can see everything except what you left behind. That has to be told.
+Nobody eats here. No one had warned me. The strange thing is, I don't miss it.
+I saw the wizard from above. He keeps his window open in case I come back. I'll visit.
+Sometimes the light flickers. Then I read your stitches, and it passes.
+This is the last letter. The tale isn't over: it's just that you can carry it on now.
+You thread it. My legs still shake. I'll tell you which way it goes.
+I pricked myself today. The prince says that counts as experience.
+The wizard brought me thread. He didn't know what to say, so he stayed until late.
+I can sew without looking now. But I look, because I like to.
+You close this seam. I'll hold the cloth.
+“Once upon a time there was a moth born in the middle of a sentence. She looked for the rest in the light, in the clothes and in the soup.”
+“She was hungry for endings. She ate a happy one, a scary one and one about love, and still felt empty: they belonged to other people.”
+“One day she learned who had started her. She wanted to be angry, but the wizard cried the way people cry when they do remember.”
+“Then someone climbed to the rooftop with a needle. They didn't bring an ending. They brought time, which is what endings are made of.”
+“And the moth understood that her tale wasn't broken. It was open, like a door when someone is expected.”
+Now, yes: the end. Or, as we say in Retazo, good night.
 It all began like this
 One night like any other
 Nobody saw it coming
@@ -1568,6 +1678,7 @@ Não foi possível copiar
 Invente rápido. Com lógica.
 Campanha
 Nível {0} · {1}
+Tomo {0}
 Terminada
 Com a sua turma
 De 2 a 10 pessoas, um só celular
@@ -1588,7 +1699,6 @@ Continuar
 Pular
 Próximo
 Tomos
-Tomo {0}
 Nível {0}
 Continuar a história
 Sua história está no tomo {0}
@@ -1617,6 +1727,7 @@ Duelo
 {0} cartas costuradas
 Ao vencer você ganha
 Jogar
+Noite {0}
 {0} não costura aqui
 Descosturar
 Dica
@@ -1649,12 +1760,11 @@ Vive do que as pessoas quiserem dar. Se você gosta, conte para alguém.
 Doar
 Convidar alguém
 Invente histórias com cartas. É grátis e não pede internet:
-Era uma vez uma mariposa que tinha fome de finais…
-Desde então, em Retazo deixam uma luz acesa.
-O primeiro ponto é seu.
 Fim
 Uma ideia original de OneZero. Feito por Infinite Tree.
 Obrigado por terminar o que você começou.
+Cinco noites depois do final, com a voz do final que você escolheu. Aqui não há anúncios.
+Ler o conto completo
 Use as cartas nessa ordem. Com lógica. Ninguém está gravando.
 Terminei
 Boa história
@@ -1963,6 +2073,13 @@ Eu estava vigiando. De olhos fechados se ouve melhor.
 Toca um celular sem bateria. Do outro lado, um bater de asas.
 Era assim que terminava: alguém apaga a luz e diz boa noite. Obrigado. Boa noite.
 Vou tentar assustar você. Se não der certo, finja um pouquinho.
+O celular continua tocando. O que você faz?
+Atender
+Não desligue. Eu só queria ouvir como respira alguém que termina as coisas.
+Desde que você atendeu, o hospital deixa uma linha aberta para quem não consegue dormir.
+Deixar tocar
+Tocou sete vezes. Na última, uma voz disse “boa noite” e desligou.
+O celular não tocou mais. Eu dou boa noite mesmo assim, por via das dúvidas.
 O trem que não chega
 O trem noturno está há três dias saindo da mesma estação.
 O mapa está mordido. Dá para navegar sem terra, mas não sem destino.
@@ -1984,14 +2101,23 @@ Do castelo sobraram uma torre, uma cadeira e um príncipe que varre.
 Todos choraram o final do meu reino. Agora não lembram qual foi. Isso dói mais.
 Eu não tenho poderes. Tenho tempo. Às vezes dá no mesmo.
 O espelho que mente diz que está tudo bem. Pela primeira vez, alguém agradece.
+Quis comprar o castelo. Me disseram que o que falta não tem preço. Que grosseria mais bonita.
 Varro porque um reino limpo parece que vai voltar.
 O final era simples: as pessoas foram embora, mas foram juntas. Costure isso. O resto é pedra.
 Lutarei com cortesia. Perder eu já sei.
+O príncipe oferece a vassoura a você. O que você faz?
+Varrer ao lado dele
+Nunca tinham me ajudado a limpar o que não voltou.
+Agora varremos em grupo. Aos domingos chega gente, e cada um traz a sua cadeira.
+Convidá-lo a sentar
+Que estranho. O pó fica mais bonito quando a gente não briga com ele.
+O castelo continua cheio de pó. Coloquei outra cadeira ao lado da minha.
 Uma nave com goteiras
 O rasgo da cidade já se vê do espaço. Por ali escapam os nomes das coisas.
 Calculei a tristeza do universo. Deu fração.
 A câmera do futuro tira uma foto: a cidade em branco e uma mariposa no meio, chorando.
 Segundo meus dados, ela não digere os finais. Ela prova e nenhum serve.
+Pus asas no trator e uma calha na goteira. Um dos dois funcionou, e não foi a calha.
 Alguém deixou um planeta de brinquedo na janela. Tem um país que se chama Retazo.
 Conclusão: não é preciso detê-la. É preciso terminá-la. Soa feio, mas é bonito.
 Iniciando duelo. Aviso: posso enferrujar de emoção.
@@ -2011,22 +2137,61 @@ A caixa abre quando alguém termina o que começou. Não queime: eu já tentei.
 A ampulheta está quebrada. Mesmo assim, algo está acabando.
 Leve os finais que quiser. Ela espera você lá em cima, de onde se vê tudo.
 Vou ter coragem por três minutos. Conte você.
+O dragão mostra um final que não é seu. O que você faz?
+Ler
+Agora você sabe como termina. Cuide dele: um final contado antes da hora murcha.
+Você leu um final alheio e não contou a ninguém. Eu ainda me gabo do seu silêncio.
+Deixar fechado
+Você deixou fechado. Isso também é coragem, e daquela que eu consigo ter.
+O livro que você não abriu continua aqui. Pus um bilhete: “Reservado para quem for dele”.
 A última linha
 Do terraço se vê Retazo inteira: metade costurada, metade em branco.
 Me inventaram numa noite e dormiram. Você sabe o que é viver dentro de um “e então”?
 Provei todos os finais da cidade. Nenhum era do meu tamanho.
 Você não subiu sem companhia. A cidade inteira está emprestando fio.
+Eu comecei você, Mariposa, e peguei no sono. Me perdoe. Desta vez fico até o final.
 Se você me terminar mal, fico mal para sempre. Pense nisso.
 Espera… Esse ponto, sim, parece meu.
 Costure, então. Vou soltar cada ponto em que eu não acreditar.
 Como termina a história da Mariposa?
 Ela fica em Retazo
 A Mariposa parou de comer histórias e começou a contá-las. Dizem que ninguém termina melhor: ela sabe quanto dói um conto pela metade.
+Naquela noite se abriu a caixa que tinha o seu nome. Dentro estavam os finais que ela havia mordido, costurados um por um.
+Era uma vez uma mariposa que tinha fome de finais…
 Ela voa para a luz
 Você costurou asas para ela com retalhos de toda a cidade. Ela voou para a luz, como devia, e naquela noite ninguém deixou um conto pela metade.
+Ao voltar, você encontrou aberta a caixa que tinha o seu nome. Dentro havia uma lanterna acesa e um bilhete: “Para o caminho de volta”.
+Desde então, em Retazo deixam uma luz acesa.
 Ela recebe a agulha
-Você entregou a agulha. Agora é ela quem costura à noite. E a sua caixa enfim se abriu: dentro havia uma página em branco.
+Você entregou a agulha. Agora é ela quem costura à noite.
+Então se abriu a caixa que tinha o seu nome. Dentro havia uma página em branco.
+O primeiro ponto é seu.
 Retazo acordou inteira. Ao pé da última página ficou um espaço vazio. É para a história que você vai contar esta noite, com a sua turma.
+O que a Mariposa contou
+A loja fechou tarde. Junto ao balcão havia uma cadeira nova, e alguém com asas esperava a sua vez de contar.
+Toda noite chega uma carta sem remetente. Tem cheiro de luz e traz um pedaço de conto.
+Na biblioteca fica uma lâmpada acesa. Ela costura devagar e vai contando o que costura.
+Esta eu sei inteira. Bom, quase. Por isso guardei a agulha para você.
+Hoje veio mais gente. A avó diz que é pelo café. Eu sei que é por mim.
+O mago se sentou na primeira fila. Não fechou os olhos nem uma vez.
+Minha voz tremeu no meio. Ninguém zombou. O cachorro dançou um pouquinho, para acompanhar.
+Esta é a última parte. Amanhã outra pessoa conta e eu me sento para ouvir.
+Escrevo de onde vem a luz. Dá para ver tudo, menos o que a gente deixou para trás. Isso é preciso contar.
+Aqui não se come. Ninguém tinha me avisado. O estranho é que não me faz falta.
+Vi o mago lá de cima. Ele deixa a janela aberta, caso eu volte. Vou fazer uma visita.
+Às vezes a luz pisca. Então leio os seus pontos e passa.
+Esta é a última carta. O conto não acabou: é que você já pode continuá-lo.
+Enfie você a linha, que as minhas patas ainda tremem. Eu digo por onde vai.
+Hoje me espetei. O príncipe diz que isso conta como experiência.
+O mago me trouxe linha. Não soube o que dizer, então ficou até tarde.
+Já sei costurar sem olhar. Mas olho, porque gosto.
+Esta costura quem fecha é você. Eu seguro o pano.
+“Era uma vez uma mariposa que nasceu no meio de uma frase. Procurou o resto na luz, na roupa e na sopa.”
+“Tinha fome de finais. Comeu um alegre, um de medo e um de amor, e continuava vazia: eram de outras pessoas.”
+“Um dia soube quem a havia começado. Quis se zangar, mas o mago chorava como choram os que se lembram.”
+“Então alguém subiu ao terraço com uma agulha. Não trazia um final. Trazia tempo, que é do que os finais são feitos.”
+“E a mariposa entendeu que o seu conto não estava quebrado. Estava aberto, como uma porta quando se espera alguém.”
+Agora sim: fim. Ou, como dizemos em Retazo, boa noite.
 Tudo começou assim
 Uma noite qualquer
 Ninguém esperava
@@ -2226,6 +2391,7 @@ Copie impossible
 Invente vite. Reste logique.
 Campagne
 Niveau {0} · {1}
+Tome {0}
 Terminée
 Avec ta bande
 De 2 à 10 personnes, un seul téléphone
@@ -2246,7 +2412,6 @@ Continuer
 Passer
 Suivant
 Tomes
-Tome {0}
 Niveau {0}
 Continuer l'histoire
 Ton histoire en est au tome {0}
@@ -2275,6 +2440,7 @@ Duel
 {0} cartes cousues
 En le passant, tu gagnes
 Jouer
+Nuit {0}
 {0} ne coud pas ici
 Découdre
 Indice
@@ -2307,12 +2473,11 @@ Il vit de ce que les gens veulent bien donner. S'il te plaît, parles-en à quel
 Faire un don
 Inviter quelqu'un
 Invente des histoires avec des cartes. C'est gratuit et sans internet :
-Il était une fois une mite qui avait faim de fins…
-Depuis, à Retazo, on laisse une lumière allumée.
-Le premier point est à toi.
 Fin
 Une idée originale de OneZero. Fait par Infinite Tree.
 Merci d'avoir fini ce que tu avais commencé.
+Cinq nuits après la fin, avec la voix de la fin que tu as choisie. Ici, pas de publicité.
+Lire le conte en entier
 Utilise les cartes dans cet ordre. Reste logique. Personne n'enregistre.
 J'ai fini
 Belle histoire
@@ -2621,6 +2786,13 @@ Je surveillais. Les yeux fermés, on entend mieux.
 Un téléphone déchargé sonne. À l'autre bout, un battement d'ailes.
 Ça finissait donc ainsi : quelqu'un éteint la lumière et dit bonne nuit. Merci. Bonne nuit.
 Je vais essayer de te faire peur. Si ça rate, fais un peu semblant.
+Le téléphone sonne toujours. Que fais-tu ?
+Répondre
+Ne raccroche pas. Je voulais juste entendre respirer quelqu'un qui termine les choses.
+Depuis que tu as répondu, l'hôpital garde une ligne ouverte pour ceux qui ne dorment pas.
+Laisser sonner
+Il a sonné sept fois. À la dernière, une voix a dit « bonne nuit » et a raccroché.
+Le téléphone n'a plus sonné. Je lui dis quand même bonne nuit, au cas où.
 Le train qui n'arrive pas
 Depuis trois jours, le train de nuit part de la même gare.
 La carte est mordue. On peut naviguer sans terre, mais pas sans destination.
@@ -2642,14 +2814,23 @@ Du château, il reste une tour, une chaise et un prince qui balaie.
 Tous ont pleuré la fin de mon royaume. Maintenant ils ne savent plus laquelle c'était. Ça fait plus mal.
 Je n'ai pas de pouvoirs. J'ai du temps. Parfois, c'est pareil.
 Le miroir menteur dit que tout va bien. Pour la première fois, quelqu'un le remercie.
+J'ai voulu acheter le château. On m'a dit que ce qui manque n'a pas de prix. Quelle jolie grossièreté.
 Je balaie parce qu'un royaume propre a l'air de vouloir revenir.
 La fin était simple : les gens sont partis, mais ensemble. Couds ça. Le reste n'est que pierre.
 Je me battrai avec courtoisie. Perdre, je sais déjà.
+Le prince te tend le balai. Que fais-tu ?
+Balayer à ses côtés
+On ne m'avait jamais aidé à nettoyer ce qui n'est pas revenu.
+Maintenant, on balaie à plusieurs. Le dimanche, des gens viennent, chacun avec sa chaise.
+L'inviter à s'asseoir
+C'est drôle. La poussière est plus belle quand on ne se bat pas contre elle.
+Le château est toujours plein de poussière. J'ai mis une autre chaise à côté de la mienne.
 Un vaisseau qui fuit
 Le trou du village se voit maintenant depuis l'espace. Les noms des choses s'échappent par là.
 J'ai calculé la tristesse de l'univers. Ça donne une fraction.
 L'appareil photo du futur prend un cliché : le village tout blanc et une mite au milieu, en larmes.
 D'après mes données, elle ne digère pas les fins. Elle les essaie et aucune ne lui va.
+J'ai mis des ailes au tracteur et une gouttière à la fuite. L'une des deux idées a marché, et ce n'était pas la gouttière.
 Quelqu'un a laissé une planète jouet à la fenêtre. Elle a un pays qui s'appelle Retazo.
 Conclusion : il ne faut pas l'arrêter. Il faut la finir. Ça sonne mal, mais c'est beau.
 Début du duel. Attention : je peux rouiller d'émotion.
@@ -2669,22 +2850,61 @@ La boîte s'ouvre quand quelqu'un finit ce qu'il a commencé. Ne la brûle pas :
 Le sablier est cassé. Pourtant, quelque chose s'achève.
 Emporte toutes les fins que tu veux. Elle t'attend là-haut, d'où l'on voit tout.
 Je vais avoir du courage pendant trois minutes. Compte-les pour moi.
+Le dragon te montre une fin qui n'est pas la tienne. Que fais-tu ?
+La lire
+Maintenant tu sais comment ça finit. Prends-en soin : une fin racontée trop tôt se fane.
+Tu as lu la fin d'un autre et tu ne l'as dit à personne. Je me vante encore de ton silence.
+La laisser fermée
+Tu l'as laissée fermée. Ça aussi, c'est du courage, et de celui dont je suis capable.
+Le livre que tu n'as pas ouvert est toujours là. J'y ai mis un mot : « Réservé à qui il revient. »
 La dernière ligne
 Du toit, on voit tout Retazo : une moitié cousue, l'autre toute blanche.
 On m'a inventée un soir, et puis on s'est endormi. Tu sais ce que c'est, vivre dans un « et alors » ?
 J'ai essayé toutes les fins du village. Aucune n'était à ma taille.
 Personne ne t'a laissé monter sans aide. Tout le village te prête son fil.
+C'est moi qui t'ai commencée, la Mite, et je me suis endormi. Pardonne-moi. Cette fois, je reste jusqu'à la fin.
 Si tu me finis mal, je reste mal pour toujours. Penses-y.
 Attends… Ce point-là, on dirait bien le mien.
 Couds, alors. Je déferai chaque point auquel je ne crois pas.
 Comment finit l'histoire de la Mite ?
 Elle reste à Retazo
 La Mite a cessé de manger les histoires et s'est mise à les raconter. On dit que personne ne les finit mieux : elle sait combien fait mal un conte à moitié dit.
+Cette nuit-là, la boîte à ton nom s'est ouverte. Dedans, il y avait les fins qu'elle avait mordues, recousues une par une.
+Il était une fois une mite qui avait faim de fins…
 Elle vole vers la lumière
 Tu lui as cousu des ailes avec des bouts de tout le village. Elle a volé vers la lumière, comme il se doit, et cette nuit-là personne n'a laissé un conte à moitié.
+À ton retour, la boîte à ton nom était ouverte. Dedans, une lampe allumée et un mot : « Pour le chemin du retour. »
+Depuis, à Retazo, on laisse une lumière allumée.
 Elle reçoit l'aiguille
-Tu lui as remis l'aiguille. C'est elle maintenant qui coud la nuit. Et ta boîte s'est enfin ouverte : dedans, une page blanche.
+Tu lui as remis l'aiguille. C'est elle maintenant qui coud la nuit.
+Alors la boîte à ton nom s'est ouverte. Dedans, il y avait une page blanche.
+Le premier point est à toi.
 Retazo s'est réveillé entier. Au bas de la dernière page est resté un espace vide. Il est pour l'histoire que tu vas raconter ce soir, avec ta bande.
+Ce que la Mite a raconté
+La boutique a fermé tard. Près du comptoir, il y avait une chaise neuve, et quelqu'un avec des ailes attendait son tour pour raconter.
+Chaque nuit arrive une lettre sans expéditeur. Elle sent la lumière et apporte un morceau de conte.
+À la bibliothèque, une lampe reste allumée. Elle coud lentement et te raconte ce qu'elle coud.
+Celle-ci, je la connais en entier. Enfin, presque. C'est pour ça que je t'ai gardé l'aiguille.
+Aujourd'hui, il y avait plus de monde. La grand-mère dit que c'est pour le café. Moi, je sais que c'est pour moi.
+Le magicien s'est assis au premier rang. Il n'a pas fermé les yeux une seule fois.
+Ma voix a tremblé au milieu. Personne ne s'est moqué. Le chien a dansé un petit peu, pour m'accompagner.
+C'est la dernière partie. Demain, quelqu'un d'autre raconte, et moi je m'assieds pour écouter.
+Je t'écris de là d'où vient la lumière. On voit tout, sauf ce qu'on a laissé derrière soi. Ça, il faut le raconter.
+Ici, on ne mange pas. Personne ne m'avait prévenue. Le plus étrange, c'est que ça ne me manque pas.
+J'ai vu le magicien d'en haut. Il laisse sa fenêtre ouverte au cas où je reviendrais. J'irai lui rendre visite.
+Parfois la lumière vacille. Alors je lis tes points de couture, et ça passe.
+C'est la dernière lettre. Le conte n'est pas fini : c'est que tu peux le continuer, maintenant.
+Enfile l'aiguille, toi. Mes pattes tremblent encore. Moi, je te dis par où ça passe.
+Je me suis piquée aujourd'hui. Le prince dit que ça compte comme expérience.
+Le magicien m'a apporté du fil. Il n'a pas su quoi dire, alors il est resté tard.
+Je sais déjà coudre sans regarder. Mais je regarde, parce que j'aime ça.
+Cette couture, c'est toi qui la fermes. Moi, je tiens le tissu.
+« Il était une fois une mite née au milieu d'une phrase. Elle chercha la suite dans la lumière, dans les habits et dans la soupe. »
+« Elle avait faim de fins. Elle en mangea une joyeuse, une effrayante et une d'amour, et restait vide : elles étaient à d'autres. »
+« Un jour, elle sut qui l'avait commencée. Elle voulut se fâcher, mais le magicien pleurait comme pleurent ceux qui se souviennent. »
+« Alors quelqu'un monta sur le toit avec une aiguille. Il n'apportait pas de fin. Il apportait du temps, et c'est de cela que les fins sont faites. »
+« Et la mite comprit que son conte n'était pas cassé. Il était ouvert, comme une porte quand on attend quelqu'un. »
+Cette fois, oui : fin. Ou, comme on dit à Retazo, bonne nuit.
 Tout a commencé ainsi
 Une nuit comme les autres
 Personne ne s'y attendait
@@ -2884,6 +3104,7 @@ Impossibile copiare
 Inventa in fretta. Che abbia senso.
 Campagna
 Livello {0} · {1}
+Tomo {0}
 Finita
 Con la tua gente
 Da 2 a 10 persone, un solo telefono
@@ -2904,7 +3125,6 @@ Continua
 Salta
 Avanti
 Tomi
-Tomo {0}
 Livello {0}
 Continua la storia
 La tua storia è al tomo {0}
@@ -2933,6 +3153,7 @@ Duello
 {0} carte cucite
 Se lo superi vinci
 Gioca
+Notte {0}
 {0} non cuce qui
 Scuci
 Aiuto
@@ -2965,12 +3186,11 @@ Vive di quello che la gente vuole dare. Se ti piace, dillo a qualcuno.
 Dona
 Invita qualcuno
 Inventa storie con le carte. È gratis e non serve internet:
-C'era una volta una falena che aveva fame di finali…
-Da allora, a Retazo lasciano una luce accesa.
-Il primo punto è tuo.
 Fine
 Un'idea originale di OneZero. Fatto da Infinite Tree.
 Grazie per aver finito quello che hai iniziato.
+Cinque notti dopo il finale, con la voce del finale che hai scelto. Qui non c'è pubblicità.
+Leggi il racconto intero
 Usa le carte in quest'ordine. Che abbia senso. Nessuno registra.
 Ho finito
 Bella storia
@@ -3279,6 +3499,13 @@ Stavo sorvegliando. A occhi chiusi si sente meglio.
 Squilla un telefono scarico. Dall'altra parte, un battito d'ali.
 Finiva così: qualcuno spegne la luce e dice buona notte. Grazie. Buona notte.
 Proverò a spaventarti. Se non mi riesce, fai un po' finta.
+Il cellulare continua a suonare. Che fai?
+Rispondere
+Non riattaccare. Volevo solo sentire come respira qualcuno che le cose le finisce.
+Da quando hai risposto, l'ospedale tiene una linea aperta per chi non riesce a dormire.
+Lasciarlo suonare
+Ha suonato sette volte. All'ultima, una voce ha detto «buona notte» e ha riattaccato.
+Il cellulare non ha più suonato. Io gli do la buona notte lo stesso, non si sa mai.
 Il treno che non arriva
 Da tre giorni il treno notturno parte dalla stessa stazione.
 La mappa è stata morsa. Si può navigare senza terra, ma non senza meta.
@@ -3300,14 +3527,23 @@ Del castello restano una torre, una sedia e un principe che spazza.
 Tutti piansero la fine del mio regno. Ora non ricordano quale fu. Questo fa più male.
 Io non ho poteri. Ho tempo. A volte è la stessa cosa.
 Lo specchio bugiardo dice che va tutto bene. Per la prima volta, qualcuno lo ringrazia.
+Volevo comprare il castello. Mi hanno detto che ciò che manca non ha prezzo. Che bella villania.
 Spazzo perché un regno pulito sembra sul punto di tornare.
 Il finale era semplice: la gente se ne andò, ma se ne andò insieme. Cuci questo. Il resto è pietra.
 Combatterò con cortesia. A perdere sono già bravo.
+Il principe ti offre la scopa. Che fai?
+Spazzare accanto a lui
+Nessuno mi aveva mai aiutato a pulire ciò che non è tornato.
+Ora spazziamo in tanti. La domenica arriva gente, e ognuno porta la sua sedia.
+Invitarlo a sedersi
+Che strano. La polvere è più bella quando smetti di combatterla.
+Il castello è ancora pieno di polvere. Ho messo un'altra sedia accanto alla mia.
 Un'astronave che perde
 Lo strappo del paese ormai si vede dallo spazio. Da lì scappano i nomi delle cose.
 Ho calcolato la tristezza dell'universo. Mi è venuta una frazione.
 La fotocamera del futuro scatta una foto: il paese in bianco e una falena nel mezzo, che piange.
 Secondo i miei dati, non digerisce i finali. Li prova e nessuno le sta.
+Ho messo le ali al trattore e una grondaia alla perdita. Una delle due idee ha funzionato, e non era la grondaia.
 Qualcuno ha lasciato un pianeta giocattolo alla finestra. Ha un paese che si chiama Retazo.
 Conclusione: non bisogna fermarla. Bisogna finirla. Suona male, ma è bello.
 Avvio duello. Attenzione: potrei arrugginirmi per l'emozione.
@@ -3327,22 +3563,61 @@ La scatola si apre quando qualcuno finisce ciò che ha iniziato. Non bruciarla: 
 La clessidra è rotta. Eppure qualcosa sta finendo.
 Prendi tutti i finali che vuoi. Lei ti aspetta lassù, da dove si vede tutto.
 Avrò coraggio per tre minuti. Contali tu.
+Il drago ti mostra un finale che non è tuo. Che fai?
+Leggerlo
+Ora sai come finisce. Abbine cura: un finale raccontato troppo presto appassisce.
+Hai letto un finale altrui e non l'hai detto a nessuno. Io mi vanto ancora del tuo silenzio.
+Lasciarlo chiuso
+L'hai lasciato chiuso. Anche questo è coraggio, e di quello che riesce anche a me.
+Il libro che non hai aperto è ancora qui. Ci ho messo un biglietto: «Riservato a chi tocca».
 L'ultima riga
 Dal tetto si vede tutta Retazo: metà cucita, metà in bianco.
 Mi hanno inventata una sera e si sono addormentati. Sai cosa vuol dire vivere dentro un «e poi»?
 Ho provato tutti i finali del paese. Nessuno era della mia misura.
 Non sei qui senza compagnia. Tutto il paese ti sta prestando filo.
+Ti ho cominciata io, Falena, e mi sono addormentato. Perdonami. Stavolta resto fino alla fine.
 Se mi finisci male, resto male per sempre. Pensaci.
 Aspetta… Quel punto sì, lo sento mio.
 Cuci, allora. Scucirò ogni punto a cui non credo.
 Come finisce la storia della Falena?
 Resta a Retazo
 La Falena smise di mangiare le storie e cominciò a raccontarle. Dicono che nessuno le finisca meglio: sa quanto fa male un racconto a metà.
+Quella notte si aprì la scatola con il tuo nome. Dentro c'erano i finali che lei aveva morso, ricuciti uno per uno.
+C'era una volta una falena che aveva fame di finali…
 Vola verso la luce
 Le hai cucito delle ali con ritagli di tutto il paese. Volò verso la luce, come doveva, e quella notte nessuno lasciò un racconto a metà.
+Al ritorno hai trovato aperta la scatola con il tuo nome. Dentro c'erano una torcia accesa e un biglietto: «Per la via del ritorno».
+Da allora, a Retazo lasciano una luce accesa.
 Riceve l'ago
-Le hai dato l'ago. Ora è lei a cucire di notte. E la tua scatola finalmente si è aperta: dentro c'era una pagina bianca.
+Le hai dato l'ago. Ora è lei a cucire di notte.
+Allora si aprì la scatola con il tuo nome. Dentro c'era una pagina bianca.
+Il primo punto è tuo.
 Retazo si svegliò intera. In fondo all'ultima pagina rimase uno spazio vuoto. È per la storia che racconterai stasera, con la tua gente.
+Quello che raccontò la Falena
+Il negozio chiuse tardi. Accanto al bancone c'era una sedia nuova, e qualcuno con le ali aspettava il suo turno per raccontare.
+Ogni notte arriva una lettera senza mittente. Profuma di luce e porta un pezzo di racconto.
+In biblioteca resta una lampada accesa. Lei cuce piano e ti racconta quello che cuce.
+Questa la so tutta. Be', quasi. Per questo ti ho tenuto da parte l'ago.
+Oggi è venuta più gente. La nonna dice che è per il caffè. Io so che è per me.
+Il mago si è seduto in prima fila. Non ha chiuso gli occhi nemmeno una volta.
+A metà mi è tremata la voce. Nessuno ha riso di me. Il cane ha ballato un pochino, per farmi compagnia.
+Questa è l'ultima parte. Domani racconta qualcun altro e io mi siedo ad ascoltare.
+Ti scrivo da dove nasce la luce. Si vede tutto, tranne quello che ci si è lasciati dietro. Quello va raccontato.
+Qui non si mangia. Nessuno me l'aveva detto. Lo strano è che non mi manca.
+Ho visto il mago dall'alto. Tiene la finestra aperta, se mai tornassi. Andrò a trovarlo.
+A volte la luce tremola. Allora leggo i tuoi punti e mi passa.
+Questa è l'ultima lettera. Il racconto non è finito: è che ormai puoi continuarlo tu.
+Infila tu il filo, che a me tremano ancora le zampe. Io ti dico da che parte va.
+Oggi mi sono punta. Il principe dice che vale come esperienza.
+Il mago mi ha portato del filo. Non ha saputo cosa dire, così è rimasto fino a tardi.
+So già cucire senza guardare. Ma guardo, perché mi piace.
+Questa cucitura la chiudi tu. Io tengo la stoffa.
+«C'era una volta una falena nata a metà di una frase. Cercò il resto nella luce, nei vestiti e nella minestra.»
+«Aveva fame di finali. Ne mangiò uno allegro, uno di paura e uno d'amore, ed era ancora vuota: erano di altri.»
+«Un giorno seppe chi l'aveva cominciata. Voleva arrabbiarsi, ma il mago piangeva come piange chi si ricorda davvero.»
+«Allora qualcuno salì sul tetto con un ago. Non portava un finale. Portava tempo, che è ciò di cui i finali sono fatti.»
+«E la falena capì che il suo racconto non era rotto. Era aperto, come una porta quando si aspetta qualcuno.»
+Adesso sì: fine. O, come diciamo a Retazo, buona notte.
 Tutto cominciò così
 Una notte qualunque
 Nessuno se l'aspettava
@@ -3542,6 +3817,7 @@ Kopieren nicht möglich
 Erfinde schnell. Aber mit Logik.
 Kampagne
 Level {0} · {1}
+Band {0}
 Beendet
 Mit deinen Leuten
 2 bis 10 Personen, ein Handy
@@ -3562,7 +3838,6 @@ Weiter
 Überspringen
 Nächstes
 Bände
-Band {0}
 Level {0}
 Geschichte fortsetzen
 Deine Geschichte ist in Band {0}
@@ -3591,6 +3866,7 @@ Duell
 {0} Karten genäht
 Dein Gewinn
 Spielen
+Nacht {0}
 {0} passt hier nicht
 Auftrennen
 Tipp
@@ -3623,12 +3899,11 @@ Es lebt von dem, was Leute geben möchten. Gefällt es dir, erzähl jemandem dav
 Spenden
 Jemanden einladen
 Erfinde Geschichten mit Karten. Kostenlos und ohne Internet:
-Es war einmal eine Motte, die Hunger auf Enden hatte…
-Seitdem lässt man in Retazo ein Licht an.
-Der erste Stich gehört dir.
 Ende
 Eine eigene Idee von OneZero. Gemacht von Infinite Tree.
 Danke, dass du beendet hast, was du begonnen hast.
+Fünf Nächte nach dem Ende, mit der Stimme des Endes, das du gewählt hast. Hier gibt es keine Werbung.
+Das ganze Märchen lesen
 Nutze die Karten in dieser Reihenfolge. Mit Logik. Niemand nimmt auf.
 Fertig
 Gute Geschichte
@@ -3937,6 +4212,13 @@ Ich habe Wache gehalten. Mit geschlossenen Augen hört man besser.
 Ein leeres Handy klingelt. Am anderen Ende ein Flattern.
 So endete es also: Jemand macht das Licht aus und sagt Gute Nacht. Danke. Gute Nacht.
 Ich versuche, dich zu erschrecken. Wenn es nicht klappt, tu ein bisschen so.
+Das Handy klingelt weiter. Was tust du?
+Rangehen
+Leg nicht auf. Ich wollte nur hören, wie jemand atmet, der Dinge zu Ende bringt.
+Seit du rangegangen bist, hält das Krankenhaus eine Leitung frei für alle, die nicht schlafen können.
+Klingeln lassen
+Es klingelte siebenmal. Beim letzten Mal sagte eine Stimme „Gute Nacht“ und legte auf.
+Das Handy hat nie wieder geklingelt. Ich sage ihm trotzdem Gute Nacht, für alle Fälle.
 Der Zug, der nicht ankommt
 Seit drei Tagen fährt der Nachtzug vom selben Bahnhof ab.
 Die Karte ist angebissen. Man kann ohne Land segeln, aber nicht ohne Ziel.
@@ -3958,14 +4240,23 @@ Vom Schloss sind ein Turm, ein Stuhl und ein fegender Prinz geblieben.
 Alle weinten über das Ende meines Reiches. Jetzt weiß keiner mehr, welches es war. Das tut mehr weh.
 Ich habe keine Kräfte. Ich habe Zeit. Manchmal ist das dasselbe.
 Der lügende Spiegel sagt, alles sei gut. Zum ersten Mal dankt es ihm jemand.
+Ich wollte das Schloss kaufen. Man sagte mir, was fehlt, sei unbezahlbar. Was für eine schöne Frechheit.
 Ich fege, weil ein sauberes Reich aussieht, als käme es zurück.
 Das Ende war einfach: Die Leute gingen fort, aber sie gingen zusammen. Näh das. Der Rest ist Stein.
 Ich werde höflich kämpfen. Verlieren kann ich schon.
+Der Prinz hält dir den Besen hin. Was tust du?
+Neben ihm fegen
+Noch nie hat mir jemand geholfen, aufzuräumen, was nicht zurückkam.
+Jetzt fegen wir zu mehreren. Sonntags kommen Leute, und jeder bringt seinen Stuhl mit.
+Ihn bitten, sich zu setzen
+Seltsam. Staub sieht schöner aus, wenn man nicht gegen ihn kämpft.
+Das Schloss ist noch immer voller Staub. Ich habe einen zweiten Stuhl neben meinen gestellt.
 Ein undichtes Raumschiff
 Den Riss im Dorf sieht man jetzt aus dem All. Dort entweichen die Namen der Dinge.
 Ich habe die Traurigkeit des Universums berechnet. Es kam ein Bruch heraus.
 Die Kamera aus der Zukunft macht ein Foto: das Dorf ganz weiß und mittendrin eine weinende Motte.
 Laut meinen Daten verdaut sie die Enden nicht. Sie probiert sie an, und keines passt.
+Der Traktor bekam Flügel und das Leck eine Dachrinne. Eins von beiden hat funktioniert, und es war nicht die Dachrinne.
 Jemand hat einen Spielzeugplaneten ans Fenster gestellt. Darauf gibt es ein Land namens Retazo.
 Schlussfolgerung: Man muss sie nicht aufhalten. Man muss sie zu Ende erzählen. Das ist schön.
 Duell beginnt. Warnung: Ich könnte vor Rührung rosten.
@@ -3985,22 +4276,61 @@ Die Kiste öffnet sich, wenn jemand beendet, was er begonnen hat. Verbrenn sie n
 Die Sanduhr ist kaputt. Trotzdem geht etwas zu Ende.
 Nimm so viele Enden mit, wie du willst. Sie wartet oben, wo man alles sieht.
 Ich werde drei Minuten lang mutig sein. Zähl du mit.
+Der Drache zeigt dir ein Ende, das nicht deins ist. Was tust du?
+Es lesen
+Jetzt weißt du, wie es ausgeht. Gib gut darauf acht: Ein zu früh erzähltes Ende verwelkt.
+Du hast ein fremdes Ende gelesen und niemandem davon erzählt. Ich gebe heute noch mit deinem Schweigen an.
+Es geschlossen lassen
+Du hast es geschlossen gelassen. Auch das ist Mut, und zwar einer, den sogar ich schaffe.
+Das Buch, das du nicht geöffnet hast, ist noch da. Ich habe einen Zettel drangeklebt: „Reserviert für den, dem es gehört.“
 Die letzte Zeile
 Vom Dach sieht man ganz Retazo: die eine Hälfte genäht, die andere weiß.
 Man hat mich eines Abends erfunden und ist eingeschlafen. Weißt du, wie es ist, in einem „und dann“ zu leben?
 Ich habe alle Enden des Dorfes anprobiert. Keines hatte meine Größe.
 Du stehst hier nicht allein. Das ganze Dorf leiht dir Faden.
+Ich habe dich angefangen, Motte, und bin eingeschlafen. Verzeih mir. Diesmal bleibe ich bis zum Ende.
 Wenn du mich schlecht beendest, bleibe ich für immer so. Denk darüber nach.
 Warte… Dieser Stich fühlt sich wirklich nach mir an.
 Dann näh. Ich trenne jeden Stich auf, den ich nicht glaube.
 Wie endet die Geschichte der Motte?
 Sie bleibt in Retazo
 Die Motte hörte auf, Geschichten zu fressen, und begann, sie zu erzählen. Man sagt, niemand beendet sie besser: Sie weiß, wie weh ein halbes Märchen tut.
+In jener Nacht ging die Kiste mit deinem Namen auf. Darin lagen die Enden, die sie angebissen hatte, eins nach dem anderen wieder zusammengenäht.
+Es war einmal eine Motte, die Hunger auf Enden hatte…
 Sie fliegt zum Licht
 Du hast ihr Flügel aus Flicken des ganzen Dorfes genäht. Sie flog zum Licht, wie es sich gehört, und in jener Nacht blieb kein Märchen halb erzählt.
+Als du zurückkamst, stand die Kiste mit deinem Namen offen. Darin lagen eine leuchtende Taschenlampe und ein Zettel: „Für den Heimweg.“
+Seitdem lässt man in Retazo ein Licht an.
 Sie bekommt die Nadel
-Du hast ihr die Nadel gegeben. Nun näht sie in der Nacht. Und deine Kiste ging endlich auf: Darin lag eine leere Seite.
+Du hast ihr die Nadel gegeben. Nun näht sie in der Nacht.
+Da ging die Kiste mit deinem Namen auf. Darin lag eine leere Seite.
+Der erste Stich gehört dir.
 Retazo erwachte ganz. Unten auf der letzten Seite blieb eine Stelle frei. Sie ist für die Geschichte, die du heute Abend mit deinen Leuten erzählst.
+Was die Motte erzählte
+Der Laden schloss spät. An der Theke stand ein neuer Stuhl, und jemand mit Flügeln wartete darauf, mit dem Erzählen dran zu sein.
+Jede Nacht kommt ein Brief ohne Absender. Er riecht nach Licht und bringt ein Stück Märchen mit.
+In der Bibliothek bleibt eine Lampe an. Sie näht langsam und erzählt dir, was sie näht.
+Die hier kann ich ganz. Na ja, fast. Deshalb habe ich dir die Nadel aufgehoben.
+Heute kamen mehr Leute. Die Oma sagt, es liegt am Kaffee. Ich weiß, es liegt an mir.
+Der Zauberer saß in der ersten Reihe. Er hat kein einziges Mal die Augen zugemacht.
+In der Mitte zitterte mir die Stimme. Niemand hat gelacht. Der Hund hat ein bisschen getanzt, um mir beizustehen.
+Das ist der letzte Teil. Morgen erzählt jemand anderes, und ich setze mich hin und höre zu.
+Ich schreibe dir von dort, wo das Licht herkommt. Man sieht alles, nur nicht, was man zurückgelassen hat. Das muss man erzählen.
+Hier isst man nicht. Das hatte mir niemand gesagt. Komisch ist, dass es mir nicht fehlt.
+Ich habe den Zauberer von oben gesehen. Er lässt sein Fenster offen, falls ich wiederkomme. Ich werde ihn besuchen.
+Manchmal flackert das Licht. Dann lese ich deine Stiche, und es geht vorbei.
+Das ist der letzte Brief. Das Märchen ist nicht aus: Du kannst es jetzt nur selbst weitererzählen.
+Fädle du ein, mir zittern noch die Beine. Ich sage dir, wo es langgeht.
+Heute habe ich mich gestochen. Der Prinz sagt, das zählt als Erfahrung.
+Der Zauberer hat mir Garn gebracht. Er wusste nicht, was er sagen sollte, also blieb er bis spät.
+Ich kann schon nähen, ohne hinzusehen. Aber ich sehe hin, weil es mir gefällt.
+Diese Naht schließt du. Ich halte den Stoff.
+„Es war einmal eine Motte, die mitten in einem Satz geboren wurde. Sie suchte den Rest im Licht, in den Kleidern und in der Suppe.“
+„Sie hatte Hunger auf Enden. Sie fraß ein fröhliches, ein gruseliges und eins über die Liebe und war noch immer leer: Sie gehörten anderen.“
+„Eines Tages erfuhr sie, wer sie angefangen hatte. Sie wollte böse sein, doch der Zauberer weinte, wie nur die weinen, die sich erinnern.“
+„Da stieg jemand mit einer Nadel aufs Dach. Ein Ende hatte er nicht dabei. Er brachte Zeit mit, und daraus sind Enden gemacht.“
+„Und die Motte verstand, dass ihr Märchen nicht kaputt war. Es war offen, wie eine Tür, wenn man jemanden erwartet.“
+Jetzt aber: Ende. Oder, wie wir in Retazo sagen, Gute Nacht.
 Alles begann so
 Eine Nacht wie jede andere
 Niemand hat es erwartet
@@ -4200,6 +4530,7 @@ Ein Held, der überall zu spät kommt`;
 Придумай быстро. Но логично.
 Кампания
 Уровень {0} · {1}
+Том {0}
 Пройдена
 Со своими
 От 2 до 10 человек, один телефон
@@ -4220,7 +4551,6 @@ Ein Held, der überall zu spät kommt`;
 Пропустить
 Дальше
 Тома
-Том {0}
 Уровень {0}
 Продолжить историю
 Твоя история — в томе {0}
@@ -4249,6 +4579,7 @@ Ein Held, der überall zu spät kommt`;
 Сшито карт: {0}
 За победу ты получишь
 Играть
+Ночь {0}
 {0} — сюда не пришить
 Распороть
 Подсказка
@@ -4281,12 +4612,11 @@ HILVANA — бесплатная игра
 Поддержать
 Позвать кого-нибудь
 Придумывай истории по картам. Бесплатно и без интернета:
-Жила-была моль, которая хотела съесть все финалы…
-С тех пор в Ретасо не гасят один огонёк.
-Первый стежок — твой.
 Конец
 Оригинальная идея OneZero. Сделано в Infinite Tree.
 Спасибо, что закончил(а) начатое.
+Пять ночей после финала, голосом того финала, который ты выберешь. Здесь нет рекламы.
+Прочитать сказку целиком
 Используй карты в этом порядке. Логично. Никто не записывает.
 Готово
 Хорошая история
@@ -4595,6 +4925,13 @@ HILVANA — бесплатная игра
 Звонит севший телефон. На том конце — шорох крыльев.
 Так вот как всё кончалось: кто-то гасит свет и желает доброй ночи. Спасибо. Доброй ночи.
 Я попробую тебя напугать. Если не выйдет, притворись немножко.
+Телефон всё звонит. Что ты сделаешь?
+Ответить
+Не клади трубку. Я только хотела услышать, как дышит тот, кто доводит дела до конца.
+После твоего ответа больница держит одну линию открытой для тех, кому не спится.
+Пусть звонит
+Он прозвонил семь раз. На последнем голос сказал «доброй ночи» и повесил трубку.
+Телефон больше не звонил. Я всё равно желаю ему доброй ночи, на всякий случай.
 Поезд, который не приходит
 Ночной поезд третий день отходит от одной и той же станции.
 Карту укусили. Можно плыть без земли, но не без цели.
@@ -4616,14 +4953,23 @@ HILVANA — бесплатная игра
 Все плакали о конце моего королевства. Теперь не помнят, каким он был. Это больнее.
 У меня нет силы. У меня есть время. Иногда это одно и то же.
 Лживое зеркало говорит, что всё хорошо. Впервые его кто-то благодарит.
+Я хотел купить замок. Мне сказали, что тому, чего не хватает, нет цены. Какая красивая грубость.
 Я мету, потому что чистое королевство будто вот-вот вернётся.
 Конец был прост: люди ушли, но ушли вместе. Сшей это. Остальное — камень.
 Я буду сражаться учтиво. Проигрывать я уже умею.
+Принц протягивает тебе метлу. Что ты сделаешь?
+Мести рядом с ним
+Мне ещё никто не помогал убирать то, что не вернулось.
+Теперь мы метём все вместе. По воскресеньям приходят люди, и каждый приносит свой стул.
+Предложить ему сесть
+Странно. Пыль красивее, когда с ней не воюешь.
+В замке по-прежнему полно пыли. Рядом со своим стулом я поставил ещё один.
 Корабль с протечкой
 Дыру в городке уже видно из космоса. Через неё утекают имена вещей.
 Я вычислил грусть вселенной. Получилась дробь.
 Фотоаппарат из будущего делает снимок: белый городок, а посередине плачет моль.
 По моим данным, она не переваривает финалы. Примеряет, а они ей не подходят.
+Трактору я приделал крылья, а протечке — жёлоб. Одно из двух сработало, и это был не жёлоб.
 Кто-то оставил у окна игрушечную планету. На ней есть страна под названием Ретасо.
 Вывод: её не надо останавливать. Её надо дописать. И это прекрасно.
 Начинаю дуэль. Внимание: могу заржаветь от волнения.
@@ -4643,22 +4989,61 @@ HILVANA — бесплатная игра
 Песочные часы разбиты. И всё же что-то подходит к концу.
 Бери любые финалы. Она ждёт тебя наверху, откуда видно всё.
 Я буду храбрым три минуты. А ты считай.
+Дракон показывает тебе чужой финал. Что ты сделаешь?
+Прочитать
+Теперь ты знаешь, чем всё кончится. Береги это: финал, рассказанный раньше времени, вянет.
+Чужой финал остался вашей с ним тайной. Я до сих пор хвастаюсь твоим молчанием.
+Не открывать
+Книга осталась закрытой. Это тоже смелость, причём такая, на которую способен даже я.
+Книга, которую ты не открываешь, всё ещё здесь. Я приклеил записку: «Оставлено для того, чья она».
 Последняя строка
 С крыши видно весь Ретасо: половина сшита, половина белая.
 Меня придумали однажды ночью и уснули. Знаешь, каково жить внутри «и тогда»?
 Я примерила все финалы в городке. Ни один мне не впору.
 Ты здесь не в одиночку. Весь городок одолжил тебе нить.
+Это я тебя начал, Моль, и уснул. Прости меня. В этот раз я останусь до конца.
 Если закончишь меня плохо, я останусь такой навсегда. Подумай.
 Подожди… Вот этот стежок и правда мой.
 Тогда шей. Я распорю каждый стежок, которому не поверю.
 Чем кончается история Моли?
 Она остаётся в Ретасо
 Моль перестала есть истории и начала их рассказывать. Говорят, никто не заканчивает их лучше: она знает, как болит недосказанная сказка.
+Той ночью открылась коробка с твоим именем. Внутри лежали финалы, которые она надкусила, сшитые один за другим.
+Жила-была моль, которая хотела съесть все финалы…
 Она летит на свет
 Ты сшил(а) ей крылья из лоскутов всего городка. Она полетела на свет, как и положено, и в ту ночь никто не бросил сказку на середине.
+По возвращении тебя ждала открытая коробка с твоим именем. Внутри горел фонарик и лежала записка: «На обратную дорогу».
+С тех пор в Ретасо не гасят один огонёк.
 Она получает иглу
-Ты отдал(а) ей иглу. Теперь по ночам шьёт она. А твоя коробка наконец открылась: внутри была чистая страница.
+Игла теперь у неё. Теперь по ночам шьёт она.
+И тогда открылась коробка с твоим именем. Внутри была чистая страница.
+Первый стежок — твой.
 Ретасо проснулся целым. Внизу последней страницы осталось пустое место. Оно для истории, которую ты расскажешь сегодня вечером со своими.
+Что рассказала Моль
+Лавка закрылась поздно. У прилавка стоял новый стул, и кто-то с крыльями ждал своей очереди рассказывать.
+Каждую ночь приходит письмо без отправителя. Оно пахнет светом и приносит кусочек сказки.
+В библиотеке остаётся гореть одна лампа. Она шьёт не спеша и рассказывает тебе, что шьёт.
+Эту я знаю целиком. Ну, почти. Поэтому и приберегла для тебя иглу.
+Сегодня пришло больше людей. Бабушка говорит, что из-за кофе. А я знаю, что из-за меня.
+Маг сел в первом ряду. И ни разу не закрыл глаза.
+На середине у меня дрогнул голос. Никто не засмеялся. Пёс немножко потанцевал, чтобы поддержать.
+Это последняя часть. Завтра расскажет кто-то другой, а я сяду и послушаю.
+Пишу тебе оттуда, откуда идёт свет. Видно всё, кроме того, что осталось позади. Об этом надо рассказывать.
+Здесь не едят. Меня никто не предупредил. Странно, но мне и не хочется.
+Я видела мага сверху. Он держит окно открытым на случай, если я вернусь. Загляну в гости.
+Иногда свет мигает. Тогда я читаю твои стежки, и всё проходит.
+Это последнее письмо. Сказка не кончилась: просто теперь ты можешь продолжить её без меня.
+Вдевай нитку ты, у меня ещё дрожат лапки. А я подскажу, куда шить.
+Сегодня я укололась. Принц говорит, это считается опытом.
+Маг принёс мне нитки. Он не знал, что сказать, и поэтому остался допоздна.
+Я уже умею шить не глядя. Но гляжу, потому что мне нравится.
+Этот шов закрываешь ты. А я подержу ткань.
+«Жила-была моль, которая родилась посреди фразы. Остальное она искала в свете, в одежде и в супе».
+«Она хотела съесть все финалы. Съела весёлый, страшный и про любовь, но сытой не стала: они были чужие».
+«Однажды она узнала, кто её начал. Хотела рассердиться, но маг плакал так, как плачут те, кто помнит».
+«И тогда кто-то поднялся на крышу с иглой. Финала у него не было. Было время, а из него финалы и сделаны».
+«И моль поняла, что её сказка не сломана. Она открыта, как дверь, когда кого-то ждут».
+Вот теперь конец. Или, как говорят у нас в Ретасо, доброй ночи.
 Всё началось так
 Самая обычная ночь
 Никто такого не ждал
@@ -4858,6 +5243,7 @@ HILVANA — бесплатная игра
 すばやく作る。すじは通す。
 キャンペーン
 レベル {0} · {1}
+第{0}巻
 完了
 みんなで
 2〜10人、スマホ1台
@@ -4878,7 +5264,6 @@ OneZeroのゲーム · Infinite Tree
 とばす
 次へ
 巻
-第{0}巻
 レベル {0}
 物語を続ける
 あなたの物語は第{0}巻です
@@ -4907,6 +5292,7 @@ OneZeroのゲーム · Infinite Tree
 {0}枚縫う
 クリアでもらえる
 あそぶ
+第{0}夜
 {0}はここに縫えない
 ほどく
 ヒント
@@ -4939,12 +5325,11 @@ HILVANAは無料です
 寄付する
 だれかを誘う
 カードで物語を作ろう。無料、ネット不要:
-むかしむかし、結末に飢えた蛾がいました…
-それからレタソでは、明かりを1つ残しておくのです。
-最初のひと針は、あなたのもの。
 おしまい
 OneZeroのオリジナル。制作 Infinite Tree。
 始めたことを終わらせてくれて、ありがとう。
+結末のあとの5つの夜。あなたが選んだ結末の声で語られます。ここに広告はありません。
+お話を通して読む
 この順番でカードを使おう。すじを通して。録音はしません。
 終わった
 いい物語
@@ -5253,6 +5638,13 @@ Windows、Mac、Linux版をダウンロード
 電池切れの携帯が鳴る。向こうから、羽の音。
 そうか、こう終わるんだ。だれかが明かりを消して「おやすみ」と言う。ありがとう。おやすみ。
 あなたをこわがらせてみます。だめだったら、少しだけこわがるふりを。
+携帯がまだ鳴っている。どうする?
+出る
+切らないで。物事をちゃんと終わらせる人の息づかいを聞きたかっただけ。
+あなたが電話に出てから、病院は眠れない人のために回線を1本あけています。
+鳴らしておく
+7回鳴った。最後に声が「おやすみ」と言って、切れた。
+電話はもう鳴らない。それでもぼくは、念のため「おやすみ」と言っている。
 着かない列車
 夜行列車は、もう3日も同じ駅から出発している。
 地図がかじられている。陸がなくても船は進むが、行き先がなければ進めない。
@@ -5274,14 +5666,23 @@ Windows、Mac、Linux版をダウンロード
 みんな、わが国の最後に泣いた。今ではどんな最後か忘れている。そのほうがつらい。
 おれに力はない。時間がある。ときには同じことさ。
 うそつきの鏡が「だいじょうぶ」と言う。はじめて、だれかがお礼を言った。
+城を買おうとしたら、足りないものに値段はないと言われた。なんて美しい無礼だ。
 はくのは、きれいな国なら帰ってきそうに見えるから。
 結末は簡単だった。みんな去った。でも、いっしょに去った。それを縫ってくれ。あとはただの石だ。
 礼をつくして戦おう。負け方ならもう知っている。
+王子がほうきを差し出した。どうする?
+となりではく
+帰ってこなかったものの掃除を、手伝ってもらったのは初めてだ。
+今はみんなではいている。日曜には人が来て、それぞれ自分のいすを持ってくる。
+座ってとすすめる
+ふしぎだ。戦うのをやめると、ほこりはきれいに見える。
+城はまだほこりだらけだ。ぼくのいすのとなりに、もう1つ置いたよ。
 雨もりする宇宙船
 町のやぶれは、もう宇宙からも見える。そこから物の名前がもれていく。
 宇宙の悲しみを計算しました。答えは分数でした。
 未来のカメラが写す。まっ白な町と、まん中で泣く蛾。
 データによると、彼女は結末を消化できません。試しても、体に合わないのです。
+トラクターに翼を、雨もりに雨どいをつけた。うまくいったのは片方だけ。雨どいじゃないほうだ。
 窓辺におもちゃの惑星。そこにレタソという国がある。
 結論。止めてはいけない。終わらせてあげるのです。それは美しいことです。
 対決を開始。注意:感動でさびる場合があります。
@@ -5301,22 +5702,61 @@ Windows、Mac、Linux版をダウンロード
 砂時計はこわれている。それでも、何かが終わろうとしている。
 好きな結末を持っていって。彼女は上で待ってる。すべてが見える場所で。
 3分だけ勇気を出すよ。数えていて。
+竜があなたのものではない結末を見せる。どうする?
+読む
+これで終わり方を知ったね。大事にして。早く話しすぎた結末は、しおれてしまうんだ。
+きみは人の結末を読んで、だれにも話さなかった。ぼくは今でもその沈黙を自慢しているよ。
+閉じておく
+閉じたままにしたね。それも勇気だ。しかも、ぼくにも出せるほうの。
+きみが開かなかった本は、まだここにある。「持ち主のために取り置き」とメモをはっておいた。
 最後の1行
 屋上からレタソがぜんぶ見える。半分は縫われ、半分はまっ白。
 ある夜わたしを思いついて、みんな眠ってしまった。「それから」の中で暮らす気持ちがわかる?
 町じゅうの結末を着てみた。どれもわたしの大きさではなかった。
 あなたは1人でのぼってきたのではない。町じゅうが糸を貸している。
+おまえを書き始めたのは私だ、蛾よ。そして眠ってしまった。許しておくれ。今度は最後までいる。
 へたに終わらせたら、わたしはずっとそのまま。よく考えて。
 待って…。今のひと針は、わたしのものみたい。
 では縫って。信じられない縫い目は、ぜんぶほどくから。
 蛾の物語はどう終わる?
 レタソに残る
 蛾は物語を食べるのをやめ、語り始めた。だれよりも上手に終わらせるという。途中の話がどれほど痛いか、知っているから。
+その夜、あなたの名前の箱が開いた。中には彼女がかじった結末が、1つずつ縫い直されて入っていた。
+むかしむかし、結末に飢えた蛾がいました…
 光へ飛ぶ
 あなたは町じゅうのはぎれで羽を縫った。彼女は光へ飛んでいき、その夜、話を途中でやめる人はいなかった。
+帰ると、あなたの名前の箱が開いていた。中には灯った懐中電灯と「帰り道のために」と書かれたメモ。
+それからレタソでは、明かりを1つ残しておくのです。
 針を受け取る
-あなたは針をわたした。今は彼女が夜に縫っている。そして、あなたの箱がついに開いた。中には白いページが1枚。
+あなたは針をわたした。今は彼女が夜に縫っている。
+そのとき、あなたの名前の箱が開いた。中には白いページが1枚。
+最初のひと針は、あなたのもの。
 レタソはもとどおりに目を覚ました。最後のページの下に、空白が残っている。今夜あなたがみんなと語る物語のために。
+蛾が語ったこと
+店はおそくに閉まった。カウンターのそばに新しいいすがあり、羽のあるだれかが語る番を待っていた。
+毎晩、差出人のない手紙が届く。光のにおいがして、お話のかけらが入っている。
+図書館に明かりが1つ残っている。彼女はゆっくり縫いながら、縫っているものを話してくれる。
+このお話は全部知ってる。まあ、ほとんどね。だから針をとっておいたの。
+今日は人が増えた。おばあちゃんはコーヒーのおかげだって。わたしのおかげなのにね。
+魔法使いがいちばん前に座った。一度も目を閉じなかった。
+とちゅうで声がふるえた。だれも笑わなかった。犬が少しだけ踊って、つきあってくれた。
+これが最後の部分。明日はほかのだれかが語って、わたしは座って聞くの。
+光の生まれる場所から書いています。何でも見えるの、置いてきたもの以外は。それは語るしかない。
+ここではだれも食べない。だれも教えてくれなかった。ふしぎと、ほしくならないの。
+上から魔法使いが見えた。わたしが帰れるように窓を開けている。今度たずねてみるね。
+ときどき光がまたたく。そんなときは、あなたの縫い目を読むと落ち着くの。
+これが最後の手紙。お話が終わったんじゃない。もう、あなたが続けられるの。
+糸はあなたが通して。わたしはまだ足がふるえるから。どこへ縫うかは教えるね。
+今日、針でさしちゃった。王子は、それも経験のうちだって。
+魔法使いが糸を持ってきた。何を言えばいいかわからなくて、おそくまでいてくれた。
+もう見なくても縫える。でも見るの。好きだから。
+この縫い目はあなたが閉じて。わたしは布を持ってる。
+「むかしむかし、文のとちゅうで生まれた蛾がいました。続きを、光の中、服の中、スープの中に探しました。」
+「蛾は結末に飢えていました。楽しいのも、こわいのも、恋のも食べたのに、空っぽのまま。どれも人のものだったのです。」
+「ある日、だれが自分を書き始めたのかを知りました。怒ろうとしたけれど、魔法使いは、覚えている人の泣き方で泣いていました。」
+「すると、だれかが針を持って屋上に上がってきました。持ってきたのは結末ではなく、時間。結末は時間でできているのです。」
+「そして蛾は気づきました。自分のお話はこわれていない。だれかを待つドアのように、開いているだけなのだと。」
+さあ、今度こそおしまい。レタソの言い方なら、おやすみなさい。
 すべてはこう始まった
 いつもと同じ夜
 だれも予想しなかった
@@ -5516,6 +5956,7 @@ Windows、Mac、Linux版をダウンロード
 快快编，要合理。
 战役
 第 {0} 关 · {1}
+第 {0} 卷
 已完成
 和朋友一起
 2 到 10 人，一部手机
@@ -5536,7 +5977,6 @@ OneZero 出品 · Infinite Tree
 跳过
 下一个
 卷
-第 {0} 卷
 第 {0} 关
 继续故事
 你的故事在第 {0} 卷
@@ -5565,6 +6005,7 @@ OneZero 出品 · Infinite Tree
 缝了 {0} 张牌
 过关可得
 开始
+第 {0} 夜
 {0}在这里缝不上
 拆线
 提示
@@ -5597,12 +6038,11 @@ HILVANA 是免费的
 捐助
 邀请朋友
 用卡牌编故事。免费，不用联网：
-从前有一只渴望结局的飞蛾……
-从那以后，雷塔索总会留一盏灯。
-第一针属于你。
 完
 OneZero 原创。Infinite Tree 制作。
 谢谢你完成了自己开始的事。
+结局之后的五个夜晚，用你所选结局的声音讲述。这里没有广告。
+阅读完整的故事
 按这个顺序用牌。要合理。没有人录音。
 讲完了
 好故事
@@ -5911,6 +6351,13 @@ OneZero 原创。Infinite Tree 制作。
 一部没电的手机响了。那头传来振翅声。
 原来是这样结束的：有人关上灯，说一声晚安。谢谢。晚安。
 我要试着吓你。如果没吓到，请稍微装一下。
+手机还在响。你怎么办？
+接听
+别挂。我只是想听听，一个能把事情做完的人是怎么呼吸的。
+自从你接了电话，医院就为睡不着的人留着一条线路。
+让它响
+它响了七声。最后一声时，有个声音说了「晚安」，然后挂断了。
+手机再也没响过。我还是会对它说晚安，以防万一。
 到不了站的火车
 夜行列车已经连续三天从同一个车站出发。
 地图被咬过。没有陆地也能航行，但不能没有目的地。
@@ -5932,14 +6379,23 @@ OneZero 原创。Infinite Tree 制作。
 大家都为我的王国的结局哭过。现在没人记得它是什么。这更让人难过。
 我没有超能力。我有时间。有时候这是一回事。
 说谎的镜子说一切都好。第一次有人向它道谢。
+我想买下城堡。他们说，缺掉的东西是无价的。多么美丽的无礼。
 我扫地，是因为干净的王国看起来像是会回来。
 结局很简单：人们离开了，但他们是一起离开的。把这个缝上。其余的不过是石头。
 我会礼貌地战斗。怎么输，我早就会了。
+王子把扫帚递给你。你怎么办？
+和他一起扫
+从来没有人帮我打扫过那些没有回来的东西。
+现在我们好几个人一起扫。星期天会有人来，每个人都带着自己的椅子。
+请他坐下
+真奇怪。不跟灰尘较劲的时候，它反而更好看。
+城堡里还是满是灰尘。我在我的椅子旁边又放了一把。
 漏水的飞船
 小镇的破洞从太空都看得见了。事物的名字正从那里漏出去。
 我计算了宇宙的悲伤。得出来的是个分数。
 未来相机拍下一张照片：一片空白的小镇，中间有一只飞蛾在哭。
 根据我的数据，她消化不了结局。她一个个试，却都不合身。
+我给拖拉机装了翅膀，给漏水的地方装了水槽。两样里有一样成功了，不是水槽。
 有人在窗边留下一颗玩具星球。上面有个国家叫雷塔索。
 结论：不该阻止她，应该把她的故事讲完。那很美好。
 对决启动。警告：我可能会激动得生锈。
@@ -5959,22 +6415,61 @@ OneZero 原创。Infinite Tree 制作。
 沙漏已经碎了。可还是有什么正在走向尽头。
 想要多少结局就拿多少。她在上面等你，在能看见一切的地方。
 我要勇敢三分钟。你来数。
+龙给你看一个不属于你的结局。你怎么办？
+读一读
+现在你知道它怎么结束了。好好守着：讲得太早的结局会枯萎。
+你读了别人的结局，却没有告诉任何人。我到现在还在夸耀你的沉默。
+让它合着
+你让它合着。这也是勇气，而且是我也做得到的那一种。
+你没有打开的那本书还在这里。我贴了张纸条：「留给它的主人」。
 最后一行
 从天台能看到整个雷塔索：一半缝好了，一半是空白。
 某天晚上他们编出了我，然后睡着了。你知道活在一句「然后呢」里是什么感觉吗？
 镇上所有的结局我都试过。没有一个是我的尺寸。
 你不是独自上来的。整个小镇都在借给你线。
+是我写下了你的开头，飞蛾，然后我睡着了。原谅我。这一次我会待到最后。
 如果你把我的结局写坏了，我就永远那样了。想清楚。
 等等……这一针，真的像是我的。
 那就缝吧。凡是我不相信的针脚，我都会拆掉。
 飞蛾的故事怎样结束？
 她留在雷塔索
 飞蛾不再吃故事，开始讲故事。都说没人比她更会收尾：她知道只讲一半的故事有多疼。
+那天夜里，写着你名字的箱子打开了。里面是她咬过的那些结局，一个一个重新缝好了。
+从前有一只渴望结局的飞蛾……
 她飞向光
 你用全镇的碎布给她缝了一对翅膀。她飞向了光，就像飞蛾该做的那样。那一夜，没有人把故事只讲一半。
+你回来时，写着你名字的箱子已经打开。里面有一支亮着的手电筒和一张纸条：「给回家的路」。
+从那以后，雷塔索总会留一盏灯。
 她接过针
-你把针交给了她。现在夜里缝东西的是她。你的箱子也终于打开了：里面是一页白纸。
+你把针交给了她。现在夜里缝东西的是她。
+这时，写着你名字的箱子打开了。里面是一页白纸。
+第一针属于你。
 雷塔索醒来时完好如初。最后一页的下方留着一块空白。那是留给你今晚和朋友们要讲的故事的。
+飞蛾讲的故事
+店铺很晚才关门。柜台旁多了一把新椅子，一个长着翅膀的身影正等着轮到自己讲。
+每天夜里都会来一封没有寄件人的信。它带着光的气味，还有一小段故事。
+图书馆里留着一盏灯。她慢慢地缝，一边缝一边讲给你听。
+这个故事我从头到尾都知道。好吧，差不多。所以我把针留给了你。
+今天来了更多的人。奶奶说是因为咖啡。我知道是因为我。
+魔法师坐在第一排。他一次眼睛都没有闭上。
+讲到一半，我的声音发抖了。没有人笑我。小狗跳了一小段舞，陪着我。
+这是最后一段。明天换别人讲，我坐下来听。
+我在光来的地方给你写信。这里什么都看得见，除了自己留在身后的东西。那些只能靠讲述。
+这里没有人吃东西。谁也没告诉过我。奇怪的是，我并不想念。
+我从高处看见了魔法师。他开着窗，怕我哪天回来。我会去看他的。
+有时候光会闪一下。这时我就读读你的针脚，然后就好了。
+这是最后一封信。故事没有完，只是现在你可以自己接着讲了。
+你来穿线吧，我的腿还在抖。我告诉你往哪儿缝。
+今天我扎到了自己。王子说，这也算经验。
+魔法师给我带来了线。他不知道该说什么，所以待到了很晚。
+我已经可以不看就缝了。可我还是看着，因为我喜欢。
+这道缝由你来收。我帮你撑着布。
+「从前有一只飞蛾，出生在一句话的中间。她在光里、衣服里、汤里寻找剩下的部分。」
+「她渴望结局。她吃了一个快乐的、一个吓人的、一个关于爱的，却还是空空的：那些都是别人的。」
+「有一天，她知道了是谁写下了她的开头。她想生气，可魔法师哭了，哭得像那些真正记得的人。」
+「后来，有人拿着一根针爬上了屋顶。那人没有带来结局，带来的是时间，而结局正是用时间做成的。」
+「于是飞蛾明白了，她的故事没有坏。它只是敞开着，像一扇等人的门。」
+这回是真的：完。或者像我们雷塔索人说的那样，晚安。
 一切是这样开始的
 一个平常的夜晚
 谁也没有料到
@@ -6174,6 +6669,7 @@ OneZero 原创。Infinite Tree 制作。
 झटपट गढ़ो। बात तर्क की हो।
 अभियान
 स्तर {0} · {1}
+खंड {0}
 पूरा हुआ
 अपनों के साथ
 2 से 10 लोग, एक ही फ़ोन
@@ -6194,7 +6690,6 @@ OneZero का खेल, Infinite Tree की ओर से
 छोड़ो
 अगला
 खंड
-खंड {0}
 स्तर {0}
 कहानी आगे बढ़ाओ
 तुम्हारी कहानी खंड {0} में है
@@ -6223,6 +6718,7 @@ OneZero का खेल, Infinite Tree की ओर से
 {0} पत्ते सिले
 जीतने पर मिलेगा
 खेलो
+रात {0}
 {0} यहाँ नहीं सिलता
 उधेड़ो
 इशारा
@@ -6255,12 +6751,11 @@ HILVANA मुफ़्त है
 सहयोग दो
 किसी को बुलाओ
 पत्तों से कहानियाँ गढ़ो। मुफ़्त, बिना इंटरनेट:
-एक समय की बात है, एक पतंगे को अंत की भूख थी…
-तब से रेतासो में एक बत्ती जलती छोड़ दी जाती है।
-पहला टाँका तुम्हारा है।
 समाप्त
 OneZero का मौलिक विचार। Infinite Tree ने बनाया।
 जो शुरू किया, उसे पूरा करने के लिए धन्यवाद।
+अंत के बाद की पाँच रातें, उसी अंत की आवाज़ में जो तुमने चुना। यहाँ विज्ञापन नहीं हैं।
+पूरी कहानी पढ़ो
 पत्ते इसी क्रम में लगाओ। बात तर्क की हो। कोई रिकॉर्ड नहीं कर रहा।
 हो गया
 अच्छी कहानी
@@ -6569,6 +7064,13 @@ Windows, Mac या Linux के लिए डाउनलोड करो
 बंद पड़ा फ़ोन बजता है। उधर से पंखों की फड़फड़ाहट।
 तो अंत यह था: कोई बत्ती बुझाता है और शुभ रात्रि कहता है। धन्यवाद। शुभ रात्रि।
 मैं तुम्हें डराने की कोशिश करूँगा। न हो पाए तो थोड़ा नाटक कर देना।
+फ़ोन अब भी बज रहा है। क्या करोगे?
+फ़ोन उठाओ
+फ़ोन मत रखना। बस सुनना चाहती थी कि जो चीज़ें पूरी करता है, वह साँस कैसे लेता है।
+जब से तुमने फ़ोन उठाया, अस्पताल उनके लिए एक लाइन खुली रखता है जिन्हें नींद नहीं आती।
+बजने दो
+वह सात बार बजा। आख़िरी बार एक आवाज़ ने “शुभ रात्रि” कहा और फ़ोन रख दिया।
+फ़ोन फिर कभी नहीं बजा। मैं फिर भी उसे शुभ रात्रि कहता हूँ, क्या पता।
 रेलगाड़ी जो पहुँचती नहीं
 रात की रेलगाड़ी तीन दिन से एक ही स्टेशन से छूट रही है।
 नक्शा कुतरा हुआ है। ज़मीन के बिना नाव चल सकती है, मंज़िल के बिना नहीं।
@@ -6590,14 +7092,23 @@ Windows, Mac या Linux के लिए डाउनलोड करो
 सब मेरे राज्य के अंत पर रोए। अब किसी को याद नहीं कि अंत क्या था। यह ज़्यादा दुखता है।
 मेरे पास शक्ति नहीं है। समय है। कभी-कभी दोनों एक ही बात हैं।
 झूठा आईना कहता है सब ठीक है। पहली बार किसी ने उसे धन्यवाद दिया।
+मैंने क़िला ख़रीदना चाहा। बोले, जो कमी है उसका कोई दाम नहीं। कितनी सुंदर बदतमीज़ी।
 मैं झाड़ू लगाता हूँ क्योंकि साफ़ राज्य ऐसा लगता है जैसे लौट आएगा।
 अंत सीधा था: लोग चले गए, पर साथ-साथ गए। यह सिल दो। बाकी सब पत्थर है।
 मैं शिष्टता से लड़ूँगा। हारना मुझे आता है।
+राजकुमार तुम्हें झाड़ू देता है। क्या करोगे?
+उसके साथ झाड़ू लगाओ
+जो लौटा नहीं, उसे साफ़ करने में पहले किसी ने मेरी मदद नहीं की थी।
+अब हम कई लोग मिलकर झाड़ू लगाते हैं। रविवार को लोग आते हैं और हर कोई अपनी कुर्सी लाता है।
+उसे बैठने को कहो
+अजीब है। धूल से लड़ना छोड़ दो तो वह ज़्यादा सुंदर दिखती है।
+क़िला अब भी धूल से भरा है। मैंने अपनी कुर्सी के पास एक और कुर्सी रख दी।
 टपकता अंतरिक्ष यान
 क़स्बे का छेद अब अंतरिक्ष से दिखता है। वहाँ से चीज़ों के नाम निकले जा रहे हैं।
 मैंने ब्रह्मांड की उदासी गिनी। भिन्न में आई।
 भविष्य का कैमरा तस्वीर लेता है: कोरा क़स्बा और बीच में रोता एक पतंगा।
 मेरे आँकड़ों के अनुसार अंत उसे पचते नहीं। पहनकर देखती है, कोई नहीं बैठता।
+मैंने ट्रैक्टर को पंख लगाए और टपकती छत को नाली। दोनों में से एक चीज़ चली, और वह नाली नहीं थी।
 किसी ने खिड़की पर एक खिलौना ग्रह छोड़ा है। उसमें रेतासो नाम का देश है।
 निष्कर्ष: उसे रोकना नहीं है। उसकी कहानी पूरी करनी है। यह सुंदर है।
 मुक़ाबला शुरू। चेतावनी: भावुक होकर मुझे ज़ंग लग सकता है।
@@ -6617,22 +7128,61 @@ Windows, Mac या Linux के लिए डाउनलोड करो
 रेतघड़ी टूटी है। फिर भी कुछ ख़त्म हो रहा है।
 जितने चाहो अंत ले जाओ। वह ऊपर इंतज़ार कर रही है, जहाँ से सब दिखता है।
 मैं तीन मिनट हिम्मत रखूँगा। गिनना तुम।
+ड्रैगन तुम्हें एक अंत दिखाता है जो तुम्हारा नहीं है। क्या करोगे?
+उसे पढ़ो
+अब तुम जानते हो कि अंत क्या है। इसे सँभालना: समय से पहले सुनाया गया अंत मुरझा जाता है।
+तुमने किसी और का अंत पढ़ा और किसी को नहीं बताया। मैं आज भी तुम्हारी चुप्पी पर इतराता हूँ।
+बंद रहने दो
+तुमने उसे बंद रहने दिया। यह भी हिम्मत है, और वह वाली जो मुझसे भी हो जाती है।
+जो किताब तुमने नहीं खोली, वह अब भी यहीं है। मैंने उस पर पर्ची लगा दी: “जिसकी है, उसके लिए सुरक्षित।”
 आखिरी पंक्ति
 छत से पूरा रेतासो दिखता है: आधा सिला, आधा कोरा।
 एक रात उन्होंने मुझे गढ़ा और सो गए। जानते हो “और फिर” के भीतर जीना कैसा होता है?
 मैंने क़स्बे के सारे अंत पहनकर देखे। कोई मेरे नाप का नहीं था।
 तुम यहाँ अकेले नहीं हो। पूरा क़स्बा तुम्हें धागा उधार दे रहा है।
+पतंगे, तुम्हें मैंने शुरू किया था, और मैं सो गया। मुझे माफ़ करना। इस बार मैं अंत तक रुकूँगा।
 मेरा अंत बुरा किया तो मैं हमेशा वैसी ही रह जाऊँगी। सोच लो।
 रुको… यह टाँका सच में मेरा लगता है।
 तो सिलो। जिस टाँके पर मुझे यक़ीन न हो, उसे मैं उधेड़ दूँगी।
 पतंगे की कहानी कैसे ख़त्म होती है?
 वह रेतासो में रहती है
 पतंगे ने कहानियाँ खाना छोड़ा और सुनाना शुरू किया। कहते हैं उससे अच्छा अंत कोई नहीं करता: वह जानती है अधूरी कहानी कितना दुखती है।
+उस रात तुम्हारे नाम वाला डिब्बा खुल गया। भीतर वे अंत थे जो उसने कुतरे थे, एक-एक करके सिले हुए।
+एक समय की बात है, एक पतंगे को अंत की भूख थी…
 वह रोशनी की ओर उड़ती है
 तुमने पूरे क़स्बे की कतरनों से उसके पंख सिले। वह रोशनी की ओर उड़ गई, और उस रात किसी ने कहानी अधूरी नहीं छोड़ी।
+लौटने पर तुम्हारे नाम वाला डिब्बा खुला मिला। भीतर एक जलती टॉर्च थी और एक पर्ची: “वापसी के रास्ते के लिए।”
+तब से रेतासो में एक बत्ती जलती छोड़ दी जाती है।
 उसे सुई मिलती है
-तुमने उसे सुई दे दी। अब रात को वही सिलती है। और तुम्हारा डिब्बा आखिर खुल गया: भीतर एक कोरा पन्ना था।
+तुमने उसे सुई दे दी। अब रात को वही सिलती है।
+तभी तुम्हारे नाम वाला डिब्बा खुल गया। भीतर एक कोरा पन्ना था।
+पहला टाँका तुम्हारा है।
 रेतासो पूरा जागा। आखिरी पन्ने के नीचे थोड़ी जगह खाली रह गई। वह उस कहानी के लिए है जो तुम आज रात अपनों के साथ सुनाओगे।
+पतंगे ने जो सुनाया
+दुकान देर से बंद हुई। काउंटर के पास एक नई कुर्सी थी, और पंखों वाला कोई अपनी बारी का इंतज़ार कर रहा था।
+हर रात बिना नाम की एक चिट्ठी आती है। उसमें रोशनी की महक और कहानी का एक टुकड़ा होता है।
+पुस्तकालय में एक दीया जलता रहता है। वह धीरे-धीरे सिलती है और जो सिलती है, तुम्हें सुनाती जाती है।
+यह वाली मुझे पूरी आती है। ख़ैर, लगभग। इसीलिए सुई तुम्हारे लिए बचाकर रखी।
+आज ज़्यादा लोग आए। दादी कहती हैं कॉफ़ी की वजह से। मुझे पता है, मेरी वजह से।
+जादूगर पहली क़तार में बैठा। उसने एक बार भी आँखें बंद नहीं कीं।
+बीच में मेरी आवाज़ काँप गई। किसी ने मज़ाक नहीं उड़ाया। कुत्ता थोड़ा-सा नाचा, साथ देने के लिए।
+यह आख़िरी हिस्सा है। कल कोई और सुनाएगा और मैं बैठकर सुनूँगी।
+मैं वहाँ से लिख रही हूँ जहाँ से रोशनी आती है। सब दिखता है, बस पीछे छूटा हुआ नहीं। उसे सुनाना पड़ता है।
+यहाँ कोई खाता नहीं। किसी ने मुझे बताया नहीं था। अजीब यह है कि मुझे कमी नहीं लगती।
+मैंने ऊपर से जादूगर को देखा। वह खिड़की खुली रखता है कि शायद मैं लौटूँ। मिलने जाऊँगी।
+कभी-कभी रोशनी टिमटिमाती है। तब मैं तुम्हारे टाँके पढ़ती हूँ और सब ठीक हो जाता है।
+यह आख़िरी चिट्ठी है। कहानी ख़त्म नहीं हुई: बस अब तुम इसे आगे बढ़ा सकते हो।
+धागा तुम पिरोओ, मेरे पैर अब भी काँपते हैं। मैं बताती हूँ कि किधर से जाना है।
+आज मुझे सुई चुभ गई। राजकुमार कहता है, इसे भी अनुभव गिनते हैं।
+जादूगर मेरे लिए धागा लाया। उसे सूझा नहीं कि क्या कहे, इसलिए देर तक रुका रहा।
+अब मैं बिना देखे सिल लेती हूँ। पर देखती हूँ, क्योंकि मुझे अच्छा लगता है।
+यह सिलाई तुम पूरी करो। मैं कपड़ा पकड़ती हूँ।
+“एक समय की बात है, एक पतंगा वाक्य के बीच में पैदा हुआ। बाकी हिस्सा उसने रोशनी में, कपड़ों में और सूप में ढूँढा।”
+“उसे अंत की भूख थी। उसने एक ख़ुशी का, एक डर का और एक प्यार का अंत खाया, फिर भी ख़ाली रहा: वे दूसरों के थे।”
+“एक दिन उसे पता चला कि उसे किसने शुरू किया था। उसने नाराज़ होना चाहा, पर जादूगर ऐसे रो रहा था जैसे याद रखने वाले रोते हैं।”
+“तभी कोई सुई लेकर छत पर आया। वह अंत नहीं लाया था। वह समय लाया था, और अंत उसी से बनते हैं।”
+“और पतंगा समझ गया कि उसकी कहानी टूटी नहीं थी। वह खुली थी, जैसे दरवाज़ा जब किसी का इंतज़ार हो।”
+अब सचमुच: समाप्त। या जैसा हम रेतासो में कहते हैं, शुभ रात्रि।
 सब ऐसे शुरू हुआ
 एक आम-सी रात
 किसी ने सोचा न था
@@ -7018,6 +7568,16 @@ window.HILVANA_ESP = (function () {
       if (q.mejor && q.largo >= 6) { v.mejor = q.mejor.pts; v.meta = Math.round(v.mejor * .4 / 10) * 10; return v; }
     }
   }
+  // Tomo 11: una viñeta por noche, con las 50 cartas y siempre la misma para todos
+  const NOCHES = [['largo', 5], ['hilo', 3], ['puente', 3], ['orden', 5], ['puntos', 0]], CN = {};
+  function noche(k) {
+    if (CN[k]) return CN[k]; const [tipo, meta] = NOCHES[k];
+    for (let i = 0; ; i++) {
+      const m = baraja(DE.map((_, c) => c), azar(110011 + k * 1009 + i * 7919)), v = { nivel: 0, p: k, tipo, mano: m.slice(0, 8), meta: meta || 1 };
+      if (tipo === 'hilo') v.hilo = 'C'; if (tipo === 'puente') { v.ini = m[8]; v.fin = m[9]; if (!impide(v, [v.ini], v.fin)) continue; }
+      const q = resolver(v); if (!q.mejor || q.mejor.pts < 80) continue; v.mejor = q.mejor.pts; if (tipo === 'puntos') v.meta = Math.round(v.mejor * .6 / 10) * 10; return CN[k] = v;
+    }
+  }
   // Duelo e Hilo infinito: una mano que se repone y siempre deja seguir
   function manoViva(cad, mano, pool, tam, r, corte) {
     const pega = c => comunes(cad[cad.length - 1], c).some(h => h !== corte);
@@ -7027,12 +7587,13 @@ window.HILVANA_ESP = (function () {
     if (u != null && !mano.some(pega)) { const s = libres.find(pega); if (s != null) mano[Math.floor(r() * mano.length)] = s; }
     return mano;
   }
-  const API = { HILOS, LETRAS, DE, ENTRAN, NIVELES, HILO_TOMO, TIPO, cartasDe, comunes, azar, baraja, puntada, leer, impide, cumple, cerrar, resolver, vineta, estrellas, delDia, manoViva };
+  const API = { HILOS, LETRAS, DE, ENTRAN, NIVELES, HILO_TOMO, TIPO, cartasDe, comunes, azar, baraja, puntada, leer, impide, cumple, cerrar, resolver, vineta, estrellas, delDia, noche, manoViva };
   raiz.Hilos = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
 /* HILVANA · La historia de la campaña (2.0): «Retazo». Diez tomos con quien cuida cada lugar.
+ * Tres tomos traen una decisión (elige): [opción, viñeta que sigue, lo que cambia en el epílogo]. Al final, el tomo 11 (noches).
  * Cada viñeta: [quién habla, qué se ve, texto]. Quién: número de carta, 'P' la Polilla o '' quien narra. Los números siguen
  * el orden de contenido.js. La historia corrida, para leer, está en docs/HISTORIA.md. */
 window.HILVANA_HISTORIA = {
@@ -7048,6 +7609,8 @@ window.HILVANA_HISTORIA = {
     { t: 'Turno de medianoche', lugar: 44, guarda: 7,
       abre: [['', 44, 'En el hospital los sustos también se enferman. Este ya no le da miedo ni a un niño.'], [7, 44, 'Perdón por aparecer. Se me perdió el final y llevo cien años en el pasillo.'], ['', 32, 'La linterna alumbra una sala vacía. En la pared, alguien mordió la palabra «descansa».']],
       mitad: [[11, 44, 'Estaba vigilando. Con los ojos cerrados se oye mejor.'], ['', 28, 'Suena un celular sin batería. Al otro lado, un aleteo.']],
+      elige: ['El celular sigue sonando. ¿Qué haces?', [['Contestar', ['P', 44, 'No cuelgues. Solo quería oír cómo respira alguien que sí termina las cosas.'], ['', 44, 'Desde que contestaste, el hospital deja una línea abierta para quien no puede dormir.']],
+        ['Dejarlo sonar', ['', 28, 'Sonó siete veces. En la última, una voz dijo «buenas noches» y colgó.'], [7, 44, 'El celular no volvió a sonar. Yo igual le digo buenas noches, por si acaso.']]]],
       reta: 'Voy a tratar de asustarte. Si no me sale, finge un poquito.', cierra: [[7, 44, 'Así terminaba: alguien apaga la luz y dice buenas noches. Gracias. Buenas noches.']] },
     { t: 'El tren que no llega', lugar: 35, guarda: 9,
       abre: [['', 35, 'El tren nocturno lleva tres días saliendo de la misma estación.'], [13, 19, 'El mapa está mordido. Se puede navegar sin tierra, pero no sin destino.'], ['', 36, 'En el último vagón hay arena, una maleta abierta y más polvo gris.']],
@@ -7059,11 +7622,13 @@ window.HILVANA_HISTORIA = {
       reta: 'Un truco viejo: la magia es una historia que nadie interrumpió.', cierra: [[3, 45, 'Hace años empecé un cuento sobre una polilla. Nunca lo terminé. No pensé que ella se fuera a dar cuenta.']] },
     { t: 'El castillo de nadie', lugar: 37, guarda: 8,
       abre: [['', 37, 'Del castillo quedan una torre, una silla y un príncipe que barre.'], [8, 37, 'Todos lloraron el final de mi reino. Ahora no recuerdan cuál fue. Eso duele más.'], [14, 37, 'Yo no tengo poderes. Tengo tiempo. A veces es lo mismo.']],
-      mitad: [['', 26, 'El espejo que miente dice que todo está bien. Por primera vez, alguien se lo agradece.'], [8, 37, 'Barro porque un reino limpio parece que fuera a volver.']],
+      mitad: [['', 26, 'El espejo que miente dice que todo está bien. Por primera vez, alguien se lo agradece.'], [15, 37, 'Quise comprar el castillo. Me dijeron que lo que falta no tiene precio. Qué grosería tan bonita.'], [8, 37, 'Barro porque un reino limpio parece que fuera a volver.']],
+      elige: ['El príncipe te ofrece la escoba. ¿Qué haces?', [['Barrer a su lado', [8, 37, 'Nunca me habían ayudado a limpiar lo que no volvió.'], [8, 37, 'Ahora barremos entre varios. Los domingos llega gente y cada quien trae su silla.']],
+        ['Invitarlo a sentarse', [8, 37, 'Qué raro. El polvo se ve más bonito cuando uno no pelea con él.'], [8, 37, 'El castillo sigue lleno de polvo. Puse otra silla al lado de la mía.']]]],
       reta: 'Pelearé con cortesía. Perder ya sé.', cierra: [[8, 37, 'El final era sencillo: la gente se fue, pero se fue junta. Cose eso. Lo demás es piedra.']] },
     { t: 'Una nave con goteras', lugar: 41, guarda: 2,
       abre: [['', 41, 'El roto del pueblo ya se ve desde el espacio. Por ahí se escapan los nombres de las cosas.'], [2, 41, 'Calculé la tristeza del universo. Me dio fracción.'], ['', 24, 'La cámara del futuro saca una foto: el pueblo en blanco y una polilla en la mitad, llorando.']],
-      mitad: [[2, 41, 'Según mis datos, ella no digiere los finales. Los prueba y no le quedan.'], ['', 31, 'Alguien dejó un planeta de juguete en la ventana. Tiene un país que se llama Retazo.']],
+      mitad: [[2, 41, 'Según mis datos, ella no digiere los finales. Los prueba y no le quedan.'], [16, 41, 'Le puse alas al tractor y una canaleta a la gotera. Una de las dos funcionó, y no fue la canaleta.'], ['', 31, 'Alguien dejó un planeta de juguete en la ventana. Tiene un país que se llama Retazo.']],
       reta: 'Iniciando duelo. Advertencia: me puedo oxidar de la emoción.', cierra: [[2, 41, 'Conclusión: no hay que detenerla. Hay que terminarla. Suena feo, pero es bonito.']] },
     { t: 'El estadio sin goles', lugar: 47, guarda: 5,
       abre: [['', 47, 'Cuarenta mil sillas vacías y un loro narrando un partido que no existe.'], [5, 47, '¡Goool! Mentira. ¡Goool! Mentira también. Así no se puede vivir.'], [10, 47, 'Vine por la ensalada y me quedé por el silencio. Da más miedo que yo.']],
@@ -7072,20 +7637,37 @@ window.HILVANA_HISTORIA = {
     { t: 'La biblioteca de los comienzos', lugar: 48, guarda: 12,
       abre: [['', 48, 'Los estantes están llenos de libros que empiezan muy bien.'], [12, 48, 'Aquí escondo los finales buenos. Me daba miedo contarlo. Me da miedo todo.'], ['', 21, 'Hay una caja que no se abre. Tiene tu nombre en la tapa.']],
       mitad: [[12, 48, 'La caja se abre cuando alguien termina lo que empezó. No la quemes: ya probé.'], ['', 20, 'El reloj de arena está roto. Aun así, algo se está acabando.']],
+      elige: ['El dragón te muestra un final que no es tuyo. ¿Qué haces?', [['Leerlo', [12, 48, 'Ahora sabes cómo termina. Cuídalo: un final contado antes de tiempo se marchita.'], [12, 48, 'Leíste un final ajeno y no se lo contaste a nadie. Yo todavía presumo de tu silencio.']],
+        ['Dejarlo cerrado', [12, 48, 'Lo dejaste cerrado. Eso también es valor, y del que a mí sí me sale.'], [12, 48, 'El libro que no abriste sigue aquí. Le puse una nota: «Reservado para quien le toque».']]]],
       reta: 'Voy a tener valor durante tres minutos. Cuéntalos tú.', cierra: [[12, 48, 'Llévate los finales que quieras. Ella te espera arriba, donde se ve todo.']] },
     { t: 'El último renglón', lugar: 49, guarda: 'P',
       abre: [['', 49, 'Desde la azotea se ve Retazo entero: la mitad cosida, la mitad en blanco.'], ['P', 49, 'Me inventaron una noche y se quedaron dormidos. ¿Sabes lo que es vivir en un «y entonces»?'], ['P', 49, 'Probé todos los finales del pueblo. Ninguno era de mi talla.']],
-      mitad: [[1, 49, 'No subiste sin compañía. Todo el pueblo te está prestando hilo.'], ['P', 49, 'Si me terminas mal, me quedo mal para siempre. Piénsalo.']],
+      mitad: [[1, 49, 'No subiste sin compañía. Todo el pueblo te está prestando hilo.'], [3, 49, 'Yo te empecé, Polilla, y me quedé dormido. Perdóname. Esta vez me quedo hasta el final.'], ['P', 49, 'Si me terminas mal, me quedo mal para siempre. Piénsalo.']],
       reta: 'Cose, entonces. Voy a soltar cada puntada que no me crea.', cierra: [['P', 49, 'Espera… Esa puntada sí se siente mía.']] }
   ],
-  // El final lo decide quien juega
+  // El final lo decide quien juega: [título, qué pasa, qué había en la caja con tu nombre, la viñeta que cierra]
   pregunta: '¿Cómo termina la historia de la Polilla?',
   finales: [
-    ['Se queda en Retazo', 'La Polilla dejó de comerse las historias y empezó a contarlas. Dicen que las remata mejor que nadie: sabe lo que duele un cuento a medias.'],
-    ['Vuela hacia la luz', 'Le cosiste unas alas con retazos de todo el pueblo. Voló hacia la luz, como le tocaba, y esa noche nadie dejó un cuento a medias.'],
-    ['Recibe la aguja', 'Le entregaste la aguja. Ahora es ella quien cose de noche. Y tu caja por fin se abrió: adentro había una página en blanco.']
+    ['Se queda en Retazo', 'La Polilla dejó de comerse las historias y empezó a contarlas. Dicen que las remata mejor que nadie: sabe lo que duele un cuento a medias.',
+      'Esa noche se abrió la caja que tenía tu nombre. Adentro estaban los finales que ella había mordido, cosidos uno por uno.', ['Pf', 38, 'Había una vez una polilla que tenía hambre de finales…']],
+    ['Vuela hacia la luz', 'Le cosiste unas alas con retazos de todo el pueblo. Voló hacia la luz, como le tocaba, y esa noche nadie dejó un cuento a medias.',
+      'Al volver encontraste abierta la caja que tenía tu nombre. Adentro había una linterna prendida y una nota: «Para el camino de regreso».', ['', 49, 'Desde entonces, en Retazo dejan una luz prendida.']],
+    ['Recibe la aguja', 'Le entregaste la aguja. Ahora es ella quien cose de noche.',
+      'Entonces se abrió la caja que tenía tu nombre. Adentro había una página en blanco.', ['', 21, 'La primera puntada es tuya.']]
   ],
   epilogo: 'Retazo despertó completo. Al pie de la última página quedó un espacio vacío. Es para la historia que vas a contar esta noche, con tu gente.',
+  // Tomo 11: después del final, la Polilla cuenta su cuento en cinco noches. Habla distinto según el final que se eligió
+  noches: {
+    t: 'Lo que contó la Polilla', lugar: [38, 49, 48],
+    abre: [['', 38, 'La tienda cerró tarde. Junto al mostrador había una silla nueva, y alguien con alas esperaba su turno para contar.'], ['', 25, 'Cada noche llega una carta sin remitente. Huele a luz y trae un pedazo de cuento.'], ['', 48, 'En la biblioteca queda una lámpara prendida. Ella cose despacio y te va contando lo que cose.']],
+    voz: [
+      ['Esta me la sé completa. Bueno, casi. Por eso te guardé la aguja.', 'Hoy vino más gente. La abuela dice que es por el café. Yo sé que es por mí.', 'El mago se sentó en primera fila. No cerró los ojos ni una vez.', 'Me tembló la voz en la mitad. Nadie se burló. El perro bailó un poquito, para acompañar.', 'Esta es la última parte. Mañana cuenta alguien más y yo me siento a escuchar.'],
+      ['Te escribo desde donde da la luz. Se ve todo, menos lo que uno dejó atrás. Eso hay que contarlo.', 'Aquí no se come. Nadie me lo había dicho. Lo raro es que no me hace falta.', 'Vi al mago desde arriba. Tiene la ventana abierta por si vuelvo. Iré de visita.', 'A veces la luz parpadea. Entonces leo tus puntadas y se me pasa.', 'Esta es la última carta. No se acabó el cuento: es que ya puedes seguirlo tú.'],
+      ['Enhebra tú, que a mí todavía me tiemblan las patas. Yo te digo por dónde va.', 'Hoy me pinché. El príncipe dice que eso cuenta como experiencia.', 'El mago me trajo hilo. No supo qué decir, así que se quedó hasta tarde.', 'Ya sé coser sin mirar. Pero miro, porque me gusta.', 'Esta costura la cierras tú. Yo sostengo la tela.']
+    ],
+    cuento: [['', 32, '«Había una vez una polilla que nació en mitad de una frase. Buscó el resto en la luz, en la ropa y en la sopa.»'], ['', 43, '«Tenía hambre de finales. Se comió uno alegre, uno de miedo y uno de amor, y seguía vacía: eran de otra gente.»'], [3, 45, '«Un día supo quién la había empezado. Quiso enojarse, pero el mago lloraba como lloran quienes sí se acuerdan.»'], ['', 49, '«Entonces alguien subió a la azotea con una aguja. No traía un final. Traía tiempo, que es de lo que están hechos.»'], ['', 34, '«Y la polilla entendió que su cuento no estaba roto. Estaba abierto, como una puerta cuando esperan a alguien.»']],
+    cierra: 'Ahora sí: fin. O, como decimos en Retazo, buenas noches.'
+  },
   // Cómo entra cada carta en la historieta que arma el juego, según el hilo de la puntada
   empieza: ['Todo empezó así', 'Una noche cualquiera', 'Nadie lo esperaba'],
   une: {
@@ -7131,7 +7713,7 @@ window.HILVANA_HISTORIA = {
   const POR = {}; CAMINO.forEach(o => { POR[o.clave] = o; });
   const RANGO_MAX = 50, cuesta = n => 40 + 20 * n;
   const ent = (x, a, b, d) => { x = Math.floor(Number(x)); return Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : d; };
-  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {} });
+  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {}, dec: {}, noches: 0 });
   // Reconstruye el progreso solo con tipos y valores permitidos (sirve también para lo que se importa)
   function sanear(x) {
     const o = vacio(); if (!x || typeof x !== 'object') return o;
@@ -7142,6 +7724,7 @@ window.HILVANA_HISTORIA = {
     for (let t = 0; t < 10; t++) ['a', 'm', 'c'].forEach(q => { if (x.vistos && x.vistos[t + q]) o.vistos[t + q] = 1; });
     o.completo = x.completo === 'compra' ? 'compra' : ''; o.anuncios = ent(x.anuncios, 0, 100, 0); o.donante = ent(x.donante, 0, 1e4, 0); o.final = ent(x.final, -1, 2, -1);
     o.record = ent(x.record, 0, 1e7, 0); o.dia = ent(x.dia, 0, 99999999, 0); o.diaPts = ent(x.diaPts, 0, 1e6, 0); o.racha = ent(x.racha, 0, 1e5, 0);
+    [2, 5, 8].forEach(t => { if (x.dec && x.dec[t] != null) o.dec[t] = ent(x.dec[t], 0, 1, 0); }); o.noches = ent(x.noches, 0, 5, 0);
     if (Array.isArray(x.libro)) o.libro = x.libro.slice(-40).filter(h => h && Array.isArray(h.c)).map(h => ({ n: ent(h.n, 0, 100, 0), c: h.c.slice(0, 12).map(c => ent(c, 0, 49, 0)), h: String(h.h || '').replace(/[^MRSVGCIF]/g, '').slice(0, 12) }));
     return o;
   }
@@ -7338,6 +7921,8 @@ window.HILVANA_HISTORIA = {
     16: () => torso('#c9402f', '#a33224') + L('M22 160h16M96 160h16M28 146h10M94 146h12', '#f3b7a6', 3) + P('M36 178v-30h8v-26h10v22h22v-22h10v26h8v30z', '#4a6fa8') + C(49, 148, 3.4, '#f7cf4d', 2) + C(81, 148, 3.4, '#f7cf4d', 2) + R(54, 158, 22, 16, '#3f5f94', 2.5) + cara('#d9a06c', '#bd8454') + P('M12 50q53-22 106 0 2 10-8 10-45-16-90 0-10 0-8-10z', '#e8c15a') + P('M36 45q0-30 29-30t29 30q-29-9-58 0z', '#f3d57a') + P('M36 45q29-9 58 0l0-7q-29-9-58 0z', '#a33224', 2) + P('M38 80q4 12 14 8 13-8 26 0 10 4 14-8 0 26-27 27T38 80z', '#8a4a26') + ojos(65, 73, 12) + L('M46 64q6-5 12-1M84 64q-6-5-12-1', '#8a4a26', 4) + E(65, 82, 6, 5, '#c98a5c', 2.5) + L('M57 95q8 5 16 0', T, 3) + P('M100 178l3-34q-14-8-8-24l10 10 8-3 2-12q14 8 6 26l-4 4 3 33z', '#aab2bd') + E(108, 164, 10, 8, '#d9a06c', 2.5),
     P: () => P('M62 96Q50 40 6 34q-10 34 14 60-16 4-14 24 18 28 52 4zM68 96q12-56 56-62 10 34-14 60 16 4 14 24-18 28-52 4z', '#7a5fae') + Z('M54 86Q44 54 16 46q-2 22 16 40zM76 86q10-32 38-40 2 22-16 40zM16 116q10 14 34 0-14-12-34 0zM114 116q-10 14-34 0 14-12 34 0z', '#b79be0') + C(32, 68, 10, '#f7cf4d') + C(98, 68, 10, '#f7cf4d') + C(32, 68, 4, T, 0) + C(98, 68, 4, T, 0) + rep(5, i => L('M' + (12 + i * 7) + ' ' + (110 + i * 4) + 'l-3 8M' + (118 - i * 7) + ' ' + (110 + i * 4) + 'l3 8', '#f3e3ff', 2)) + P('M52 104q13-10 26 0 6 36-13 66-19-30-13-66z', '#5b4484') + L('M53 122q12 6 24 0M54 136q11 6 22 0M58 150q7 4 14 0', '#b79be0', 3) + P('M46 100q4-14 19-14t19 14l6 8-10 1-3 8-7-5-5 8-5-8-7 5-3-8-10-1z', '#f3e3ff') + P('M41 66q0-26 24-26t24 26q0 24-24 26-24-2-24-26z', '#d9c6f2') + E(55, 66, 9, 11, '#26203a', 2.5) + E(75, 66, 9, 11, '#26203a', 2.5) + C(58, 61, 3.4, '#fff', 0) + C(78, 61, 3.4, '#fff', 0) + C(52, 71, 1.6, '#fff', 0) + C(72, 71, 1.6, '#fff', 0) + L('M45 51q6-4 11 0M85 51q-6-4-11 0', T, 3) + L('M60 83q5-4 10 0', T, 3) + L('M56 42Q50 22 32 16M74 42q6-20 24-26', T, 4) + L('M50 28l-9 3M44 21l-7 5M80 28l9 3M86 21l7 5', T, 3)
   };
+  // La Polilla después del final: la misma, con una sonrisa
+  G.Pf = () => G.P().replace('M60 83q5-4 10 0', 'M57 80q8 8 16 0');
   // Se imprime dos veces: primero un borde claro que lo despega del fondo y encima la figura
   function figura(i, x, y, z, volteada) {
     const g = G[i](), borde = g.replace(/fill="[^"]+"/g, 'fill="#fffaf0"').replace(/stroke="[^"]+" stroke-width="[^"]+"/g, 'stroke="#fffaf0" stroke-width="11"').replace(/ opacity="[^"]+"/g, '');
@@ -7419,7 +8004,7 @@ window.HILVANA_HISTORIA = {
 /* HILVANA · Núcleo (2.0): lo que comparten todas las pantallas. Ajustes, idioma, avisos, ventanas, cartas y acciones de los botones. */
 (function () {
   'use strict';
-  const VERSION = '2.0.0', ID = window.Idiomas, T = ID.T, C = window.Coleccion, S = window.Sonido, K = window.Comic, H = window.Hilos, CA = window.HISTORIAS.cartas;
+  const VERSION = '2.1.0', ID = window.Idiomas, T = ID.T, C = window.Coleccion, S = window.Sonido, K = window.Comic, H = window.Hilos, CA = window.HISTORIAS.cartas;
   const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const limpiar = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 16);
   const leer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, escribir = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -7454,7 +8039,7 @@ window.HILVANA_HISTORIA = {
     return { parar, suma: s => { queda = Math.min(seg * 1000, queda + s * 1000); }, get queda() { return queda / 1000; } };
   }
   const TIPO = { personaje: 'Personaje', objeto: 'Objeto', lugar: 'Lugar' };
-  const nombre = i => i === 'P' ? T('La Polilla') : T(CA[i][2]);
+  const nombre = i => i === 'P' || i === 'Pf' ? T('La Polilla') : T(CA[i][2]);
   const nudos = i => '<span class="nudos">' + H.DE[i].split('').map(K.simbolo).join('') + '</span>';
   // o: { n: número de orden, hilos: mostrar los hilos, extra: clases }
   function carta(i, o) {
@@ -7490,7 +8075,7 @@ window.HILVANA_HISTORIA = {
   function inicio() {
     const n = C.siguiente(), t = tomoHoy(), hoy = fecha(), hecho = P().dia === hoy, tm = HI.tomos[t];
     ver('<div class="pag portada"><div class="tapa">' + K.vineta(tm.guarda, tm.lugar, t + 5, 360, 300, .74) + K.LOGO + '<p class="lema">' + esc(T('Inventa rápido. Que tenga lógica.')) + '</p></div>' +
-      '<div class="menu">' + btn('campana', '<b>' + esc(T('Campaña')) + '</b><small>' + esc(n ? T('Nivel {0} · {1}', n, T(tm.t)) : T('Terminada')) + ' · ★ ' + C.estrellas() + '/300</small>', 'hilo gr') +
+      '<div class="menu">' + btn('campana', '<b>' + esc(T('Campaña')) + '</b><small>' + esc(n ? T('Nivel {0} · {1}', n, T(tm.t)) : P().final >= 0 && P().noches < 5 ? T('Tomo {0}', 11) + ' · ' + T(HI.noches.t) : T('Terminada')) + ' · ★ ' + C.estrellas() + '/300</small>', 'hilo gr') +
       btn('mesa', '<b>' + esc(T('Con tu gente')) + '</b><small>' + esc(T('De 2 a 10 personas, un solo celular')) + '</small>', 'ocre gr') +
       '<div class="dos">' + btn('dia', '<b>' + esc(T('Hilo del día')) + '</b><small>' + esc(hecho ? T('Hecho') + ' · ' + P().diaPts : T('Una mano igual para todos')) + '</small>', 'gr') + btn('infinito', '<b>' + esc(T('Hilo infinito')) + '</b><small>' + esc(P().record ? T('Récord: {0}', P().record) : T('¿Cuánto aguanta?')) + '</small>', 'gr') + '</div>' +
       '<nav class="cuatro">' + [['coleccion', 'Colección', 25], ['libro', 'Mi libro', 48], ['tienda', 'Tienda', 38], ['ajustes', 'Ajustes', 20]].map(x => '<button data-a="' + x[0] + '">' + K.svg(x[2]) + '<span>' + esc(T(x[1])) + '</span></button>').join('') + '</nav>' +
@@ -7508,7 +8093,8 @@ window.HILVANA_HISTORIA = {
     ver('<div class="pag comic"><div id="pagina" class="pagina"></div><div class="pie">' + (vs.length > 1 ? btn('saltaP', esc(T('Saltar')), 'sec') : '') + '<button id="sigue" class="btn hilo" data-a="pasaP">' + esc(T('Siguiente')) + '</button></div></div>', clase('lee', t), () => { fin(); });
     ACC.pasaP = () => { if (k < vs.length) { k++; pinta(); } else fin(); }; ACC.saltaP = () => fin(); pinta(); S.musica(t);
   }
-  const panel = (v, sem, m) => '<figure class="marco">' + K.vineta(v[0], v[1], sem * 7 + v[1], m[0], m[1]) + '<figcaption class="' + (v[0] === '' ? 'caja' : 'globo') + '">' + (v[0] === '' ? '' : '<b>' + esc(nombre(v[0])) + '</b>') + esc(T(v[2])) + '</figcaption></figure>';
+  // [quién sale, dónde, texto, 1 si lo cuenta el narrador]
+  const panel = (v, sem, m) => '<figure class="marco">' + K.vineta(v[0], v[1], sem * 7 + v[1], m[0], m[1]) + '<figcaption class="' + (v[0] === '' || v[3] ? 'caja' : 'globo') + '">' + (v[0] === '' || v[3] ? '' : '<b>' + esc(nombre(v[0])) + '</b>') + esc(T(v[2])) + '</figcaption></figure>';
 
   // ---------- mapa ----------
   let verT = -1;
@@ -7518,10 +8104,16 @@ window.HILVANA_HISTORIA = {
       '<div class="cab marco">' + K.vineta(tm.guarda, tm.lugar, t * 3 + 2, 360, 170) + '<div class="caja"><small>' + esc(T('Tomo {0}', t + 1)) + '</small><b>' + esc(T(tm.t)) + '</b></div></div>' +
       '<div class="mapa">' + lista.map(x => { const e = P().camp[x.n], ok = C.abierto(x.n); return '<button class="niv' + (x.tipo === 'duelo' ? ' duelo' : '') + (e != null ? ' hecho' : '') + (x.n === sig ? ' toca' : '') + '" data-a="nivel" data-v="' + x.n + '"' + (ok ? '' : ' disabled') + ' aria-label="' + esc(T('Nivel {0}', x.n)) + '">' + (x.tipo === 'duelo' ? K.svg(tm.guarda) : '') + '<b>' + x.n + '</b>' + EST(e || 0) + '</button>'; }).join('') + '</div>' +
       (sig && tomoDe(sig) === t ? btn('nivel', esc(T('Seguir la historia')), 'hilo', sig) : sig && C.abierto(sig) ? btn('tomo', esc(T('Tu historia va en el tomo {0}', tomoDe(sig) + 1)), '', tomoDe(sig)) : '') +
-      btn('releer', esc(T('Leer este tomo')), 'sec') + (hecho && t === 9 ? btn('elFinal', esc(T('Volver a decidir el final')), 'sec') : '') + '</div>', clase('', t), inicio); S.musica(t);
+      btn('releer', esc(T('Leer este tomo')), 'sec') + (t === 9 && P().final >= 0 ? btn('noches', '<b>' + esc(T('Tomo {0}', 11)) + '</b><small>' + esc(T(HI.noches.t)) + '</small>', 'ocre gr') : '') + (hecho && t === 9 ? btn('elFinal', esc(T('Volver a decidir el final')), 'sec') : '') + '</div>', clase('', t), inicio); S.musica(t);
   }
   ACC.campana = () => { verT = -1; mapa(); }; ACC.mapa = mapa; ACC.tomo = b => { verT = +b.dataset.v; S.fx('pasa'); mapa(); };
-  ACC.releer = () => { const t = verT, q = HI.tomos[t], base = t * 10, v = P().vistos; let vs = []; if (C.abierto(base + 1)) vs = vs.concat(q.abre); if (v[t + 'm'] || C.todo()) vs = vs.concat(q.mitad); if (v[t + 'c'] || C.todo()) vs = vs.concat(q.cierra); if (vs.length) leer(vs, mapa, t); };
+  ACC.releer = () => { const t = verT, q = HI.tomos[t], base = t * 10, v = P().vistos; let vs = []; if (C.abierto(base + 1)) vs = vs.concat(q.abre); const m = v[t + 'm'] || C.todo(), c = v[t + 'c'] || C.todo() ? q.cierra : []; if (m) vs = vs.concat(q.mitad); if (m && q.elige) return leer(vs, () => decision(t, () => c.length ? leer(c, mapa, t) : mapa()), t); vs = vs.concat(c); if (vs.length) leer(vs, mapa, t); };
+  // Una decisión pequeña: cambia la viñeta que sigue y una del epílogo. Se puede cambiar al volver a leer el tomo
+  function decision(t, f) {
+    const tm = HI.tomos[t], [q, op] = tm.elige;
+    ver('<div class="pag centro">' + K.vineta(t === 2 ? '' : tm.guarda, t === 2 ? 28 : tm.lugar, t + 3, 340, 220) + '<h2>' + esc(T(q)) + '</h2>' + op.map((o, k) => btn('elige', esc(T(o[0])), P().dec[t] === k ? 'hilo' : '', k)).join('') + '</div>', clase('', t), f);
+    ACC.elige = b => { const k = +b.dataset.v; P().dec[t] = k; C.guardar(); S.fx('listo'); leer([op[k][1]], f, t, k); };
+  }
 
   // Qué pide cada viñeta, en una frase
   const LEY = { largo: 'Cose las cartas que comparten un hilo.', hilo: 'Cose pasando por el hilo que se pide.', puente: 'Llega de la primera carta a la última.', orden: 'Cose en orden: personaje, objeto, lugar.', puntos: 'Junta puntos: sigue el mismo hilo para hacer combo.', reloj: 'Lo mismo, pero contra el reloj.', corte: 'La Polilla se comió un hilo: ese no cose.', duelo: 'Por turnos. Quien no pueda coser pierde una vida.' };
@@ -7551,10 +8143,10 @@ window.HILVANA_HISTORIA = {
   let J = null, fallos = { n: 0, k: 0 };
   ACC.jugar = b => empezar(+b.dataset.v);
   function empezar(n) { quitarCapa(); const x = H.NIVELES[n - 1]; if (fallos.n !== n) fallos = { n, k: 0 }; J = D = null; if (x.tipo === 'duelo') return duelo(n); J = { modo: 'camp', n, x, p: 0, pts: 0, mejor: 0, pista: false, cads: [] }; vineta(); }
-  function vineta() { J.v = J.modo === 'dia' ? H.delDia(J.dia) : H.vineta(J.n, J.p); J.cad = J.v.ini != null ? [J.v.ini] : []; J.senal = -1; mesa(); }
+  function vineta() { J.v = J.modo === 'dia' ? H.delDia(J.dia) : J.modo === 'noche' ? H.noche(J.k) : H.vineta(J.n, J.p); J.cad = J.v.ini != null ? [J.v.ini] : []; J.senal = -1; mesa(); }
   function mesa() {
-    const v = J.v, t = J.modo === 'dia' ? 4 : J.x.t;
-    ver('<div class="pag juego">' + barra(J.modo === 'dia' ? T('Hilo del día') : T('Nivel {0}', J.n), J.modo === 'dia' ? '' : '<span class="tres">' + [0, 1, 2].map(k => '<i class="' + (k < J.p ? 'si' : k === J.p ? 'ya' : '') + '"></i>').join('') + '</span>', 'dejar') +
+    const v = J.v, camp = J.modo === 'camp', t = camp ? J.x.t : J.modo === 'dia' ? 4 : 10;
+    ver('<div class="pag juego">' + barra(camp ? T('Nivel {0}', J.n) : J.modo === 'dia' ? T('Hilo del día') : T('Noche {0}', J.k + 1), !camp ? '' : '<span class="tres">' + [0, 1, 2].map(k => '<i class="' + (k < J.p ? 'si' : k === J.p ? 'ya' : '') + '"></i>').join('') + '</span>', 'dejar') +
       '<div class="pedido"><span>' + (v.hilo ? K.simbolo(v.hilo) : v.corte ? '<span class="tach">' + K.simbolo(v.corte) + '</span>' : '') + '<b>' + esc(pide(v)) + '</b></span>' + (v.corte ? '<small>' + esc(T('{0} no cose aquí', T(H.HILOS[v.corte].n))) + '</small>' : '') + '</div>' +
       (v.seg ? '<div class="mecha" role="timer"><i id="mecha"></i><b id="seg"></b></div>' : '') + '<div id="tira" class="tira"></div><div class="cuentas"><b id="pts">0</b><span id="combo"></span></div><div id="mano" class="mano"></div>' +
       '<div class="pie">' + btn('descose', esc(T('Descoser')), 'sec') + btn('pista', esc(T('Pista')), 'sec') + '<button id="cierra" class="btn hilo" data-a="cierraV" disabled>' + esc(T('Cerrar historia')) + '</button></div></div>', clase('', t), ACC.dejar);
@@ -7582,14 +8174,14 @@ window.HILVANA_HISTORIA = {
   // La pista muestra la siguiente carta de la mejor historia que todavía se puede armar
   ACC.pista = () => { let q = H.resolver(J.v, J.cad).mejor; if (!q || q.cad.length <= J.cad.length) { if (H.cumple(J.v, J.cad)) return aviso(T('Ya puedes cerrarla')); return aviso(T('Por aquí no sale: descose una puntada')); } J.pista = true; J.senal = q.cad[J.cad.length]; S.fx('toca'); refresca(); };
   ACC.dejar = () => { if (J && J.reloj) cuenta.pausa = true; capa('<h2>' + esc(T('¿Dejar la partida?')) + '</h2><p>' + esc(T('Lo de este nivel se pierde. Lo demás queda guardado.')) + '</p>' + btn('cerrar', esc(T('Seguir jugando')), 'hilo') + btn('fuera', esc(T('Salir')), 'sec'), () => { cuenta.pausa = false; }); };
-  ACC.fuera = () => { cuenta.pausa = false; quitarCapa(); const camp = J && J.modo === 'camp' || D && D.n; J = null; D = null; camp ? mapa() : inicio(); };
+  ACC.fuera = () => { cuenta.pausa = false; quitarCapa(); const camp = J && J.modo === 'camp' || D && D.n, noc = J && J.modo === 'noche'; J = null; D = null; camp ? mapa() : noc ? noches() : inicio(); };
   function seAcabo() { capa('<div class="fija"></div><h2>' + esc(T('Se acabó el tiempo')) + '</h2><p>' + esc(T('La historia quedó a medias. Eso es justo lo que ella busca.')) + '</p>' + btn('otraV', esc(T('Otra vez')), 'hilo') + (fallos.k >= 3 && !P().camp[J.n] ? btn('saltaN', esc(T('Saltar este nivel')), '') : '') + btn('fuera', esc(T('Salir')), 'sec')); }
   ACC.otraV = () => { quitarCapa(); vineta(); };
   ACC.saltaN = () => { const n = (J || D).n; if (P().camp[n] == null) { P().camp[n] = 0; C.guardar(); } J = D = null; quitarCapa(); if (n < 100) { verT = tomoDe(n + 1); mapa(); abrirNivel(n + 1); } else mapa(); };
   ACC.cierraV = () => {
     const v = J.v, cad = H.cerrar(v, J.cad), L = H.leer(cad, v.corte); if (!H.cumple(v, J.cad)) return; if (J.reloj) { J.reloj.parar(); J.reloj = null; }
     J.pts += L.pts; J.mejor += v.mejor; J.ult = { c: cad, h: L.ps.map(p => p.hilo).join('') }; S.fx('listo');
-    if (J.modo === 'dia') return finDia(); if (J.p < 2) { J.p++; K.golpe('★', C.puesto('golpe'), J.p); return vineta(); } finNivel(H.estrellas(J.pts, J.mejor, J.pista), J.ult);
+    if (J.modo === 'dia') return finDia(); if (J.modo === 'noche') return finNoche(); if (J.p < 2) { J.p++; K.golpe('★', C.puesto('golpe'), J.p); return vineta(); } finNivel(H.estrellas(J.pts, J.mejor, J.pista), J.ult);
   };
 
   // La historieta que arma el juego con la cadena: cada puntada pone la frase
@@ -7611,8 +8203,8 @@ window.HILVANA_HISTORIA = {
   function luego(f) {
     const q = pend; pend = null; if (!q) return f(); const v = P().vistos, k = q.n % 10, tm = HI.tomos[q.t];
     const anuncio = () => q.ad ? pausa(f) : f();
-    if (k === 5 && !v[q.t + 'm']) { v[q.t + 'm'] = 1; C.guardar(); return leer(tm.mitad, anuncio, q.t); }
-    if (k === 0 && !v[q.t + 'c']) { v[q.t + 'c'] = 1; C.guardar(); return leer(tm.cierra, () => q.t === 9 ? elFinal(() => q.ad ? pausa(inicio) : inicio()) : anuncio(), q.t); }
+    if (k === 5 && !v[q.t + 'm']) { v[q.t + 'm'] = 1; C.guardar(); return leer(tm.mitad, () => tm.elige ? decision(q.t, anuncio) : anuncio(), q.t); }
+    if (k === 0 && !v[q.t + 'c']) { v[q.t + 'c'] = 1; C.guardar(); return leer(tm.cierra, () => q.t === 9 ? elFinal(() => { const s = () => P().final >= 0 ? noches() : inicio(); q.ad ? pausa(s) : s(); }) : anuncio(), q.t); }
     anuncio();
   }
   ACC.sigueN = () => { const n = pend.n; luego(() => { if (n < 100) { verT = tomoDe(n + 1); mapa(); abrirNivel(n + 1); } else inicio(); }); };
@@ -7628,10 +8220,27 @@ window.HILVANA_HISTORIA = {
   // El final lo decide quien juega; se puede volver a elegir
   function elFinal(f) {
     ver('<div class="pag centro">' + K.vineta('P', 49, 4, 340, 220) + '<h2>' + esc(T(HI.pregunta)) + '</h2>' + HI.finales.map((q, k) => btn('decide', esc(T(q[0])), k ? '' : 'hilo', k)).join('') + '</div>', clase('', 9), f);
-    ACC.decide = b => { const k = +b.dataset.v; P().final = k; C.guardar(); S.fx('logro'); leer([['', 49, HI.finales[k][1]], [k === 0 ? 'P' : '', k === 2 ? 21 : 49, k === 0 ? 'Había una vez una polilla que tenía hambre de finales…' : k === 1 ? 'Desde entonces, en Retazo dejan una luz prendida.' : 'La primera puntada es tuya.'], ['', 38, HI.epilogo]], () => creditos(f), 9, k); };
+    ACC.decide = b => { const k = +b.dataset.v; P().final = k; C.guardar(); S.fx('logro'); const q = HI.finales[k], dec = [2, 5, 8].filter(t => P().dec[t] != null).map(t => HI.tomos[t].elige[1][P().dec[t]][2]); leer([['Pf', HI.noches.lugar[k], q[1], 1], ['', 21, q[2]], q[3]].concat(dec, [['', 38, HI.epilogo]]), () => creditos(f), 9, k); };
   }
   ACC.elFinal = () => elFinal(mapa);
   function creditos(f) { ACC.sigueA = f; ver('<div class="pag centro">' + K.LOGO + '<h2>' + esc(T('Fin')) + '</h2><p>' + esc(T('Una idea original de OneZero. Hecho por Infinite Tree.')) + '</p><p>' + esc(T('Gracias por terminar lo que empezaste.')) + '</p><p>★ ' + C.estrellas() + '/300</p>' + btn('sigueA', esc(T('Seguir')), 'hilo') + '</div>', clase('', 9), f); }
+
+  // ---------- tomo 11: cinco noches ----------
+  function noches() {
+    const f = P().final, N = HI.noches, h = P().noches; if (f < 0) return mapa(); verT = 9;
+    ver('<div class="pag">' + barra(T('Tomo {0}', 11), h + '/5', 'mapa') + '<div class="cab marco">' + K.vineta('Pf', N.lugar[f], f + 1, 360, 170) + '<div class="caja"><b>' + esc(T(N.t)) + '</b></div></div><p>' + esc(T('Cinco noches después del final, con la voz del final que elegiste. Aquí no hay anuncios.')) + '</p>' +
+      '<div class="mapa">' + [0, 1, 2, 3, 4].map(k => '<button class="niv' + (k < h ? ' hecho' : k === h ? ' toca' : '') + '" data-a="noche" data-v="' + k + '"' + (k > h ? ' disabled' : '') + ' aria-label="' + esc(T('Noche {0}', k + 1)) + '"><b>' + (k + 1) + '</b></button>').join('') + '</div>' +
+      (h < 5 ? btn('noche', esc(T('Noche {0}', h + 1)), 'hilo', h) : btn('cuento', esc(T('Leer el cuento completo')), 'hilo')) + btn('elFinal', esc(T('Volver a decidir el final')), 'sec') + '</div>', clase('', 10), mapa); S.musica(10);
+  }
+  ACC.noches = noches;
+  ACC.noche = b => { const k = +b.dataset.v, f = P().final, N = HI.noches; if (f < 0 || k > P().noches) return; leer((k ? [] : [N.abre[f]]).concat([['Pf', N.lugar[f], N.voz[f][k]]]), () => { J = { modo: 'noche', k, n: 0, p: 0, pts: 0, mejor: 0, pista: false }; vineta(); }, 10, k); };
+  ACC.cuento = () => { const N = HI.noches; leer(N.cuento.concat([['Pf', N.lugar[P().final], N.cierra]]), noches, 10); };
+  function finNoche() {
+    const { k, ult } = J, N = HI.noches, prim = k >= P().noches; J = null; pend = null; contando = ult; if (prim) { P().noches = k + 1; C.sumar(20, 5); }
+    ACC.sigueC = () => leer([N.cuento[k]].concat(k === 4 ? [['Pf', N.lugar[P().final], N.cierra]] : []), noches, 10, k + 2);
+    ver('<div class="pag centro"><small class="cinta">' + esc(T('Noche {0}', k + 1)) + '</small><h1>' + esc(T('¡Bien hilada!')) + '</h1>' + (prim ? '<p class="suma">+20 ' + esc(T('experiencia')) + ' · +5 <span class="carr"><i></i></span></p>' : '') + btn('sigueC', esc(T('Seguir')), 'hilo') + historieta(ult) + '<div class="dos">' + btn('cuenta', esc(T('Cuéntala en voz alta')), 'ocre') + btn('compartirU', esc(T('Compartir')), '') + '</div></div>', clase('', 10), () => ACC.sigueC());
+    S.fx('logro');
+  }
 
   // Cuéntala: el alma del juego, también a solas. 30 segundos en voz alta; nadie graba nada
   ACC.cuenta = () => {
@@ -7702,7 +8311,7 @@ window.HILVANA_HISTORIA = {
   // ---------- Mi libro ----------
   ACC.libro = () => { const L = P().libro.slice().reverse(); ver('<div class="pag">' + barra(T('Mi libro'), L.length || '') + (L.length ? L.map((u, k) => '<section class="hojaL"><h3>' + esc(u.n ? T('Nivel {0}', u.n) : T('Hilo del día')) + '</h3>' + historieta(u) + btn('compartirL', esc(T('Compartir')), 'sec', k) + '</section>').slice(0, 12).join('') : '<p class="vacio">' + esc(T('Aquí quedan las historietas que armes en la campaña.')) + '</p>' + btn('campana', esc(T('Campaña')), 'hilo')) + '</div>', clase('', tomoHoy()), inicio); ACC.compartirL = b => window.HV.compartir(texto(L[+b.dataset.v])); };
 
-  window.Solo = { inicio, muestra, nombreObj, historieta, clase, tomoHoy, carretes, get J() { return J; }, get D() { return D; }, hoja, empezar };
+  window.Solo = { inicio, muestra, nombreObj, historieta, clase, tomoHoy, carretes, get J() { return J; }, get D() { return D; }, hoja, empezar, decision };
 })();
 
 ;
