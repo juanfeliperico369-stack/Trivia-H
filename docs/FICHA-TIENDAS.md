@@ -1,6 +1,6 @@
 # Ficha para las tiendas, en 10 idiomas
 
-*Lista para pegar en Google Play, App Store, Steam o itch.io. La descripción corta cumple el límite de Google Play (80 caracteres). Las capturas y la portada salen con `node tools/capturas.js`. Política de privacidad: `https://juanfeliperico369-stack.github.io/Trivia-H/privacidad/` (queda en línea al publicar la 2.2.0).*
+*Lista para pegar en Google Play, App Store, Steam o itch.io. La descripción corta cumple el límite de Google Play (80 caracteres). Las capturas y la portada salen con `node tools/capturas.js`. Política de privacidad: `https://juanfeliperico369-stack.github.io/Trivia-H/privacidad/`.*
 
 **Categoría:** Cartas · **Etiquetas:** historias, familia, un solo jugador, grupo · **Edad:** la confirma el titular (recomendado: 13 o más en Google Play)
 

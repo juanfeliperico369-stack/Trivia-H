@@ -21,7 +21,7 @@ atrás a pulir cuando haga falta.
 | AAB para Google Play (`tools/aab.sh`), ficha en 10 idiomas, capturas (`tools/capturas.js`) y política de privacidad | ✅ |
 | App de iPhone | ⏳ Necesita la cuenta de Apple y un Mac |
 | Programa de computador en su propia ventana | ✅ Usa el Edge o Chrome del equipo. 💡 Meterle un navegador propio para Steam: unos 100 MB más |
-| **2.2.0:** que no parezca hecho por IA: tela y tinta, tipografías nuevas, personajes detallados, 17 objetos redibujados, nombre e ícono | ✅ ⏳ Publicarla en la página, con permiso del autor |
+| **2.2.0:** que no parezca hecho por IA: tela y tinta, tipografías nuevas, personajes detallados, 17 objetos redibujados, nombre e ícono | ✅ Publicada en la página el 25‑dic, con permiso del autor |
 | **2.1.0:** los cinco ajustes de la historia: la caja se abre en los tres finales, el perdón del mago, voz para el gato y el granjero, tres decisiones y el tomo 11 | ✅ Publicada en la página el 25‑dic |
 
 ## F0 · Base (20‑dic‑2026)

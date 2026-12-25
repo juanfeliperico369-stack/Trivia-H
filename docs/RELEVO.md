@@ -1,6 +1,6 @@
 # Relevo y prompt de HILVANA (nombre provisional) · Cartas para Historias
 
-> **Estado (25‑dic‑2026): versión 2.2.0, completa,** en la rama `claude/confident-turing-nh28px` (PR #5). La página oficial tiene la 2.1.0 (la 2.2.0 espera el permiso del autor); `main` sigue atrás. Detalle: `docs/REPORTE-ESTADO.md`.
+> **Estado (25‑dic‑2026): versión 2.2.0, completa,** en la rama `claude/confident-turing-nh28px` (PR #5). La página oficial ya tiene la 2.2.0; `main` sigue atrás. Detalle: `docs/REPORTE-ESTADO.md`.
 > **Lo que sigue, en orden:** 1) lo que el autor corrija después de probarla; 2) unir el PR y la etiqueta `v2.2.0` (👤); 3) anuncios, compras y app de iPhone cuando existan las cuentas; 4) decidir si el programa de Steam lleva navegador propio.
 > **Arte (2.2.0):** todo sale de `juego/escenas.js`: `mano()` tuerce el trazo, `retazo()` hace la tela de los lugares y `tinta()` los personajes y objetos. Las reglas para no caer en lo genérico están en `docs/DISENO.md`. El ícono sale de `tools/icono.js`.
 > **Mapa del código:** la skill `hilvana-desarrollo`. **Comprobar:** `node tools/textos.js`, `node tools/semillas.js` y `node tools/bot.js campana|gente|idiomas` (se pueden correr a la vez).

@@ -21,7 +21,7 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 | Diseño propio de tela y tinta, dos letras nuevas, nombre e ícono (2.2.0) | ✅ |
 | 10 idiomas | ✅ Falta que los revisen personas nativas |
 | Gratis, un anuncio por nivel, 3 USD por todo, donación | ✅ en el juego. El cobro real espera tus cuentas |
-| Página y programas de Windows, Mac y Linux | ✅ hechos. La página oficial sigue en la 2.1.0 hasta que autorices la 2.2.0 |
+| Página y programas de Windows, Mac y Linux | ✅ La página oficial tiene la 2.2.0, con las descargas |
 | APK | ✅ de prueba. La definitiva se firma con tu llave |
 | Google Play: paquete AAB, ficha en 10 idiomas, capturas y política de privacidad | ✅ El AAB se firma con tu llave |
 | Anuncios y cobro reales; app de iPhone | ⏳ Necesitan tus cuentas |
