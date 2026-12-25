@@ -1,7 +1,7 @@
 /* HILVANA · Núcleo (2.0): lo que comparten todas las pantallas. Ajustes, idioma, avisos, ventanas, cartas y acciones de los botones. */
 (function () {
   'use strict';
-  const VERSION = '2.0.0', ID = window.Idiomas, T = ID.T, C = window.Coleccion, S = window.Sonido, K = window.Comic, H = window.Hilos, CA = window.HISTORIAS.cartas;
+  const VERSION = '2.1.0', ID = window.Idiomas, T = ID.T, C = window.Coleccion, S = window.Sonido, K = window.Comic, H = window.Hilos, CA = window.HISTORIAS.cartas;
   const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const limpiar = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 16);
   const leer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, escribir = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -36,7 +36,7 @@
     return { parar, suma: s => { queda = Math.min(seg * 1000, queda + s * 1000); }, get queda() { return queda / 1000; } };
   }
   const TIPO = { personaje: 'Personaje', objeto: 'Objeto', lugar: 'Lugar' };
-  const nombre = i => i === 'P' ? T('La Polilla') : T(CA[i][2]);
+  const nombre = i => i === 'P' || i === 'Pf' ? T('La Polilla') : T(CA[i][2]);
   const nudos = i => '<span class="nudos">' + H.DE[i].split('').map(K.simbolo).join('') + '</span>';
   // o: { n: número de orden, hilos: mostrar los hilos, extra: clases }
   function carta(i, o) {

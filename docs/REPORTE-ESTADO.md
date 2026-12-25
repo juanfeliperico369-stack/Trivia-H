@@ -1,6 +1,6 @@
 # HILVANA · Estado del proyecto
 
-*Versión 2.0.0 · 25 de diciembre de 2026.*
+*Versión 2.1.0 · 25 de diciembre de 2026.*
 
 ## Lo esencial
 
@@ -14,13 +14,13 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 
 | Parte | Estado |
 |---|---|
-| Campaña: 100 niveles, 10 duelos y 3 finales | ✅ |
+| Campaña: 100 niveles, 10 duelos, 3 decisiones y 3 finales; después, el tomo 11 con cinco noches | ✅ |
 | Hilo del día, Hilo infinito y Mi libro | ✅ |
 | 5 modos en grupo, cartas especiales y retos | ✅ |
 | 16 escenarios, 18 personajes, 50 cartas y 100 objetos | ✅ |
 | 10 idiomas | ✅ Falta que los revisen personas nativas |
 | Gratis, un anuncio por nivel, 3 USD por todo, donación | ✅ en el juego. El cobro real espera tus cuentas |
-| Página y programas de Windows, Mac y Linux | ✅ La página oficial ya tiene la 2.0.0, con las descargas |
+| Página y programas de Windows, Mac y Linux | ✅ La página oficial tiene la 2.0.0, con las descargas. La 2.1.0 está lista en la rama y falta tu permiso para publicarla |
 | APK | ✅ de prueba. La definitiva se firma con tu llave |
 | Google Play (AAB), iPhone y ventana propia para Steam | ⏳ |
 
@@ -41,16 +41,15 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 |---|---|---|
 | 1 | Probar la APK, leer la historia y mirar los diseños | Decirme qué cambiar |
 | 2 | Confirmar el nombre y la edad mínima | Sin nombre no hay marca ni ficha |
-| 3 | Unir el PR #5 y crear la etiqueta `v2.0.0` | La APK definitiva sale firmada sola |
+| 3 | Unir el PR #5 y crear la etiqueta `v2.1.0` | La APK definitiva sale firmada sola |
 | 4 | Enlace para donar y grupo de la comunidad | Se ponen en `juego/config.js` |
 | 5 | Cuentas de Google Play y AdMob | Conectar anuncios y compras |
 
 ## Qué más se puede hacer
 
-1. **Los cinco ajustes de la historia**, al final de `docs/HISTORIA.md`.
-2. **Mazo «Colombia»:** 50 cartas y 100 propósitos nuevos. Con 50 cartas, los grupos que juegan seguido empiezan a repetir.
-3. **La mejor historia de la noche:** el grupo vota y la app la guarda para compartir.
-4. **Kit para docentes**, con una actividad de clase lista.
-5. **La caja física.**
+1. **Mazo «Colombia»:** 50 cartas y 100 propósitos nuevos. Con 50 cartas, los grupos que juegan seguido empiezan a repetir.
+2. **La mejor historia de la noche:** el grupo vota y la app la guarda para compartir.
+3. **Kit para docentes**, con una actividad de clase lista.
+4. **La caja física.**
 
 Las cifras están en `docs/NEGOCIO.md` y el orden de salida en `docs/LANZAMIENTO.md`.

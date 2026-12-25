@@ -1,6 +1,6 @@
 # Retazo · La historia de HILVANA
 
-*Versión 2.0.0. Se arma sola desde `juego/historia.js` con `node tools/documentos.js`: si cambias la historia, corrígela allá. La versión ilustrada está en `docs/HISTORIA.html`.*
+*Versión 2.1.0. Se arma sola desde `juego/historia.js` con `node tools/documentos.js`: si cambias la historia, corrígela allá. La versión ilustrada está en `docs/HISTORIA.html`.*
 
 ## De qué trata
 
@@ -75,6 +75,11 @@ La linterna alumbra una sala vacía. En la pared, alguien mordió la palabra «d
 — **Policía dormilón:** Estaba vigilando. Con los ojos cerrados se oye mejor.
 
 Suena un celular sin batería. Al otro lado, un aleteo.
+
+**Decides: El celular sigue sonando. ¿Qué haces?**
+
+- **Contestar.** La Polilla: No cuelgues. Solo quería oír cómo respira alguien que sí termina las cosas. *En el epílogo:* Desde que contestaste, el hospital deja una línea abierta para quien no puede dormir.
+- **Dejarlo sonar.** Sonó siete veces. En la última, una voz dijo «buenas noches» y colgó. *En el epílogo:* El celular no volvió a sonar. Yo igual le digo buenas noches, por si acaso.
 
 **El duelo**
 
@@ -152,7 +157,14 @@ Del castillo quedan una torre, una silla y un príncipe que barre.
 
 El espejo que miente dice que todo está bien. Por primera vez, alguien se lo agradece.
 
+— **Gato millonario:** Quise comprar el castillo. Me dijeron que lo que falta no tiene precio. Qué grosería tan bonita.
+
 — **Príncipe sin reino:** Barro porque un reino limpio parece que fuera a volver.
+
+**Decides: El príncipe te ofrece la escoba. ¿Qué haces?**
+
+- **Barrer a su lado.** Príncipe sin reino: Nunca me habían ayudado a limpiar lo que no volvió. *En el epílogo:* Ahora barremos entre varios. Los domingos llega gente y cada quien trae su silla.
+- **Invitarlo a sentarse.** Príncipe sin reino: Qué raro. El polvo se ve más bonito cuando uno no pelea con él. *En el epílogo:* El castillo sigue lleno de polvo. Puse otra silla al lado de la mía.
 
 **El duelo**
 
@@ -177,6 +189,8 @@ La cámara del futuro saca una foto: el pueblo en blanco y una polilla en la mit
 **A mitad de camino**
 
 — **Robot que llora:** Según mis datos, ella no digiere los finales. Los prueba y no le quedan.
+
+— **Granjero inventor:** Le puse alas al tractor y una canaleta a la gotera. Una de las dos funcionó, y no fue la canaleta.
 
 Alguien dejó un planeta de juguete en la ventana. Tiene un país que se llama Retazo.
 
@@ -232,6 +246,11 @@ Hay una caja que no se abre. Tiene tu nombre en la tapa.
 
 El reloj de arena está roto. Aun así, algo se está acabando.
 
+**Decides: El dragón te muestra un final que no es tuyo. ¿Qué haces?**
+
+- **Leerlo.** Dragón miedoso: Ahora sabes cómo termina. Cuídalo: un final contado antes de tiempo se marchita. *En el epílogo:* Leíste un final ajeno y no se lo contaste a nadie. Yo todavía presumo de tu silencio.
+- **Dejarlo cerrado.** Dragón miedoso: Lo dejaste cerrado. Eso también es valor, y del que a mí sí me sale. *En el epílogo:* El libro que no abriste sigue aquí. Le puse una nota: «Reservado para quien le toque».
+
 **El duelo**
 
 — **Dragón miedoso:** Voy a tener valor durante tres minutos. Cuéntalos tú.
@@ -256,6 +275,8 @@ Desde la azotea se ve Retazo entero: la mitad cosida, la mitad en blanco.
 
 — **Abuela detective:** No subiste sin compañía. Todo el pueblo te está prestando hilo.
 
+— **Mago jubilado:** Yo te empecé, Polilla, y me quedé dormido. Perdóname. Esta vez me quedo hasta el final.
+
 — **La Polilla:** Si me terminas mal, me quedo mal para siempre. Piénsalo.
 
 **El duelo**
@@ -270,18 +291,52 @@ Desde la azotea se ve Retazo entero: la mitad cosida, la mitad en blanco.
 
 **¿Cómo termina la historia de la Polilla?**
 
-- **Se queda en Retazo.** La Polilla dejó de comerse las historias y empezó a contarlas. Dicen que las remata mejor que nadie: sabe lo que duele un cuento a medias.
-- **Vuela hacia la luz.** Le cosiste unas alas con retazos de todo el pueblo. Voló hacia la luz, como le tocaba, y esa noche nadie dejó un cuento a medias.
-- **Recibe la aguja.** Le entregaste la aguja. Ahora es ella quien cose de noche. Y tu caja por fin se abrió: adentro había una página en blanco.
+- **Se queda en Retazo.** La Polilla dejó de comerse las historias y empezó a contarlas. Dicen que las remata mejor que nadie: sabe lo que duele un cuento a medias. Esa noche se abrió la caja que tenía tu nombre. Adentro estaban los finales que ella había mordido, cosidos uno por uno. Había una vez una polilla que tenía hambre de finales…
+- **Vuela hacia la luz.** Le cosiste unas alas con retazos de todo el pueblo. Voló hacia la luz, como le tocaba, y esa noche nadie dejó un cuento a medias. Al volver encontraste abierta la caja que tenía tu nombre. Adentro había una linterna prendida y una nota: «Para el camino de regreso». Desde entonces, en Retazo dejan una luz prendida.
+- **Recibe la aguja.** Le entregaste la aguja. Ahora es ella quien cose de noche. Entonces se abrió la caja que tenía tu nombre. Adentro había una página en blanco. La primera puntada es tuya.
 
-**Epílogo.** Retazo despertó completo. Al pie de la última página quedó un espacio vacío. Es para la historia que vas a contar esta noche, con tu gente.
+**Epílogo.** Primero vuelven las tres decisiones pequeñas y después: Retazo despertó completo. Al pie de la última página quedó un espacio vacío. Es para la historia que vas a contar esta noche, con tu gente.
 
-## Qué le falta a la historia
+## Tomo 11 · Lo que contó la Polilla
 
-Está completa: tiene comienzo, giro, duelo final, tres finales y epílogo. Esto es lo que yo mejoraría, para que decidas:
+*Cinco noches después del final. El cuento es el mismo; la voz de la Polilla cambia según el final que elegiste. Sin anuncios y aparte de las 300 estrellas.*
 
-1. **La caja con tu nombre solo se abre en un final.** En el tomo 9 aparece una caja con tu nombre. En «Recibe la aguja» se abre y tiene una página en blanco; en los otros dos finales nadie la vuelve a nombrar. Propuesta: que se abra siempre, con algo distinto en cada final.
-2. **El mago empezó el cuento y no responde por él.** En el tomo 5 confiesa que inventó a la Polilla y la dejó a medias. En la azotea no aparece. Propuesta: una viñeta suya antes del duelo final, donde le pide perdón.
-3. **Dos personajes no hablan en la campaña.** El Gato millonario y el Granjero inventor salen como cartas, pero no tienen ninguna viñeta. Propuesta: una frase para cada uno en los tomos 6 y 7.
-4. **Tus decisiones pesan solo al final.** La historia es la misma para todos hasta la última pregunta. Propuesta: una decisión pequeña a mitad de los tomos 3, 6 y 9, que cambie una viñeta y el epílogo.
-5. **No hay un después.** El epílogo invita a contar tu propia historia y ahí termina. Propuesta para una actualización: el tomo 11, «Lo que contó la Polilla», con la voz del final que elegiste.
+**Si elegiste «Se queda en Retazo»**
+
+La tienda cerró tarde. Junto al mostrador había una silla nueva, y alguien con alas esperaba su turno para contar.
+
+1. Esta me la sé completa. Bueno, casi. Por eso te guardé la aguja.
+2. Hoy vino más gente. La abuela dice que es por el café. Yo sé que es por mí.
+3. El mago se sentó en primera fila. No cerró los ojos ni una vez.
+4. Me tembló la voz en la mitad. Nadie se burló. El perro bailó un poquito, para acompañar.
+5. Esta es la última parte. Mañana cuenta alguien más y yo me siento a escuchar.
+
+**Si elegiste «Vuela hacia la luz»**
+
+Cada noche llega una carta sin remitente. Huele a luz y trae un pedazo de cuento.
+
+1. Te escribo desde donde da la luz. Se ve todo, menos lo que uno dejó atrás. Eso hay que contarlo.
+2. Aquí no se come. Nadie me lo había dicho. Lo raro es que no me hace falta.
+3. Vi al mago desde arriba. Tiene la ventana abierta por si vuelvo. Iré de visita.
+4. A veces la luz parpadea. Entonces leo tus puntadas y se me pasa.
+5. Esta es la última carta. No se acabó el cuento: es que ya puedes seguirlo tú.
+
+**Si elegiste «Recibe la aguja»**
+
+En la biblioteca queda una lámpara prendida. Ella cose despacio y te va contando lo que cose.
+
+1. Enhebra tú, que a mí todavía me tiemblan las patas. Yo te digo por dónde va.
+2. Hoy me pinché. El príncipe dice que eso cuenta como experiencia.
+3. El mago me trajo hilo. No supo qué decir, así que se quedó hasta tarde.
+4. Ya sé coser sin mirar. Pero miro, porque me gusta.
+5. Esta costura la cierras tú. Yo sostengo la tela.
+
+**El cuento, noche a noche**
+
+1. «Había una vez una polilla que nació en mitad de una frase. Buscó el resto en la luz, en la ropa y en la sopa.»
+2. «Tenía hambre de finales. Se comió uno alegre, uno de miedo y uno de amor, y seguía vacía: eran de otra gente.»
+3. «Un día supo quién la había empezado. Quiso enojarse, pero el mago lloraba como lloran quienes sí se acuerdan.»
+4. «Entonces alguien subió a la azotea con una aguja. No traía un final. Traía tiempo, que es de lo que están hechos.»
+5. «Y la polilla entendió que su cuento no estaba roto. Estaba abierto, como una puerta cuando esperan a alguien.»
+
+— **La Polilla:** Ahora sí: fin. O, como decimos en Retazo, buenas noches.

@@ -103,6 +103,16 @@
       if (q.mejor && q.largo >= 6) { v.mejor = q.mejor.pts; v.meta = Math.round(v.mejor * .4 / 10) * 10; return v; }
     }
   }
+  // Tomo 11: una viñeta por noche, con las 50 cartas y siempre la misma para todos
+  const NOCHES = [['largo', 5], ['hilo', 3], ['puente', 3], ['orden', 5], ['puntos', 0]], CN = {};
+  function noche(k) {
+    if (CN[k]) return CN[k]; const [tipo, meta] = NOCHES[k];
+    for (let i = 0; ; i++) {
+      const m = baraja(DE.map((_, c) => c), azar(110011 + k * 1009 + i * 7919)), v = { nivel: 0, p: k, tipo, mano: m.slice(0, 8), meta: meta || 1 };
+      if (tipo === 'hilo') v.hilo = 'C'; if (tipo === 'puente') { v.ini = m[8]; v.fin = m[9]; if (!impide(v, [v.ini], v.fin)) continue; }
+      const q = resolver(v); if (!q.mejor || q.mejor.pts < 80) continue; v.mejor = q.mejor.pts; if (tipo === 'puntos') v.meta = Math.round(v.mejor * .6 / 10) * 10; return CN[k] = v;
+    }
+  }
   // Duelo e Hilo infinito: una mano que se repone y siempre deja seguir
   function manoViva(cad, mano, pool, tam, r, corte) {
     const pega = c => comunes(cad[cad.length - 1], c).some(h => h !== corte);
@@ -112,6 +122,6 @@
     if (u != null && !mano.some(pega)) { const s = libres.find(pega); if (s != null) mano[Math.floor(r() * mano.length)] = s; }
     return mano;
   }
-  const API = { HILOS, LETRAS, DE, ENTRAN, NIVELES, HILO_TOMO, TIPO, cartasDe, comunes, azar, baraja, puntada, leer, impide, cumple, cerrar, resolver, vineta, estrellas, delDia, manoViva };
+  const API = { HILOS, LETRAS, DE, ENTRAN, NIVELES, HILO_TOMO, TIPO, cartasDe, comunes, azar, baraja, puntada, leer, impide, cumple, cerrar, resolver, vineta, estrellas, delDia, noche, manoViva };
   raiz.Hilos = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

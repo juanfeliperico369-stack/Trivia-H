@@ -10,7 +10,7 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;to
 .velo .hoja:focus{outline:0}
 #app{transition:none}
 .tomo-0{--ac:#b8322a;--cielo:#e9b9a2}.tomo-1{--ac:#ad4b08;--cielo:#f4c777}.tomo-2{--ac:#3f5272;--cielo:#a9b8c9}.tomo-3{--ac:#17648a;--cielo:#9fcbdc}.tomo-4{--ac:#7d2f86;--cielo:#c9aedb}
-.tomo-5{--ac:#8a3a3a;--cielo:#e3b0b0}.tomo-6{--ac:#1b6a5a;--cielo:#9fd2c2}.tomo-7{--ac:#4c6a12;--cielo:#cbd98a}.tomo-8{--ac:#57429e;--cielo:#b9b2e3}.tomo-9{--ac:#a3243b;--cielo:#f0a58c}
+.tomo-10{--ac:#6a3d74;--cielo:#f3cf8e}.tomo-5{--ac:#8a3a3a;--cielo:#e3b0b0}.tomo-6{--ac:#1b6a5a;--cielo:#9fd2c2}.tomo-7{--ac:#4c6a12;--cielo:#cbd98a}.tomo-8{--ac:#57429e;--cielo:#b9b2e3}.tomo-9{--ac:#a3243b;--cielo:#f0a58c}
 .pag{max-width:680px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
 .centro{text-align:center}
 h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:1;letter-spacing:.01em;margin:.35em 0;text-transform:uppercase}

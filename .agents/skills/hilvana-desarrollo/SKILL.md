@@ -11,7 +11,7 @@ description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivi
 | `textos/*.js` | 10 idiomas. **`es.js` manda:** los demás llevan los mismos renglones en el mismo orden |
 | `iconos.js`, `contenido.js`, `especiales.js` | El dibujo de línea de cada carta, las 50 cartas y 100 propósitos, y las cartas especiales con los 20 retos |
 | `hilos.js` | El motor de la campaña, sin interfaz: hilos, puntadas, combos, los 100 niveles y su tabla de semillas |
-| `historia.js` | Los 10 tomos, los finales y las frases de las historietas |
+| `historia.js` | Los 10 tomos, las decisiones (`elige`), los finales, el tomo 11 (`noches`) y las frases de las historietas |
 | `coleccion.js` | Los 100 objetos, rango, carretes y guardado (`hilvana.progreso`), que siempre pasa por `sanear` |
 | `idiomas.js`, `sonido.js` | `T('texto {0}', x)`; música y efectos hechos en el momento |
 | `escenas.js` | **Gráficos vectoriales:** 16 escenarios (`X`), 18 personajes (`G`) y el color de cada carta (`COL`) |

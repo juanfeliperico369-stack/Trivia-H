@@ -14,7 +14,7 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;to
 .velo .hoja:focus{outline:0}
 #app{transition:none}
 .tomo-0{--ac:#b8322a;--cielo:#e9b9a2}.tomo-1{--ac:#ad4b08;--cielo:#f4c777}.tomo-2{--ac:#3f5272;--cielo:#a9b8c9}.tomo-3{--ac:#17648a;--cielo:#9fcbdc}.tomo-4{--ac:#7d2f86;--cielo:#c9aedb}
-.tomo-5{--ac:#8a3a3a;--cielo:#e3b0b0}.tomo-6{--ac:#1b6a5a;--cielo:#9fd2c2}.tomo-7{--ac:#4c6a12;--cielo:#cbd98a}.tomo-8{--ac:#57429e;--cielo:#b9b2e3}.tomo-9{--ac:#a3243b;--cielo:#f0a58c}
+.tomo-10{--ac:#6a3d74;--cielo:#f3cf8e}.tomo-5{--ac:#8a3a3a;--cielo:#e3b0b0}.tomo-6{--ac:#1b6a5a;--cielo:#9fd2c2}.tomo-7{--ac:#4c6a12;--cielo:#cbd98a}.tomo-8{--ac:#57429e;--cielo:#b9b2e3}.tomo-9{--ac:#a3243b;--cielo:#f0a58c}
 .pag{max-width:680px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
 .centro{text-align:center}
 h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:1;letter-spacing:.01em;margin:.35em 0;text-transform:uppercase}
@@ -158,8 +158,8 @@ h1{font:700 clamp(1.9rem,6vw,3rem)/1.02 var(--tit);margin:0 0 6px;text-transform
 section{border-bottom:5px solid var(--tinta);padding:34px 16px 38px}section>*{max-width:1180px;margin-left:auto;margin-right:auto}section p{max-width:68ch}section>p{margin-left:auto;margin-right:auto;max-width:1180px}
 .v{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}.v .marco{box-shadow:5px 6px 0 var(--tinta)}.v .vin{height:200px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}.g .carta{width:100%}.o{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:12px}.o>div{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.88rem;line-height:1.2;font-weight:600}.o small{color:var(--gris);font-weight:500}
-.indice{display:flex;gap:18px;overflow-x:auto;background:var(--tinta);padding:4px 16px}.indice a{color:#fffaf0;flex:none;font:700 1.05rem/44px var(--tit);text-decoration:none}.muestra{width:100%;height:64px;border:3px solid var(--tinta)}.falta{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding:0;list-style:none}.falta b{display:block;font:700 1.2rem/1.15 var(--tit);margin-bottom:4px}
-.sims{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:16px}.sims div{display:flex;align-items:center;gap:10px;font:700 1.2rem/1 var(--tit)}.sims .sim{width:44px;height:44px;flex:none}
+.indice{display:flex;gap:18px;overflow-x:auto;background:var(--tinta);padding:4px 16px}.indice a{color:#fffaf0;flex:none;font:700 1.05rem/44px var(--tit);text-decoration:none}.muestra{width:100%;height:64px;border:3px solid var(--tinta)}figcaption[data-o]::before{content:attr(data-o);display:block;font:700 1.15rem/1.15 var(--tit);color:var(--ac)}
+.v .marco{display:flex;flex-direction:column}.v figcaption{flex:1}.sims{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:16px}.sims div{display:flex;align-items:center;gap:10px;font:700 1.2rem/1 var(--tit)}.sims .sim{width:44px;height:44px;flex:none}
 .muestra.a{background:var(--ac)}.muestra.c{background:var(--cielo)}</style></head><body>
 <header class="t tomo-1" id="tapa"></header><nav class="indice" aria-label="Partes"><a href="#personajes">Personajes</a><a href="#lugares">Escenarios</a><a href="#cartas">Cartas</a><a href="#hilos">Hilos</a><a href="#objetos">Objetos</a><a href="#colores">Colores y letra</a></nav><main id="m"></main>
 <script>/* HILVANA · ilustraciones propias de las 50 cartas (trazo de línea, viewBox 0 0 64 64, sin rellenos ajenos).
@@ -373,6 +373,16 @@ window.HISTORIAS = {
       if (q.mejor && q.largo >= 6) { v.mejor = q.mejor.pts; v.meta = Math.round(v.mejor * .4 / 10) * 10; return v; }
     }
   }
+  // Tomo 11: una viñeta por noche, con las 50 cartas y siempre la misma para todos
+  const NOCHES = [['largo', 5], ['hilo', 3], ['puente', 3], ['orden', 5], ['puntos', 0]], CN = {};
+  function noche(k) {
+    if (CN[k]) return CN[k]; const [tipo, meta] = NOCHES[k];
+    for (let i = 0; ; i++) {
+      const m = baraja(DE.map((_, c) => c), azar(110011 + k * 1009 + i * 7919)), v = { nivel: 0, p: k, tipo, mano: m.slice(0, 8), meta: meta || 1 };
+      if (tipo === 'hilo') v.hilo = 'C'; if (tipo === 'puente') { v.ini = m[8]; v.fin = m[9]; if (!impide(v, [v.ini], v.fin)) continue; }
+      const q = resolver(v); if (!q.mejor || q.mejor.pts < 80) continue; v.mejor = q.mejor.pts; if (tipo === 'puntos') v.meta = Math.round(v.mejor * .6 / 10) * 10; return CN[k] = v;
+    }
+  }
   // Duelo e Hilo infinito: una mano que se repone y siempre deja seguir
   function manoViva(cad, mano, pool, tam, r, corte) {
     const pega = c => comunes(cad[cad.length - 1], c).some(h => h !== corte);
@@ -382,11 +392,12 @@ window.HISTORIAS = {
     if (u != null && !mano.some(pega)) { const s = libres.find(pega); if (s != null) mano[Math.floor(r() * mano.length)] = s; }
     return mano;
   }
-  const API = { HILOS, LETRAS, DE, ENTRAN, NIVELES, HILO_TOMO, TIPO, cartasDe, comunes, azar, baraja, puntada, leer, impide, cumple, cerrar, resolver, vineta, estrellas, delDia, manoViva };
+  const API = { HILOS, LETRAS, DE, ENTRAN, NIVELES, HILO_TOMO, TIPO, cartasDe, comunes, azar, baraja, puntada, leer, impide, cumple, cerrar, resolver, vineta, estrellas, delDia, noche, manoViva };
   raiz.Hilos = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* HILVANA · La historia de la campaña (2.0): «Retazo». Diez tomos con quien cuida cada lugar.
+ * Tres tomos traen una decisión (elige): [opción, viñeta que sigue, lo que cambia en el epílogo]. Al final, el tomo 11 (noches).
  * Cada viñeta: [quién habla, qué se ve, texto]. Quién: número de carta, 'P' la Polilla o '' quien narra. Los números siguen
  * el orden de contenido.js. La historia corrida, para leer, está en docs/HISTORIA.md. */
 window.HILVANA_HISTORIA = {
@@ -402,6 +413,8 @@ window.HILVANA_HISTORIA = {
     { t: 'Turno de medianoche', lugar: 44, guarda: 7,
       abre: [['', 44, 'En el hospital los sustos también se enferman. Este ya no le da miedo ni a un niño.'], [7, 44, 'Perdón por aparecer. Se me perdió el final y llevo cien años en el pasillo.'], ['', 32, 'La linterna alumbra una sala vacía. En la pared, alguien mordió la palabra «descansa».']],
       mitad: [[11, 44, 'Estaba vigilando. Con los ojos cerrados se oye mejor.'], ['', 28, 'Suena un celular sin batería. Al otro lado, un aleteo.']],
+      elige: ['El celular sigue sonando. ¿Qué haces?', [['Contestar', ['P', 44, 'No cuelgues. Solo quería oír cómo respira alguien que sí termina las cosas.'], ['', 44, 'Desde que contestaste, el hospital deja una línea abierta para quien no puede dormir.']],
+        ['Dejarlo sonar', ['', 28, 'Sonó siete veces. En la última, una voz dijo «buenas noches» y colgó.'], [7, 44, 'El celular no volvió a sonar. Yo igual le digo buenas noches, por si acaso.']]]],
       reta: 'Voy a tratar de asustarte. Si no me sale, finge un poquito.', cierra: [[7, 44, 'Así terminaba: alguien apaga la luz y dice buenas noches. Gracias. Buenas noches.']] },
     { t: 'El tren que no llega', lugar: 35, guarda: 9,
       abre: [['', 35, 'El tren nocturno lleva tres días saliendo de la misma estación.'], [13, 19, 'El mapa está mordido. Se puede navegar sin tierra, pero no sin destino.'], ['', 36, 'En el último vagón hay arena, una maleta abierta y más polvo gris.']],
@@ -413,11 +426,13 @@ window.HILVANA_HISTORIA = {
       reta: 'Un truco viejo: la magia es una historia que nadie interrumpió.', cierra: [[3, 45, 'Hace años empecé un cuento sobre una polilla. Nunca lo terminé. No pensé que ella se fuera a dar cuenta.']] },
     { t: 'El castillo de nadie', lugar: 37, guarda: 8,
       abre: [['', 37, 'Del castillo quedan una torre, una silla y un príncipe que barre.'], [8, 37, 'Todos lloraron el final de mi reino. Ahora no recuerdan cuál fue. Eso duele más.'], [14, 37, 'Yo no tengo poderes. Tengo tiempo. A veces es lo mismo.']],
-      mitad: [['', 26, 'El espejo que miente dice que todo está bien. Por primera vez, alguien se lo agradece.'], [8, 37, 'Barro porque un reino limpio parece que fuera a volver.']],
+      mitad: [['', 26, 'El espejo que miente dice que todo está bien. Por primera vez, alguien se lo agradece.'], [15, 37, 'Quise comprar el castillo. Me dijeron que lo que falta no tiene precio. Qué grosería tan bonita.'], [8, 37, 'Barro porque un reino limpio parece que fuera a volver.']],
+      elige: ['El príncipe te ofrece la escoba. ¿Qué haces?', [['Barrer a su lado', [8, 37, 'Nunca me habían ayudado a limpiar lo que no volvió.'], [8, 37, 'Ahora barremos entre varios. Los domingos llega gente y cada quien trae su silla.']],
+        ['Invitarlo a sentarse', [8, 37, 'Qué raro. El polvo se ve más bonito cuando uno no pelea con él.'], [8, 37, 'El castillo sigue lleno de polvo. Puse otra silla al lado de la mía.']]]],
       reta: 'Pelearé con cortesía. Perder ya sé.', cierra: [[8, 37, 'El final era sencillo: la gente se fue, pero se fue junta. Cose eso. Lo demás es piedra.']] },
     { t: 'Una nave con goteras', lugar: 41, guarda: 2,
       abre: [['', 41, 'El roto del pueblo ya se ve desde el espacio. Por ahí se escapan los nombres de las cosas.'], [2, 41, 'Calculé la tristeza del universo. Me dio fracción.'], ['', 24, 'La cámara del futuro saca una foto: el pueblo en blanco y una polilla en la mitad, llorando.']],
-      mitad: [[2, 41, 'Según mis datos, ella no digiere los finales. Los prueba y no le quedan.'], ['', 31, 'Alguien dejó un planeta de juguete en la ventana. Tiene un país que se llama Retazo.']],
+      mitad: [[2, 41, 'Según mis datos, ella no digiere los finales. Los prueba y no le quedan.'], [16, 41, 'Le puse alas al tractor y una canaleta a la gotera. Una de las dos funcionó, y no fue la canaleta.'], ['', 31, 'Alguien dejó un planeta de juguete en la ventana. Tiene un país que se llama Retazo.']],
       reta: 'Iniciando duelo. Advertencia: me puedo oxidar de la emoción.', cierra: [[2, 41, 'Conclusión: no hay que detenerla. Hay que terminarla. Suena feo, pero es bonito.']] },
     { t: 'El estadio sin goles', lugar: 47, guarda: 5,
       abre: [['', 47, 'Cuarenta mil sillas vacías y un loro narrando un partido que no existe.'], [5, 47, '¡Goool! Mentira. ¡Goool! Mentira también. Así no se puede vivir.'], [10, 47, 'Vine por la ensalada y me quedé por el silencio. Da más miedo que yo.']],
@@ -426,20 +441,37 @@ window.HILVANA_HISTORIA = {
     { t: 'La biblioteca de los comienzos', lugar: 48, guarda: 12,
       abre: [['', 48, 'Los estantes están llenos de libros que empiezan muy bien.'], [12, 48, 'Aquí escondo los finales buenos. Me daba miedo contarlo. Me da miedo todo.'], ['', 21, 'Hay una caja que no se abre. Tiene tu nombre en la tapa.']],
       mitad: [[12, 48, 'La caja se abre cuando alguien termina lo que empezó. No la quemes: ya probé.'], ['', 20, 'El reloj de arena está roto. Aun así, algo se está acabando.']],
+      elige: ['El dragón te muestra un final que no es tuyo. ¿Qué haces?', [['Leerlo', [12, 48, 'Ahora sabes cómo termina. Cuídalo: un final contado antes de tiempo se marchita.'], [12, 48, 'Leíste un final ajeno y no se lo contaste a nadie. Yo todavía presumo de tu silencio.']],
+        ['Dejarlo cerrado', [12, 48, 'Lo dejaste cerrado. Eso también es valor, y del que a mí sí me sale.'], [12, 48, 'El libro que no abriste sigue aquí. Le puse una nota: «Reservado para quien le toque».']]]],
       reta: 'Voy a tener valor durante tres minutos. Cuéntalos tú.', cierra: [[12, 48, 'Llévate los finales que quieras. Ella te espera arriba, donde se ve todo.']] },
     { t: 'El último renglón', lugar: 49, guarda: 'P',
       abre: [['', 49, 'Desde la azotea se ve Retazo entero: la mitad cosida, la mitad en blanco.'], ['P', 49, 'Me inventaron una noche y se quedaron dormidos. ¿Sabes lo que es vivir en un «y entonces»?'], ['P', 49, 'Probé todos los finales del pueblo. Ninguno era de mi talla.']],
-      mitad: [[1, 49, 'No subiste sin compañía. Todo el pueblo te está prestando hilo.'], ['P', 49, 'Si me terminas mal, me quedo mal para siempre. Piénsalo.']],
+      mitad: [[1, 49, 'No subiste sin compañía. Todo el pueblo te está prestando hilo.'], [3, 49, 'Yo te empecé, Polilla, y me quedé dormido. Perdóname. Esta vez me quedo hasta el final.'], ['P', 49, 'Si me terminas mal, me quedo mal para siempre. Piénsalo.']],
       reta: 'Cose, entonces. Voy a soltar cada puntada que no me crea.', cierra: [['P', 49, 'Espera… Esa puntada sí se siente mía.']] }
   ],
-  // El final lo decide quien juega
+  // El final lo decide quien juega: [título, qué pasa, qué había en la caja con tu nombre, la viñeta que cierra]
   pregunta: '¿Cómo termina la historia de la Polilla?',
   finales: [
-    ['Se queda en Retazo', 'La Polilla dejó de comerse las historias y empezó a contarlas. Dicen que las remata mejor que nadie: sabe lo que duele un cuento a medias.'],
-    ['Vuela hacia la luz', 'Le cosiste unas alas con retazos de todo el pueblo. Voló hacia la luz, como le tocaba, y esa noche nadie dejó un cuento a medias.'],
-    ['Recibe la aguja', 'Le entregaste la aguja. Ahora es ella quien cose de noche. Y tu caja por fin se abrió: adentro había una página en blanco.']
+    ['Se queda en Retazo', 'La Polilla dejó de comerse las historias y empezó a contarlas. Dicen que las remata mejor que nadie: sabe lo que duele un cuento a medias.',
+      'Esa noche se abrió la caja que tenía tu nombre. Adentro estaban los finales que ella había mordido, cosidos uno por uno.', ['Pf', 38, 'Había una vez una polilla que tenía hambre de finales…']],
+    ['Vuela hacia la luz', 'Le cosiste unas alas con retazos de todo el pueblo. Voló hacia la luz, como le tocaba, y esa noche nadie dejó un cuento a medias.',
+      'Al volver encontraste abierta la caja que tenía tu nombre. Adentro había una linterna prendida y una nota: «Para el camino de regreso».', ['', 49, 'Desde entonces, en Retazo dejan una luz prendida.']],
+    ['Recibe la aguja', 'Le entregaste la aguja. Ahora es ella quien cose de noche.',
+      'Entonces se abrió la caja que tenía tu nombre. Adentro había una página en blanco.', ['', 21, 'La primera puntada es tuya.']]
   ],
   epilogo: 'Retazo despertó completo. Al pie de la última página quedó un espacio vacío. Es para la historia que vas a contar esta noche, con tu gente.',
+  // Tomo 11: después del final, la Polilla cuenta su cuento en cinco noches. Habla distinto según el final que se eligió
+  noches: {
+    t: 'Lo que contó la Polilla', lugar: [38, 49, 48],
+    abre: [['', 38, 'La tienda cerró tarde. Junto al mostrador había una silla nueva, y alguien con alas esperaba su turno para contar.'], ['', 25, 'Cada noche llega una carta sin remitente. Huele a luz y trae un pedazo de cuento.'], ['', 48, 'En la biblioteca queda una lámpara prendida. Ella cose despacio y te va contando lo que cose.']],
+    voz: [
+      ['Esta me la sé completa. Bueno, casi. Por eso te guardé la aguja.', 'Hoy vino más gente. La abuela dice que es por el café. Yo sé que es por mí.', 'El mago se sentó en primera fila. No cerró los ojos ni una vez.', 'Me tembló la voz en la mitad. Nadie se burló. El perro bailó un poquito, para acompañar.', 'Esta es la última parte. Mañana cuenta alguien más y yo me siento a escuchar.'],
+      ['Te escribo desde donde da la luz. Se ve todo, menos lo que uno dejó atrás. Eso hay que contarlo.', 'Aquí no se come. Nadie me lo había dicho. Lo raro es que no me hace falta.', 'Vi al mago desde arriba. Tiene la ventana abierta por si vuelvo. Iré de visita.', 'A veces la luz parpadea. Entonces leo tus puntadas y se me pasa.', 'Esta es la última carta. No se acabó el cuento: es que ya puedes seguirlo tú.'],
+      ['Enhebra tú, que a mí todavía me tiemblan las patas. Yo te digo por dónde va.', 'Hoy me pinché. El príncipe dice que eso cuenta como experiencia.', 'El mago me trajo hilo. No supo qué decir, así que se quedó hasta tarde.', 'Ya sé coser sin mirar. Pero miro, porque me gusta.', 'Esta costura la cierras tú. Yo sostengo la tela.']
+    ],
+    cuento: [['', 32, '«Había una vez una polilla que nació en mitad de una frase. Buscó el resto en la luz, en la ropa y en la sopa.»'], ['', 43, '«Tenía hambre de finales. Se comió uno alegre, uno de miedo y uno de amor, y seguía vacía: eran de otra gente.»'], [3, 45, '«Un día supo quién la había empezado. Quiso enojarse, pero el mago lloraba como lloran quienes sí se acuerdan.»'], ['', 49, '«Entonces alguien subió a la azotea con una aguja. No traía un final. Traía tiempo, que es de lo que están hechos.»'], ['', 34, '«Y la polilla entendió que su cuento no estaba roto. Estaba abierto, como una puerta cuando esperan a alguien.»']],
+    cierra: 'Ahora sí: fin. O, como decimos en Retazo, buenas noches.'
+  },
   // Cómo entra cada carta en la historieta que arma el juego, según el hilo de la puntada
   empieza: ['Todo empezó así', 'Una noche cualquiera', 'Nadie lo esperaba'],
   une: {
@@ -484,7 +516,7 @@ window.HILVANA_HISTORIA = {
   const POR = {}; CAMINO.forEach(o => { POR[o.clave] = o; });
   const RANGO_MAX = 50, cuesta = n => 40 + 20 * n;
   const ent = (x, a, b, d) => { x = Math.floor(Number(x)); return Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : d; };
-  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {} });
+  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {}, dec: {}, noches: 0 });
   // Reconstruye el progreso solo con tipos y valores permitidos (sirve también para lo que se importa)
   function sanear(x) {
     const o = vacio(); if (!x || typeof x !== 'object') return o;
@@ -495,6 +527,7 @@ window.HILVANA_HISTORIA = {
     for (let t = 0; t < 10; t++) ['a', 'm', 'c'].forEach(q => { if (x.vistos && x.vistos[t + q]) o.vistos[t + q] = 1; });
     o.completo = x.completo === 'compra' ? 'compra' : ''; o.anuncios = ent(x.anuncios, 0, 100, 0); o.donante = ent(x.donante, 0, 1e4, 0); o.final = ent(x.final, -1, 2, -1);
     o.record = ent(x.record, 0, 1e7, 0); o.dia = ent(x.dia, 0, 99999999, 0); o.diaPts = ent(x.diaPts, 0, 1e6, 0); o.racha = ent(x.racha, 0, 1e5, 0);
+    [2, 5, 8].forEach(t => { if (x.dec && x.dec[t] != null) o.dec[t] = ent(x.dec[t], 0, 1, 0); }); o.noches = ent(x.noches, 0, 5, 0);
     if (Array.isArray(x.libro)) o.libro = x.libro.slice(-40).filter(h => h && Array.isArray(h.c)).map(h => ({ n: ent(h.n, 0, 100, 0), c: h.c.slice(0, 12).map(c => ent(c, 0, 49, 0)), h: String(h.h || '').replace(/[^MRSVGCIF]/g, '').slice(0, 12) }));
     return o;
   }
@@ -626,6 +659,8 @@ window.HILVANA_HISTORIA = {
     16: () => torso('#c9402f', '#a33224') + L('M22 160h16M96 160h16M28 146h10M94 146h12', '#f3b7a6', 3) + P('M36 178v-30h8v-26h10v22h22v-22h10v26h8v30z', '#4a6fa8') + C(49, 148, 3.4, '#f7cf4d', 2) + C(81, 148, 3.4, '#f7cf4d', 2) + R(54, 158, 22, 16, '#3f5f94', 2.5) + cara('#d9a06c', '#bd8454') + P('M12 50q53-22 106 0 2 10-8 10-45-16-90 0-10 0-8-10z', '#e8c15a') + P('M36 45q0-30 29-30t29 30q-29-9-58 0z', '#f3d57a') + P('M36 45q29-9 58 0l0-7q-29-9-58 0z', '#a33224', 2) + P('M38 80q4 12 14 8 13-8 26 0 10 4 14-8 0 26-27 27T38 80z', '#8a4a26') + ojos(65, 73, 12) + L('M46 64q6-5 12-1M84 64q-6-5-12-1', '#8a4a26', 4) + E(65, 82, 6, 5, '#c98a5c', 2.5) + L('M57 95q8 5 16 0', T, 3) + P('M100 178l3-34q-14-8-8-24l10 10 8-3 2-12q14 8 6 26l-4 4 3 33z', '#aab2bd') + E(108, 164, 10, 8, '#d9a06c', 2.5),
     P: () => P('M62 96Q50 40 6 34q-10 34 14 60-16 4-14 24 18 28 52 4zM68 96q12-56 56-62 10 34-14 60 16 4 14 24-18 28-52 4z', '#7a5fae') + Z('M54 86Q44 54 16 46q-2 22 16 40zM76 86q10-32 38-40 2 22-16 40zM16 116q10 14 34 0-14-12-34 0zM114 116q-10 14-34 0 14-12 34 0z', '#b79be0') + C(32, 68, 10, '#f7cf4d') + C(98, 68, 10, '#f7cf4d') + C(32, 68, 4, T, 0) + C(98, 68, 4, T, 0) + rep(5, i => L('M' + (12 + i * 7) + ' ' + (110 + i * 4) + 'l-3 8M' + (118 - i * 7) + ' ' + (110 + i * 4) + 'l3 8', '#f3e3ff', 2)) + P('M52 104q13-10 26 0 6 36-13 66-19-30-13-66z', '#5b4484') + L('M53 122q12 6 24 0M54 136q11 6 22 0M58 150q7 4 14 0', '#b79be0', 3) + P('M46 100q4-14 19-14t19 14l6 8-10 1-3 8-7-5-5 8-5-8-7 5-3-8-10-1z', '#f3e3ff') + P('M41 66q0-26 24-26t24 26q0 24-24 26-24-2-24-26z', '#d9c6f2') + E(55, 66, 9, 11, '#26203a', 2.5) + E(75, 66, 9, 11, '#26203a', 2.5) + C(58, 61, 3.4, '#fff', 0) + C(78, 61, 3.4, '#fff', 0) + C(52, 71, 1.6, '#fff', 0) + C(72, 71, 1.6, '#fff', 0) + L('M45 51q6-4 11 0M85 51q-6-4-11 0', T, 3) + L('M60 83q5-4 10 0', T, 3) + L('M56 42Q50 22 32 16M74 42q6-20 24-26', T, 4) + L('M50 28l-9 3M44 21l-7 5M80 28l9 3M86 21l7 5', T, 3)
   };
+  // La Polilla después del final: la misma, con una sonrisa
+  G.Pf = () => G.P().replace('M60 83q5-4 10 0', 'M57 80q8 8 16 0');
   // Se imprime dos veces: primero un borde claro que lo despega del fondo y encima la figura
   function figura(i, x, y, z, volteada) {
     const g = G[i](), borde = g.replace(/fill="[^"]+"/g, 'fill="#fffaf0"').replace(/stroke="[^"]+" stroke-width="[^"]+"/g, 'stroke="#fffaf0" stroke-width="11"').replace(/ opacity="[^"]+"/g, '');
@@ -702,7 +737,7 @@ window.HILVANA_HISTORIA = {
   window.Comic = { svg, dibujo, simbolo, vineta, reverso, retrato, cabeza, golpe, LOGO, MOT };
 })();
 
-{const K=Comic,CA=HISTORIAS.cartas,HI=HILVANA_HISTORIA,H=Hilos,$=s=>document.querySelector(s),q=i=>i==="P"?"La Polilla":CA[i][2],e=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
+{const K=Comic,CA=HISTORIAS.cartas,HI=HILVANA_HISTORIA,H=Hilos,$=s=>document.querySelector(s),q=i=>i==="P"||i==="Pf"?"La Polilla":CA[i][2],e=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
 const carta=i=>'<div class="carta '+CA[i][0]+'"><span class="tipo">'+({personaje:'Personaje',objeto:'Objeto',lugar:'Lugar'})[CA[i][0]]+'</span><span class="ilu">'+K.cabeza(i)+'</span><b>'+e(q(i))+'</b><span class="nudos">'+H.DE[i].split('').map(K.simbolo).join('')+'</span></div>';
 const mues=o=>'<span class="mues" data-'+o.tipo+'="'+o.id+'">'+(o.tipo==='reverso'?K.reverso(o.id):o.tipo==='retrato'?K.cabeza(o.id):o.tipo==='golpe'?'<svg viewBox="0 0 64 64" class="m-g g-'+o.id+'"><path class="g-e" d="M32 4l6 14 15-7-6 15 14 6-14 6 6 15-15-6-6 14-6-14-15 6 6-15L3 32l14-6-6-15 15 7z"/></svg>':o.tipo==='titulo'?'<b class="m-t">«»</b>':o.tipo==='hilo'?'<svg viewBox="0 0 64 64" class="m-h"><path d="M6 44C18 10 26 60 36 30S52 20 58 14"/></svg>':o.tipo==='papel'?'<span class="m-p"></span>':o.tipo==='marco'?'<span class="marco m-m"></span>':K.svg(0))+'</span>';
 const r=(a,b)=>Array.from({length:b-a},(_,i)=>a+i),C=Coleccion,casa=[43,38,41,45,41,47,38,44,37,35,37,44,48,40,37,49,34];

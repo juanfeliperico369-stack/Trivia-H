@@ -68,6 +68,7 @@ Couldn't copy
 Make it up fast. Make it make sense.
 Campaign
 Level {0} · {1}
+Volume {0}
 Finished
 With your people
 2 to 10 people, one phone
@@ -88,7 +89,6 @@ Continue
 Skip
 Next
 Volumes
-Volume {0}
 Level {0}
 Continue the story
 Your story is in volume {0}
@@ -117,6 +117,7 @@ Duel
 {0} cards stitched
 Beat it to win
 Play
+Night {0}
 {0} won't stitch here
 Unpick
 Hint
@@ -149,12 +150,11 @@ It lives on whatever people want to give. If you like it, tell someone.
 Donate
 Invite someone
 Make up stories with cards. It's free and needs no internet:
-Once upon a time there was a moth hungry for endings…
-Ever since, Retazo leaves one light on.
-The first stitch is yours.
 The End
 An original idea by OneZero. Made by Infinite Tree.
 Thank you for finishing what you started.
+Five nights after the ending, in the voice of the ending you chose. No ads here.
+Read the whole tale
 Use the cards in that order. Make it make sense. Nobody is recording.
 I'm done
 Good story
@@ -463,6 +463,13 @@ I was on watch. You hear better with your eyes closed.
 A phone with no battery rings. On the other end, a flutter.
 So that's how it ended: someone turns off the light and says good night. Thank you. Good night.
 I'm going to try to scare you. If it doesn't work, pretend a little.
+The phone keeps ringing. What do you do?
+Answer it
+Don't hang up. I just wanted to hear how someone breathes when they do finish things.
+Ever since you answered, the hospital keeps a line open for anyone who can't sleep.
+Let it ring
+It rang seven times. On the last one, a voice said “good night” and hung up.
+The phone never rang again. I still tell it good night, just in case.
 The train that never arrives
 The night train has been leaving the same station for three days.
 The map has been bitten. You can sail without land, but not without a destination.
@@ -484,14 +491,23 @@ All that's left of the castle is a tower, a chair and a prince who sweeps.
 Everyone wept at the end of my kingdom. Now they can't remember what it was. That hurts more.
 I have no powers. I have time. Sometimes it's the same thing.
 The lying mirror says everything is fine. For the first time, someone thanks it.
+I tried to buy the castle. They said what's missing has no price. What a lovely insult.
 I sweep because a clean kingdom looks like it might come back.
 The ending was simple: the people left, but they left together. Sew that. The rest is stone.
 I shall fight with courtesy. Losing I already know.
+The prince offers you the broom. What do you do?
+Sweep beside him
+No one had ever helped me clean up what didn't come back.
+Now several of us sweep. People come on Sundays, and everyone brings their own chair.
+Ask him to sit down
+How odd. Dust looks prettier when you stop fighting it.
+The castle is still full of dust. I put another chair next to mine.
 A leaky ship
 The tear in the town can be seen from space now. The names of things are leaking out through it.
 I calculated the sadness of the universe. I got a fraction.
 The camera from the future takes a picture: the town gone blank and a moth in the middle, crying.
 According to my data, she can't digest endings. She tries them on and they don't fit.
+I gave the tractor wings and the leak a gutter. One of the two worked, and it wasn't the gutter.
 Someone left a toy planet by the window. It has a country called Retazo.
 Conclusion: she must not be stopped. She must be finished. It sounds awful, but it's lovely.
 Starting duel. Warning: I may rust with emotion.
@@ -511,22 +527,61 @@ The box opens when someone finishes what they started. Don't burn it: I already 
 The hourglass is broken. Even so, something is running out.
 Take all the endings you want. She's waiting up there, where you can see everything.
 I'm going to be brave for three minutes. You count them.
+The dragon shows you an ending that isn't yours. What do you do?
+Read it
+Now you know how it ends. Take care of it: an ending told too soon withers.
+You read someone else's ending and told no one. I still brag about your silence.
+Leave it closed
+You left it closed. That's courage too, and it's the kind I can manage.
+The book you didn't open is still here. I left a note on it: “Reserved for whoever it belongs to.”
 The last line
 From the rooftop you can see all of Retazo: half of it sewn, half of it blank.
 They made me up one night and fell asleep. Do you know what it's like to live inside an “and then”?
 I tried on every ending in town. None of them was my size.
 You didn't come up here alone. The whole town is lending you thread.
+I started you, Moth, and I fell asleep. Forgive me. This time I'm staying to the end.
 If you end me badly, I stay that way forever. Think about it.
 Wait… That stitch does feel like mine.
 Sew, then. I'll undo every stitch I don't believe.
 How does the Moth's story end?
 She stays in Retazo
 The Moth stopped eating stories and started telling them. They say nobody finishes them better: she knows how much a half-told tale hurts.
+That night, the box with your name on it opened. Inside were the endings she had bitten, sewn back one by one.
+Once upon a time there was a moth hungry for endings…
 She flies to the light
 You sewed her wings from scraps of the whole town. She flew to the light, as moths should, and that night nobody left a tale half told.
+When you got back, the box with your name on it was open. Inside was a lit flashlight and a note: “For the way home.”
+Ever since, Retazo leaves one light on.
 She receives the needle
-You handed her the needle. Now she's the one who sews at night. And your box finally opened: inside was a blank page.
+You handed her the needle. Now she's the one who sews at night.
+Then the box with your name on it opened. Inside was a blank page.
+The first stitch is yours.
 Retazo woke up whole. At the foot of the last page there was an empty space left. It's for the story you're going to tell tonight, with your people.
+What the Moth told
+The shop closed late. By the counter there was a new chair, and someone with wings was waiting for a turn to tell.
+Every night a letter arrives with no sender. It smells of light and brings a piece of a tale.
+One lamp stays lit in the library. She sews slowly and tells you what she's sewing.
+I know this one all the way through. Well, almost. That's why I saved you the needle.
+More people came today. Grandma says it's the coffee. I know it's me.
+The wizard sat in the front row. He didn't close his eyes once.
+My voice shook halfway through. No one laughed at me. The dog danced a little, to keep me company.
+This is the last part. Tomorrow someone else tells one, and I'll sit and listen.
+I'm writing from where the light comes from. You can see everything except what you left behind. That has to be told.
+Nobody eats here. No one had warned me. The strange thing is, I don't miss it.
+I saw the wizard from above. He keeps his window open in case I come back. I'll visit.
+Sometimes the light flickers. Then I read your stitches, and it passes.
+This is the last letter. The tale isn't over: it's just that you can carry it on now.
+You thread it. My legs still shake. I'll tell you which way it goes.
+I pricked myself today. The prince says that counts as experience.
+The wizard brought me thread. He didn't know what to say, so he stayed until late.
+I can sew without looking now. But I look, because I like to.
+You close this seam. I'll hold the cloth.
+“Once upon a time there was a moth born in the middle of a sentence. She looked for the rest in the light, in the clothes and in the soup.”
+“She was hungry for endings. She ate a happy one, a scary one and one about love, and still felt empty: they belonged to other people.”
+“One day she learned who had started her. She wanted to be angry, but the wizard cried the way people cry when they do remember.”
+“Then someone climbed to the rooftop with a needle. They didn't bring an ending. They brought time, which is what endings are made of.”
+“And the moth understood that her tale wasn't broken. It was open, like a door when someone is expected.”
+Now, yes: the end. Or, as we say in Retazo, good night.
 It all began like this
 One night like any other
 Nobody saw it coming

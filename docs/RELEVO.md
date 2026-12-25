@@ -1,7 +1,7 @@
 # Relevo y prompt de HILVANA (nombre provisional) · Cartas para Historias
 
-> **Estado (25‑dic‑2026): versión 2.0.0, completa,** en la rama `claude/confident-turing-nh28px` (PR #5). La página oficial ya tiene la 2.0.0; `main` sigue atrás. Detalle: `docs/REPORTE-ESTADO.md`.
-> **Lo que sigue, en orden:** 1) lo que el autor corrija después de probarla; 2) unir el PR y la etiqueta `v2.0.0` (👤); 3) AAB, anuncios y compras cuando existan las cuentas; 4) ventana propia para Steam.
+> **Estado (25‑dic‑2026): versión 2.1.0, completa,** en la rama `claude/confident-turing-nh28px` (PR #5). La página oficial tiene la 2.0.0 (publicar la 2.1.0 pide permiso del autor); `main` sigue atrás. Detalle: `docs/REPORTE-ESTADO.md`.
+> **Lo que sigue, en orden:** 1) lo que el autor corrija después de probarla; 2) unir el PR y la etiqueta `v2.1.0` (👤); 3) AAB, anuncios y compras cuando existan las cuentas; 4) ventana propia para Steam.
 > **Mapa del código:** la skill `hilvana-desarrollo`. **Comprobar:** `node tools/textos.js`, `node tools/semillas.js` y `node tools/bot.js campana|gente|idiomas` (se pueden correr a la vez).
 > **Publicar en `gh-pages`** (cada vez con permiso del autor): `bash tools/escritorio.sh`, `node tools/build.js`, copia `dist/web/` encima sin borrar las `descargas/` viejas, y corre `node tools/descargas.js <gh-pages>/descargas`.
 > **APK:** `bash tools/apk.sh`, con `ANDROID_BT`, `ANDROID_JAR`, `HILVANA_KS` y `HILVANA_KS_PASS`; con `--prueba` usa una llave desechable y otro paquete, y se instala al lado de la publicada. La llave de verdad la tiene el titular.

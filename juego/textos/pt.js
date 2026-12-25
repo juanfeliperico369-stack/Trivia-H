@@ -68,6 +68,7 @@ Não foi possível copiar
 Invente rápido. Com lógica.
 Campanha
 Nível {0} · {1}
+Tomo {0}
 Terminada
 Com a sua turma
 De 2 a 10 pessoas, um só celular
@@ -88,7 +89,6 @@ Continuar
 Pular
 Próximo
 Tomos
-Tomo {0}
 Nível {0}
 Continuar a história
 Sua história está no tomo {0}
@@ -117,6 +117,7 @@ Duelo
 {0} cartas costuradas
 Ao vencer você ganha
 Jogar
+Noite {0}
 {0} não costura aqui
 Descosturar
 Dica
@@ -149,12 +150,11 @@ Vive do que as pessoas quiserem dar. Se você gosta, conte para alguém.
 Doar
 Convidar alguém
 Invente histórias com cartas. É grátis e não pede internet:
-Era uma vez uma mariposa que tinha fome de finais…
-Desde então, em Retazo deixam uma luz acesa.
-O primeiro ponto é seu.
 Fim
 Uma ideia original de OneZero. Feito por Infinite Tree.
 Obrigado por terminar o que você começou.
+Cinco noites depois do final, com a voz do final que você escolheu. Aqui não há anúncios.
+Ler o conto completo
 Use as cartas nessa ordem. Com lógica. Ninguém está gravando.
 Terminei
 Boa história
@@ -463,6 +463,13 @@ Eu estava vigiando. De olhos fechados se ouve melhor.
 Toca um celular sem bateria. Do outro lado, um bater de asas.
 Era assim que terminava: alguém apaga a luz e diz boa noite. Obrigado. Boa noite.
 Vou tentar assustar você. Se não der certo, finja um pouquinho.
+O celular continua tocando. O que você faz?
+Atender
+Não desligue. Eu só queria ouvir como respira alguém que termina as coisas.
+Desde que você atendeu, o hospital deixa uma linha aberta para quem não consegue dormir.
+Deixar tocar
+Tocou sete vezes. Na última, uma voz disse “boa noite” e desligou.
+O celular não tocou mais. Eu dou boa noite mesmo assim, por via das dúvidas.
 O trem que não chega
 O trem noturno está há três dias saindo da mesma estação.
 O mapa está mordido. Dá para navegar sem terra, mas não sem destino.
@@ -484,14 +491,23 @@ Do castelo sobraram uma torre, uma cadeira e um príncipe que varre.
 Todos choraram o final do meu reino. Agora não lembram qual foi. Isso dói mais.
 Eu não tenho poderes. Tenho tempo. Às vezes dá no mesmo.
 O espelho que mente diz que está tudo bem. Pela primeira vez, alguém agradece.
+Quis comprar o castelo. Me disseram que o que falta não tem preço. Que grosseria mais bonita.
 Varro porque um reino limpo parece que vai voltar.
 O final era simples: as pessoas foram embora, mas foram juntas. Costure isso. O resto é pedra.
 Lutarei com cortesia. Perder eu já sei.
+O príncipe oferece a vassoura a você. O que você faz?
+Varrer ao lado dele
+Nunca tinham me ajudado a limpar o que não voltou.
+Agora varremos em grupo. Aos domingos chega gente, e cada um traz a sua cadeira.
+Convidá-lo a sentar
+Que estranho. O pó fica mais bonito quando a gente não briga com ele.
+O castelo continua cheio de pó. Coloquei outra cadeira ao lado da minha.
 Uma nave com goteiras
 O rasgo da cidade já se vê do espaço. Por ali escapam os nomes das coisas.
 Calculei a tristeza do universo. Deu fração.
 A câmera do futuro tira uma foto: a cidade em branco e uma mariposa no meio, chorando.
 Segundo meus dados, ela não digere os finais. Ela prova e nenhum serve.
+Pus asas no trator e uma calha na goteira. Um dos dois funcionou, e não foi a calha.
 Alguém deixou um planeta de brinquedo na janela. Tem um país que se chama Retazo.
 Conclusão: não é preciso detê-la. É preciso terminá-la. Soa feio, mas é bonito.
 Iniciando duelo. Aviso: posso enferrujar de emoção.
@@ -511,22 +527,61 @@ A caixa abre quando alguém termina o que começou. Não queime: eu já tentei.
 A ampulheta está quebrada. Mesmo assim, algo está acabando.
 Leve os finais que quiser. Ela espera você lá em cima, de onde se vê tudo.
 Vou ter coragem por três minutos. Conte você.
+O dragão mostra um final que não é seu. O que você faz?
+Ler
+Agora você sabe como termina. Cuide dele: um final contado antes da hora murcha.
+Você leu um final alheio e não contou a ninguém. Eu ainda me gabo do seu silêncio.
+Deixar fechado
+Você deixou fechado. Isso também é coragem, e daquela que eu consigo ter.
+O livro que você não abriu continua aqui. Pus um bilhete: “Reservado para quem for dele”.
 A última linha
 Do terraço se vê Retazo inteira: metade costurada, metade em branco.
 Me inventaram numa noite e dormiram. Você sabe o que é viver dentro de um “e então”?
 Provei todos os finais da cidade. Nenhum era do meu tamanho.
 Você não subiu sem companhia. A cidade inteira está emprestando fio.
+Eu comecei você, Mariposa, e peguei no sono. Me perdoe. Desta vez fico até o final.
 Se você me terminar mal, fico mal para sempre. Pense nisso.
 Espera… Esse ponto, sim, parece meu.
 Costure, então. Vou soltar cada ponto em que eu não acreditar.
 Como termina a história da Mariposa?
 Ela fica em Retazo
 A Mariposa parou de comer histórias e começou a contá-las. Dizem que ninguém termina melhor: ela sabe quanto dói um conto pela metade.
+Naquela noite se abriu a caixa que tinha o seu nome. Dentro estavam os finais que ela havia mordido, costurados um por um.
+Era uma vez uma mariposa que tinha fome de finais…
 Ela voa para a luz
 Você costurou asas para ela com retalhos de toda a cidade. Ela voou para a luz, como devia, e naquela noite ninguém deixou um conto pela metade.
+Ao voltar, você encontrou aberta a caixa que tinha o seu nome. Dentro havia uma lanterna acesa e um bilhete: “Para o caminho de volta”.
+Desde então, em Retazo deixam uma luz acesa.
 Ela recebe a agulha
-Você entregou a agulha. Agora é ela quem costura à noite. E a sua caixa enfim se abriu: dentro havia uma página em branco.
+Você entregou a agulha. Agora é ela quem costura à noite.
+Então se abriu a caixa que tinha o seu nome. Dentro havia uma página em branco.
+O primeiro ponto é seu.
 Retazo acordou inteira. Ao pé da última página ficou um espaço vazio. É para a história que você vai contar esta noite, com a sua turma.
+O que a Mariposa contou
+A loja fechou tarde. Junto ao balcão havia uma cadeira nova, e alguém com asas esperava a sua vez de contar.
+Toda noite chega uma carta sem remetente. Tem cheiro de luz e traz um pedaço de conto.
+Na biblioteca fica uma lâmpada acesa. Ela costura devagar e vai contando o que costura.
+Esta eu sei inteira. Bom, quase. Por isso guardei a agulha para você.
+Hoje veio mais gente. A avó diz que é pelo café. Eu sei que é por mim.
+O mago se sentou na primeira fila. Não fechou os olhos nem uma vez.
+Minha voz tremeu no meio. Ninguém zombou. O cachorro dançou um pouquinho, para acompanhar.
+Esta é a última parte. Amanhã outra pessoa conta e eu me sento para ouvir.
+Escrevo de onde vem a luz. Dá para ver tudo, menos o que a gente deixou para trás. Isso é preciso contar.
+Aqui não se come. Ninguém tinha me avisado. O estranho é que não me faz falta.
+Vi o mago lá de cima. Ele deixa a janela aberta, caso eu volte. Vou fazer uma visita.
+Às vezes a luz pisca. Então leio os seus pontos e passa.
+Esta é a última carta. O conto não acabou: é que você já pode continuá-lo.
+Enfie você a linha, que as minhas patas ainda tremem. Eu digo por onde vai.
+Hoje me espetei. O príncipe diz que isso conta como experiência.
+O mago me trouxe linha. Não soube o que dizer, então ficou até tarde.
+Já sei costurar sem olhar. Mas olho, porque gosto.
+Esta costura quem fecha é você. Eu seguro o pano.
+“Era uma vez uma mariposa que nasceu no meio de uma frase. Procurou o resto na luz, na roupa e na sopa.”
+“Tinha fome de finais. Comeu um alegre, um de medo e um de amor, e continuava vazia: eram de outras pessoas.”
+“Um dia soube quem a havia começado. Quis se zangar, mas o mago chorava como choram os que se lembram.”
+“Então alguém subiu ao terraço com uma agulha. Não trazia um final. Trazia tempo, que é do que os finais são feitos.”
+“E a mariposa entendeu que o seu conto não estava quebrado. Estava aberto, como uma porta quando se espera alguém.”
+Agora sim: fim. Ou, como dizemos em Retazo, boa noite.
 Tudo começou assim
 Uma noite qualquer
 Ninguém esperava

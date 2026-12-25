@@ -32,7 +32,7 @@
   const POR = {}; CAMINO.forEach(o => { POR[o.clave] = o; });
   const RANGO_MAX = 50, cuesta = n => 40 + 20 * n;
   const ent = (x, a, b, d) => { x = Math.floor(Number(x)); return Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : d; };
-  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {} });
+  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {}, dec: {}, noches: 0 });
   // Reconstruye el progreso solo con tipos y valores permitidos (sirve también para lo que se importa)
   function sanear(x) {
     const o = vacio(); if (!x || typeof x !== 'object') return o;
@@ -43,6 +43,7 @@
     for (let t = 0; t < 10; t++) ['a', 'm', 'c'].forEach(q => { if (x.vistos && x.vistos[t + q]) o.vistos[t + q] = 1; });
     o.completo = x.completo === 'compra' ? 'compra' : ''; o.anuncios = ent(x.anuncios, 0, 100, 0); o.donante = ent(x.donante, 0, 1e4, 0); o.final = ent(x.final, -1, 2, -1);
     o.record = ent(x.record, 0, 1e7, 0); o.dia = ent(x.dia, 0, 99999999, 0); o.diaPts = ent(x.diaPts, 0, 1e6, 0); o.racha = ent(x.racha, 0, 1e5, 0);
+    [2, 5, 8].forEach(t => { if (x.dec && x.dec[t] != null) o.dec[t] = ent(x.dec[t], 0, 1, 0); }); o.noches = ent(x.noches, 0, 5, 0);
     if (Array.isArray(x.libro)) o.libro = x.libro.slice(-40).filter(h => h && Array.isArray(h.c)).map(h => ({ n: ent(h.n, 0, 100, 0), c: h.c.slice(0, 12).map(c => ent(c, 0, 49, 0)), h: String(h.h || '').replace(/[^MRSVGCIF]/g, '').slice(0, 12) }));
     return o;
   }

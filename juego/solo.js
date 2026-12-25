@@ -10,7 +10,7 @@
   function inicio() {
     const n = C.siguiente(), t = tomoHoy(), hoy = fecha(), hecho = P().dia === hoy, tm = HI.tomos[t];
     ver('<div class="pag portada"><div class="tapa">' + K.vineta(tm.guarda, tm.lugar, t + 5, 360, 300, .74) + K.LOGO + '<p class="lema">' + esc(T('Inventa rápido. Que tenga lógica.')) + '</p></div>' +
-      '<div class="menu">' + btn('campana', '<b>' + esc(T('Campaña')) + '</b><small>' + esc(n ? T('Nivel {0} · {1}', n, T(tm.t)) : T('Terminada')) + ' · ★ ' + C.estrellas() + '/300</small>', 'hilo gr') +
+      '<div class="menu">' + btn('campana', '<b>' + esc(T('Campaña')) + '</b><small>' + esc(n ? T('Nivel {0} · {1}', n, T(tm.t)) : P().final >= 0 && P().noches < 5 ? T('Tomo {0}', 11) + ' · ' + T(HI.noches.t) : T('Terminada')) + ' · ★ ' + C.estrellas() + '/300</small>', 'hilo gr') +
       btn('mesa', '<b>' + esc(T('Con tu gente')) + '</b><small>' + esc(T('De 2 a 10 personas, un solo celular')) + '</small>', 'ocre gr') +
       '<div class="dos">' + btn('dia', '<b>' + esc(T('Hilo del día')) + '</b><small>' + esc(hecho ? T('Hecho') + ' · ' + P().diaPts : T('Una mano igual para todos')) + '</small>', 'gr') + btn('infinito', '<b>' + esc(T('Hilo infinito')) + '</b><small>' + esc(P().record ? T('Récord: {0}', P().record) : T('¿Cuánto aguanta?')) + '</small>', 'gr') + '</div>' +
       '<nav class="cuatro">' + [['coleccion', 'Colección', 25], ['libro', 'Mi libro', 48], ['tienda', 'Tienda', 38], ['ajustes', 'Ajustes', 20]].map(x => '<button data-a="' + x[0] + '">' + K.svg(x[2]) + '<span>' + esc(T(x[1])) + '</span></button>').join('') + '</nav>' +
@@ -28,7 +28,8 @@
     ver('<div class="pag comic"><div id="pagina" class="pagina"></div><div class="pie">' + (vs.length > 1 ? btn('saltaP', esc(T('Saltar')), 'sec') : '') + '<button id="sigue" class="btn hilo" data-a="pasaP">' + esc(T('Siguiente')) + '</button></div></div>', clase('lee', t), () => { fin(); });
     ACC.pasaP = () => { if (k < vs.length) { k++; pinta(); } else fin(); }; ACC.saltaP = () => fin(); pinta(); S.musica(t);
   }
-  const panel = (v, sem, m) => '<figure class="marco">' + K.vineta(v[0], v[1], sem * 7 + v[1], m[0], m[1]) + '<figcaption class="' + (v[0] === '' ? 'caja' : 'globo') + '">' + (v[0] === '' ? '' : '<b>' + esc(nombre(v[0])) + '</b>') + esc(T(v[2])) + '</figcaption></figure>';
+  // [quién sale, dónde, texto, 1 si lo cuenta el narrador]
+  const panel = (v, sem, m) => '<figure class="marco">' + K.vineta(v[0], v[1], sem * 7 + v[1], m[0], m[1]) + '<figcaption class="' + (v[0] === '' || v[3] ? 'caja' : 'globo') + '">' + (v[0] === '' || v[3] ? '' : '<b>' + esc(nombre(v[0])) + '</b>') + esc(T(v[2])) + '</figcaption></figure>';
 
   // ---------- mapa ----------
   let verT = -1;
@@ -38,10 +39,16 @@
       '<div class="cab marco">' + K.vineta(tm.guarda, tm.lugar, t * 3 + 2, 360, 170) + '<div class="caja"><small>' + esc(T('Tomo {0}', t + 1)) + '</small><b>' + esc(T(tm.t)) + '</b></div></div>' +
       '<div class="mapa">' + lista.map(x => { const e = P().camp[x.n], ok = C.abierto(x.n); return '<button class="niv' + (x.tipo === 'duelo' ? ' duelo' : '') + (e != null ? ' hecho' : '') + (x.n === sig ? ' toca' : '') + '" data-a="nivel" data-v="' + x.n + '"' + (ok ? '' : ' disabled') + ' aria-label="' + esc(T('Nivel {0}', x.n)) + '">' + (x.tipo === 'duelo' ? K.svg(tm.guarda) : '') + '<b>' + x.n + '</b>' + EST(e || 0) + '</button>'; }).join('') + '</div>' +
       (sig && tomoDe(sig) === t ? btn('nivel', esc(T('Seguir la historia')), 'hilo', sig) : sig && C.abierto(sig) ? btn('tomo', esc(T('Tu historia va en el tomo {0}', tomoDe(sig) + 1)), '', tomoDe(sig)) : '') +
-      btn('releer', esc(T('Leer este tomo')), 'sec') + (hecho && t === 9 ? btn('elFinal', esc(T('Volver a decidir el final')), 'sec') : '') + '</div>', clase('', t), inicio); S.musica(t);
+      btn('releer', esc(T('Leer este tomo')), 'sec') + (t === 9 && P().final >= 0 ? btn('noches', '<b>' + esc(T('Tomo {0}', 11)) + '</b><small>' + esc(T(HI.noches.t)) + '</small>', 'ocre gr') : '') + (hecho && t === 9 ? btn('elFinal', esc(T('Volver a decidir el final')), 'sec') : '') + '</div>', clase('', t), inicio); S.musica(t);
   }
   ACC.campana = () => { verT = -1; mapa(); }; ACC.mapa = mapa; ACC.tomo = b => { verT = +b.dataset.v; S.fx('pasa'); mapa(); };
-  ACC.releer = () => { const t = verT, q = HI.tomos[t], base = t * 10, v = P().vistos; let vs = []; if (C.abierto(base + 1)) vs = vs.concat(q.abre); if (v[t + 'm'] || C.todo()) vs = vs.concat(q.mitad); if (v[t + 'c'] || C.todo()) vs = vs.concat(q.cierra); if (vs.length) leer(vs, mapa, t); };
+  ACC.releer = () => { const t = verT, q = HI.tomos[t], base = t * 10, v = P().vistos; let vs = []; if (C.abierto(base + 1)) vs = vs.concat(q.abre); const m = v[t + 'm'] || C.todo(), c = v[t + 'c'] || C.todo() ? q.cierra : []; if (m) vs = vs.concat(q.mitad); if (m && q.elige) return leer(vs, () => decision(t, () => c.length ? leer(c, mapa, t) : mapa()), t); vs = vs.concat(c); if (vs.length) leer(vs, mapa, t); };
+  // Una decisión pequeña: cambia la viñeta que sigue y una del epílogo. Se puede cambiar al volver a leer el tomo
+  function decision(t, f) {
+    const tm = HI.tomos[t], [q, op] = tm.elige;
+    ver('<div class="pag centro">' + K.vineta(t === 2 ? '' : tm.guarda, t === 2 ? 28 : tm.lugar, t + 3, 340, 220) + '<h2>' + esc(T(q)) + '</h2>' + op.map((o, k) => btn('elige', esc(T(o[0])), P().dec[t] === k ? 'hilo' : '', k)).join('') + '</div>', clase('', t), f);
+    ACC.elige = b => { const k = +b.dataset.v; P().dec[t] = k; C.guardar(); S.fx('listo'); leer([op[k][1]], f, t, k); };
+  }
 
   // Qué pide cada viñeta, en una frase
   const LEY = { largo: 'Cose las cartas que comparten un hilo.', hilo: 'Cose pasando por el hilo que se pide.', puente: 'Llega de la primera carta a la última.', orden: 'Cose en orden: personaje, objeto, lugar.', puntos: 'Junta puntos: sigue el mismo hilo para hacer combo.', reloj: 'Lo mismo, pero contra el reloj.', corte: 'La Polilla se comió un hilo: ese no cose.', duelo: 'Por turnos. Quien no pueda coser pierde una vida.' };
@@ -71,10 +78,10 @@
   let J = null, fallos = { n: 0, k: 0 };
   ACC.jugar = b => empezar(+b.dataset.v);
   function empezar(n) { quitarCapa(); const x = H.NIVELES[n - 1]; if (fallos.n !== n) fallos = { n, k: 0 }; J = D = null; if (x.tipo === 'duelo') return duelo(n); J = { modo: 'camp', n, x, p: 0, pts: 0, mejor: 0, pista: false, cads: [] }; vineta(); }
-  function vineta() { J.v = J.modo === 'dia' ? H.delDia(J.dia) : H.vineta(J.n, J.p); J.cad = J.v.ini != null ? [J.v.ini] : []; J.senal = -1; mesa(); }
+  function vineta() { J.v = J.modo === 'dia' ? H.delDia(J.dia) : J.modo === 'noche' ? H.noche(J.k) : H.vineta(J.n, J.p); J.cad = J.v.ini != null ? [J.v.ini] : []; J.senal = -1; mesa(); }
   function mesa() {
-    const v = J.v, t = J.modo === 'dia' ? 4 : J.x.t;
-    ver('<div class="pag juego">' + barra(J.modo === 'dia' ? T('Hilo del día') : T('Nivel {0}', J.n), J.modo === 'dia' ? '' : '<span class="tres">' + [0, 1, 2].map(k => '<i class="' + (k < J.p ? 'si' : k === J.p ? 'ya' : '') + '"></i>').join('') + '</span>', 'dejar') +
+    const v = J.v, camp = J.modo === 'camp', t = camp ? J.x.t : J.modo === 'dia' ? 4 : 10;
+    ver('<div class="pag juego">' + barra(camp ? T('Nivel {0}', J.n) : J.modo === 'dia' ? T('Hilo del día') : T('Noche {0}', J.k + 1), !camp ? '' : '<span class="tres">' + [0, 1, 2].map(k => '<i class="' + (k < J.p ? 'si' : k === J.p ? 'ya' : '') + '"></i>').join('') + '</span>', 'dejar') +
       '<div class="pedido"><span>' + (v.hilo ? K.simbolo(v.hilo) : v.corte ? '<span class="tach">' + K.simbolo(v.corte) + '</span>' : '') + '<b>' + esc(pide(v)) + '</b></span>' + (v.corte ? '<small>' + esc(T('{0} no cose aquí', T(H.HILOS[v.corte].n))) + '</small>' : '') + '</div>' +
       (v.seg ? '<div class="mecha" role="timer"><i id="mecha"></i><b id="seg"></b></div>' : '') + '<div id="tira" class="tira"></div><div class="cuentas"><b id="pts">0</b><span id="combo"></span></div><div id="mano" class="mano"></div>' +
       '<div class="pie">' + btn('descose', esc(T('Descoser')), 'sec') + btn('pista', esc(T('Pista')), 'sec') + '<button id="cierra" class="btn hilo" data-a="cierraV" disabled>' + esc(T('Cerrar historia')) + '</button></div></div>', clase('', t), ACC.dejar);
@@ -102,14 +109,14 @@
   // La pista muestra la siguiente carta de la mejor historia que todavía se puede armar
   ACC.pista = () => { let q = H.resolver(J.v, J.cad).mejor; if (!q || q.cad.length <= J.cad.length) { if (H.cumple(J.v, J.cad)) return aviso(T('Ya puedes cerrarla')); return aviso(T('Por aquí no sale: descose una puntada')); } J.pista = true; J.senal = q.cad[J.cad.length]; S.fx('toca'); refresca(); };
   ACC.dejar = () => { if (J && J.reloj) cuenta.pausa = true; capa('<h2>' + esc(T('¿Dejar la partida?')) + '</h2><p>' + esc(T('Lo de este nivel se pierde. Lo demás queda guardado.')) + '</p>' + btn('cerrar', esc(T('Seguir jugando')), 'hilo') + btn('fuera', esc(T('Salir')), 'sec'), () => { cuenta.pausa = false; }); };
-  ACC.fuera = () => { cuenta.pausa = false; quitarCapa(); const camp = J && J.modo === 'camp' || D && D.n; J = null; D = null; camp ? mapa() : inicio(); };
+  ACC.fuera = () => { cuenta.pausa = false; quitarCapa(); const camp = J && J.modo === 'camp' || D && D.n, noc = J && J.modo === 'noche'; J = null; D = null; camp ? mapa() : noc ? noches() : inicio(); };
   function seAcabo() { capa('<div class="fija"></div><h2>' + esc(T('Se acabó el tiempo')) + '</h2><p>' + esc(T('La historia quedó a medias. Eso es justo lo que ella busca.')) + '</p>' + btn('otraV', esc(T('Otra vez')), 'hilo') + (fallos.k >= 3 && !P().camp[J.n] ? btn('saltaN', esc(T('Saltar este nivel')), '') : '') + btn('fuera', esc(T('Salir')), 'sec')); }
   ACC.otraV = () => { quitarCapa(); vineta(); };
   ACC.saltaN = () => { const n = (J || D).n; if (P().camp[n] == null) { P().camp[n] = 0; C.guardar(); } J = D = null; quitarCapa(); if (n < 100) { verT = tomoDe(n + 1); mapa(); abrirNivel(n + 1); } else mapa(); };
   ACC.cierraV = () => {
     const v = J.v, cad = H.cerrar(v, J.cad), L = H.leer(cad, v.corte); if (!H.cumple(v, J.cad)) return; if (J.reloj) { J.reloj.parar(); J.reloj = null; }
     J.pts += L.pts; J.mejor += v.mejor; J.ult = { c: cad, h: L.ps.map(p => p.hilo).join('') }; S.fx('listo');
-    if (J.modo === 'dia') return finDia(); if (J.p < 2) { J.p++; K.golpe('★', C.puesto('golpe'), J.p); return vineta(); } finNivel(H.estrellas(J.pts, J.mejor, J.pista), J.ult);
+    if (J.modo === 'dia') return finDia(); if (J.modo === 'noche') return finNoche(); if (J.p < 2) { J.p++; K.golpe('★', C.puesto('golpe'), J.p); return vineta(); } finNivel(H.estrellas(J.pts, J.mejor, J.pista), J.ult);
   };
 
   // La historieta que arma el juego con la cadena: cada puntada pone la frase
@@ -131,8 +138,8 @@
   function luego(f) {
     const q = pend; pend = null; if (!q) return f(); const v = P().vistos, k = q.n % 10, tm = HI.tomos[q.t];
     const anuncio = () => q.ad ? pausa(f) : f();
-    if (k === 5 && !v[q.t + 'm']) { v[q.t + 'm'] = 1; C.guardar(); return leer(tm.mitad, anuncio, q.t); }
-    if (k === 0 && !v[q.t + 'c']) { v[q.t + 'c'] = 1; C.guardar(); return leer(tm.cierra, () => q.t === 9 ? elFinal(() => q.ad ? pausa(inicio) : inicio()) : anuncio(), q.t); }
+    if (k === 5 && !v[q.t + 'm']) { v[q.t + 'm'] = 1; C.guardar(); return leer(tm.mitad, () => tm.elige ? decision(q.t, anuncio) : anuncio(), q.t); }
+    if (k === 0 && !v[q.t + 'c']) { v[q.t + 'c'] = 1; C.guardar(); return leer(tm.cierra, () => q.t === 9 ? elFinal(() => { const s = () => P().final >= 0 ? noches() : inicio(); q.ad ? pausa(s) : s(); }) : anuncio(), q.t); }
     anuncio();
   }
   ACC.sigueN = () => { const n = pend.n; luego(() => { if (n < 100) { verT = tomoDe(n + 1); mapa(); abrirNivel(n + 1); } else inicio(); }); };
@@ -148,10 +155,27 @@
   // El final lo decide quien juega; se puede volver a elegir
   function elFinal(f) {
     ver('<div class="pag centro">' + K.vineta('P', 49, 4, 340, 220) + '<h2>' + esc(T(HI.pregunta)) + '</h2>' + HI.finales.map((q, k) => btn('decide', esc(T(q[0])), k ? '' : 'hilo', k)).join('') + '</div>', clase('', 9), f);
-    ACC.decide = b => { const k = +b.dataset.v; P().final = k; C.guardar(); S.fx('logro'); leer([['', 49, HI.finales[k][1]], [k === 0 ? 'P' : '', k === 2 ? 21 : 49, k === 0 ? 'Había una vez una polilla que tenía hambre de finales…' : k === 1 ? 'Desde entonces, en Retazo dejan una luz prendida.' : 'La primera puntada es tuya.'], ['', 38, HI.epilogo]], () => creditos(f), 9, k); };
+    ACC.decide = b => { const k = +b.dataset.v; P().final = k; C.guardar(); S.fx('logro'); const q = HI.finales[k], dec = [2, 5, 8].filter(t => P().dec[t] != null).map(t => HI.tomos[t].elige[1][P().dec[t]][2]); leer([['Pf', HI.noches.lugar[k], q[1], 1], ['', 21, q[2]], q[3]].concat(dec, [['', 38, HI.epilogo]]), () => creditos(f), 9, k); };
   }
   ACC.elFinal = () => elFinal(mapa);
   function creditos(f) { ACC.sigueA = f; ver('<div class="pag centro">' + K.LOGO + '<h2>' + esc(T('Fin')) + '</h2><p>' + esc(T('Una idea original de OneZero. Hecho por Infinite Tree.')) + '</p><p>' + esc(T('Gracias por terminar lo que empezaste.')) + '</p><p>★ ' + C.estrellas() + '/300</p>' + btn('sigueA', esc(T('Seguir')), 'hilo') + '</div>', clase('', 9), f); }
+
+  // ---------- tomo 11: cinco noches ----------
+  function noches() {
+    const f = P().final, N = HI.noches, h = P().noches; if (f < 0) return mapa(); verT = 9;
+    ver('<div class="pag">' + barra(T('Tomo {0}', 11), h + '/5', 'mapa') + '<div class="cab marco">' + K.vineta('Pf', N.lugar[f], f + 1, 360, 170) + '<div class="caja"><b>' + esc(T(N.t)) + '</b></div></div><p>' + esc(T('Cinco noches después del final, con la voz del final que elegiste. Aquí no hay anuncios.')) + '</p>' +
+      '<div class="mapa">' + [0, 1, 2, 3, 4].map(k => '<button class="niv' + (k < h ? ' hecho' : k === h ? ' toca' : '') + '" data-a="noche" data-v="' + k + '"' + (k > h ? ' disabled' : '') + ' aria-label="' + esc(T('Noche {0}', k + 1)) + '"><b>' + (k + 1) + '</b></button>').join('') + '</div>' +
+      (h < 5 ? btn('noche', esc(T('Noche {0}', h + 1)), 'hilo', h) : btn('cuento', esc(T('Leer el cuento completo')), 'hilo')) + btn('elFinal', esc(T('Volver a decidir el final')), 'sec') + '</div>', clase('', 10), mapa); S.musica(10);
+  }
+  ACC.noches = noches;
+  ACC.noche = b => { const k = +b.dataset.v, f = P().final, N = HI.noches; if (f < 0 || k > P().noches) return; leer((k ? [] : [N.abre[f]]).concat([['Pf', N.lugar[f], N.voz[f][k]]]), () => { J = { modo: 'noche', k, n: 0, p: 0, pts: 0, mejor: 0, pista: false }; vineta(); }, 10, k); };
+  ACC.cuento = () => { const N = HI.noches; leer(N.cuento.concat([['Pf', N.lugar[P().final], N.cierra]]), noches, 10); };
+  function finNoche() {
+    const { k, ult } = J, N = HI.noches, prim = k >= P().noches; J = null; pend = null; contando = ult; if (prim) { P().noches = k + 1; C.sumar(20, 5); }
+    ACC.sigueC = () => leer([N.cuento[k]].concat(k === 4 ? [['Pf', N.lugar[P().final], N.cierra]] : []), noches, 10, k + 2);
+    ver('<div class="pag centro"><small class="cinta">' + esc(T('Noche {0}', k + 1)) + '</small><h1>' + esc(T('¡Bien hilada!')) + '</h1>' + (prim ? '<p class="suma">+20 ' + esc(T('experiencia')) + ' · +5 <span class="carr"><i></i></span></p>' : '') + btn('sigueC', esc(T('Seguir')), 'hilo') + historieta(ult) + '<div class="dos">' + btn('cuenta', esc(T('Cuéntala en voz alta')), 'ocre') + btn('compartirU', esc(T('Compartir')), '') + '</div></div>', clase('', 10), () => ACC.sigueC());
+    S.fx('logro');
+  }
 
   // Cuéntala: el alma del juego, también a solas. 30 segundos en voz alta; nadie graba nada
   ACC.cuenta = () => {
@@ -222,5 +246,5 @@
   // ---------- Mi libro ----------
   ACC.libro = () => { const L = P().libro.slice().reverse(); ver('<div class="pag">' + barra(T('Mi libro'), L.length || '') + (L.length ? L.map((u, k) => '<section class="hojaL"><h3>' + esc(u.n ? T('Nivel {0}', u.n) : T('Hilo del día')) + '</h3>' + historieta(u) + btn('compartirL', esc(T('Compartir')), 'sec', k) + '</section>').slice(0, 12).join('') : '<p class="vacio">' + esc(T('Aquí quedan las historietas que armes en la campaña.')) + '</p>' + btn('campana', esc(T('Campaña')), 'hilo')) + '</div>', clase('', tomoHoy()), inicio); ACC.compartirL = b => window.HV.compartir(texto(L[+b.dataset.v])); };
 
-  window.Solo = { inicio, muestra, nombreObj, historieta, clase, tomoHoy, carretes, get J() { return J; }, get D() { return D; }, hoja, empezar };
+  window.Solo = { inicio, muestra, nombreObj, historieta, clase, tomoHoy, carretes, get J() { return J; }, get D() { return D; }, hoja, empezar, decision };
 })();

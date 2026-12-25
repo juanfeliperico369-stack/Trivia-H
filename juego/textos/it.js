@@ -68,6 +68,7 @@ Impossibile copiare
 Inventa in fretta. Che abbia senso.
 Campagna
 Livello {0} · {1}
+Tomo {0}
 Finita
 Con la tua gente
 Da 2 a 10 persone, un solo telefono
@@ -88,7 +89,6 @@ Continua
 Salta
 Avanti
 Tomi
-Tomo {0}
 Livello {0}
 Continua la storia
 La tua storia è al tomo {0}
@@ -117,6 +117,7 @@ Duello
 {0} carte cucite
 Se lo superi vinci
 Gioca
+Notte {0}
 {0} non cuce qui
 Scuci
 Aiuto
@@ -149,12 +150,11 @@ Vive di quello che la gente vuole dare. Se ti piace, dillo a qualcuno.
 Dona
 Invita qualcuno
 Inventa storie con le carte. È gratis e non serve internet:
-C'era una volta una falena che aveva fame di finali…
-Da allora, a Retazo lasciano una luce accesa.
-Il primo punto è tuo.
 Fine
 Un'idea originale di OneZero. Fatto da Infinite Tree.
 Grazie per aver finito quello che hai iniziato.
+Cinque notti dopo il finale, con la voce del finale che hai scelto. Qui non c'è pubblicità.
+Leggi il racconto intero
 Usa le carte in quest'ordine. Che abbia senso. Nessuno registra.
 Ho finito
 Bella storia
@@ -463,6 +463,13 @@ Stavo sorvegliando. A occhi chiusi si sente meglio.
 Squilla un telefono scarico. Dall'altra parte, un battito d'ali.
 Finiva così: qualcuno spegne la luce e dice buona notte. Grazie. Buona notte.
 Proverò a spaventarti. Se non mi riesce, fai un po' finta.
+Il cellulare continua a suonare. Che fai?
+Rispondere
+Non riattaccare. Volevo solo sentire come respira qualcuno che le cose le finisce.
+Da quando hai risposto, l'ospedale tiene una linea aperta per chi non riesce a dormire.
+Lasciarlo suonare
+Ha suonato sette volte. All'ultima, una voce ha detto «buona notte» e ha riattaccato.
+Il cellulare non ha più suonato. Io gli do la buona notte lo stesso, non si sa mai.
 Il treno che non arriva
 Da tre giorni il treno notturno parte dalla stessa stazione.
 La mappa è stata morsa. Si può navigare senza terra, ma non senza meta.
@@ -484,14 +491,23 @@ Del castello restano una torre, una sedia e un principe che spazza.
 Tutti piansero la fine del mio regno. Ora non ricordano quale fu. Questo fa più male.
 Io non ho poteri. Ho tempo. A volte è la stessa cosa.
 Lo specchio bugiardo dice che va tutto bene. Per la prima volta, qualcuno lo ringrazia.
+Volevo comprare il castello. Mi hanno detto che ciò che manca non ha prezzo. Che bella villania.
 Spazzo perché un regno pulito sembra sul punto di tornare.
 Il finale era semplice: la gente se ne andò, ma se ne andò insieme. Cuci questo. Il resto è pietra.
 Combatterò con cortesia. A perdere sono già bravo.
+Il principe ti offre la scopa. Che fai?
+Spazzare accanto a lui
+Nessuno mi aveva mai aiutato a pulire ciò che non è tornato.
+Ora spazziamo in tanti. La domenica arriva gente, e ognuno porta la sua sedia.
+Invitarlo a sedersi
+Che strano. La polvere è più bella quando smetti di combatterla.
+Il castello è ancora pieno di polvere. Ho messo un'altra sedia accanto alla mia.
 Un'astronave che perde
 Lo strappo del paese ormai si vede dallo spazio. Da lì scappano i nomi delle cose.
 Ho calcolato la tristezza dell'universo. Mi è venuta una frazione.
 La fotocamera del futuro scatta una foto: il paese in bianco e una falena nel mezzo, che piange.
 Secondo i miei dati, non digerisce i finali. Li prova e nessuno le sta.
+Ho messo le ali al trattore e una grondaia alla perdita. Una delle due idee ha funzionato, e non era la grondaia.
 Qualcuno ha lasciato un pianeta giocattolo alla finestra. Ha un paese che si chiama Retazo.
 Conclusione: non bisogna fermarla. Bisogna finirla. Suona male, ma è bello.
 Avvio duello. Attenzione: potrei arrugginirmi per l'emozione.
@@ -511,22 +527,61 @@ La scatola si apre quando qualcuno finisce ciò che ha iniziato. Non bruciarla: 
 La clessidra è rotta. Eppure qualcosa sta finendo.
 Prendi tutti i finali che vuoi. Lei ti aspetta lassù, da dove si vede tutto.
 Avrò coraggio per tre minuti. Contali tu.
+Il drago ti mostra un finale che non è tuo. Che fai?
+Leggerlo
+Ora sai come finisce. Abbine cura: un finale raccontato troppo presto appassisce.
+Hai letto un finale altrui e non l'hai detto a nessuno. Io mi vanto ancora del tuo silenzio.
+Lasciarlo chiuso
+L'hai lasciato chiuso. Anche questo è coraggio, e di quello che riesce anche a me.
+Il libro che non hai aperto è ancora qui. Ci ho messo un biglietto: «Riservato a chi tocca».
 L'ultima riga
 Dal tetto si vede tutta Retazo: metà cucita, metà in bianco.
 Mi hanno inventata una sera e si sono addormentati. Sai cosa vuol dire vivere dentro un «e poi»?
 Ho provato tutti i finali del paese. Nessuno era della mia misura.
 Non sei qui senza compagnia. Tutto il paese ti sta prestando filo.
+Ti ho cominciata io, Falena, e mi sono addormentato. Perdonami. Stavolta resto fino alla fine.
 Se mi finisci male, resto male per sempre. Pensaci.
 Aspetta… Quel punto sì, lo sento mio.
 Cuci, allora. Scucirò ogni punto a cui non credo.
 Come finisce la storia della Falena?
 Resta a Retazo
 La Falena smise di mangiare le storie e cominciò a raccontarle. Dicono che nessuno le finisca meglio: sa quanto fa male un racconto a metà.
+Quella notte si aprì la scatola con il tuo nome. Dentro c'erano i finali che lei aveva morso, ricuciti uno per uno.
+C'era una volta una falena che aveva fame di finali…
 Vola verso la luce
 Le hai cucito delle ali con ritagli di tutto il paese. Volò verso la luce, come doveva, e quella notte nessuno lasciò un racconto a metà.
+Al ritorno hai trovato aperta la scatola con il tuo nome. Dentro c'erano una torcia accesa e un biglietto: «Per la via del ritorno».
+Da allora, a Retazo lasciano una luce accesa.
 Riceve l'ago
-Le hai dato l'ago. Ora è lei a cucire di notte. E la tua scatola finalmente si è aperta: dentro c'era una pagina bianca.
+Le hai dato l'ago. Ora è lei a cucire di notte.
+Allora si aprì la scatola con il tuo nome. Dentro c'era una pagina bianca.
+Il primo punto è tuo.
 Retazo si svegliò intera. In fondo all'ultima pagina rimase uno spazio vuoto. È per la storia che racconterai stasera, con la tua gente.
+Quello che raccontò la Falena
+Il negozio chiuse tardi. Accanto al bancone c'era una sedia nuova, e qualcuno con le ali aspettava il suo turno per raccontare.
+Ogni notte arriva una lettera senza mittente. Profuma di luce e porta un pezzo di racconto.
+In biblioteca resta una lampada accesa. Lei cuce piano e ti racconta quello che cuce.
+Questa la so tutta. Be', quasi. Per questo ti ho tenuto da parte l'ago.
+Oggi è venuta più gente. La nonna dice che è per il caffè. Io so che è per me.
+Il mago si è seduto in prima fila. Non ha chiuso gli occhi nemmeno una volta.
+A metà mi è tremata la voce. Nessuno ha riso di me. Il cane ha ballato un pochino, per farmi compagnia.
+Questa è l'ultima parte. Domani racconta qualcun altro e io mi siedo ad ascoltare.
+Ti scrivo da dove nasce la luce. Si vede tutto, tranne quello che ci si è lasciati dietro. Quello va raccontato.
+Qui non si mangia. Nessuno me l'aveva detto. Lo strano è che non mi manca.
+Ho visto il mago dall'alto. Tiene la finestra aperta, se mai tornassi. Andrò a trovarlo.
+A volte la luce tremola. Allora leggo i tuoi punti e mi passa.
+Questa è l'ultima lettera. Il racconto non è finito: è che ormai puoi continuarlo tu.
+Infila tu il filo, che a me tremano ancora le zampe. Io ti dico da che parte va.
+Oggi mi sono punta. Il principe dice che vale come esperienza.
+Il mago mi ha portato del filo. Non ha saputo cosa dire, così è rimasto fino a tardi.
+So già cucire senza guardare. Ma guardo, perché mi piace.
+Questa cucitura la chiudi tu. Io tengo la stoffa.
+«C'era una volta una falena nata a metà di una frase. Cercò il resto nella luce, nei vestiti e nella minestra.»
+«Aveva fame di finali. Ne mangiò uno allegro, uno di paura e uno d'amore, ed era ancora vuota: erano di altri.»
+«Un giorno seppe chi l'aveva cominciata. Voleva arrabbiarsi, ma il mago piangeva come piange chi si ricorda davvero.»
+«Allora qualcuno salì sul tetto con un ago. Non portava un finale. Portava tempo, che è ciò di cui i finali sono fatti.»
+«E la falena capì che il suo racconto non era rotto. Era aperto, come una porta quando si aspetta qualcuno.»
+Adesso sì: fine. O, come diciamo a Retazo, buona notte.
 Tutto cominciò così
 Una notte qualunque
 Nessuno se l'aspettava

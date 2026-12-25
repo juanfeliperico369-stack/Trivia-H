@@ -68,6 +68,7 @@ Kopieren nicht möglich
 Erfinde schnell. Aber mit Logik.
 Kampagne
 Level {0} · {1}
+Band {0}
 Beendet
 Mit deinen Leuten
 2 bis 10 Personen, ein Handy
@@ -88,7 +89,6 @@ Weiter
 Überspringen
 Nächstes
 Bände
-Band {0}
 Level {0}
 Geschichte fortsetzen
 Deine Geschichte ist in Band {0}
@@ -117,6 +117,7 @@ Duell
 {0} Karten genäht
 Dein Gewinn
 Spielen
+Nacht {0}
 {0} passt hier nicht
 Auftrennen
 Tipp
@@ -149,12 +150,11 @@ Es lebt von dem, was Leute geben möchten. Gefällt es dir, erzähl jemandem dav
 Spenden
 Jemanden einladen
 Erfinde Geschichten mit Karten. Kostenlos und ohne Internet:
-Es war einmal eine Motte, die Hunger auf Enden hatte…
-Seitdem lässt man in Retazo ein Licht an.
-Der erste Stich gehört dir.
 Ende
 Eine eigene Idee von OneZero. Gemacht von Infinite Tree.
 Danke, dass du beendet hast, was du begonnen hast.
+Fünf Nächte nach dem Ende, mit der Stimme des Endes, das du gewählt hast. Hier gibt es keine Werbung.
+Das ganze Märchen lesen
 Nutze die Karten in dieser Reihenfolge. Mit Logik. Niemand nimmt auf.
 Fertig
 Gute Geschichte
@@ -463,6 +463,13 @@ Ich habe Wache gehalten. Mit geschlossenen Augen hört man besser.
 Ein leeres Handy klingelt. Am anderen Ende ein Flattern.
 So endete es also: Jemand macht das Licht aus und sagt Gute Nacht. Danke. Gute Nacht.
 Ich versuche, dich zu erschrecken. Wenn es nicht klappt, tu ein bisschen so.
+Das Handy klingelt weiter. Was tust du?
+Rangehen
+Leg nicht auf. Ich wollte nur hören, wie jemand atmet, der Dinge zu Ende bringt.
+Seit du rangegangen bist, hält das Krankenhaus eine Leitung frei für alle, die nicht schlafen können.
+Klingeln lassen
+Es klingelte siebenmal. Beim letzten Mal sagte eine Stimme „Gute Nacht“ und legte auf.
+Das Handy hat nie wieder geklingelt. Ich sage ihm trotzdem Gute Nacht, für alle Fälle.
 Der Zug, der nicht ankommt
 Seit drei Tagen fährt der Nachtzug vom selben Bahnhof ab.
 Die Karte ist angebissen. Man kann ohne Land segeln, aber nicht ohne Ziel.
@@ -484,14 +491,23 @@ Vom Schloss sind ein Turm, ein Stuhl und ein fegender Prinz geblieben.
 Alle weinten über das Ende meines Reiches. Jetzt weiß keiner mehr, welches es war. Das tut mehr weh.
 Ich habe keine Kräfte. Ich habe Zeit. Manchmal ist das dasselbe.
 Der lügende Spiegel sagt, alles sei gut. Zum ersten Mal dankt es ihm jemand.
+Ich wollte das Schloss kaufen. Man sagte mir, was fehlt, sei unbezahlbar. Was für eine schöne Frechheit.
 Ich fege, weil ein sauberes Reich aussieht, als käme es zurück.
 Das Ende war einfach: Die Leute gingen fort, aber sie gingen zusammen. Näh das. Der Rest ist Stein.
 Ich werde höflich kämpfen. Verlieren kann ich schon.
+Der Prinz hält dir den Besen hin. Was tust du?
+Neben ihm fegen
+Noch nie hat mir jemand geholfen, aufzuräumen, was nicht zurückkam.
+Jetzt fegen wir zu mehreren. Sonntags kommen Leute, und jeder bringt seinen Stuhl mit.
+Ihn bitten, sich zu setzen
+Seltsam. Staub sieht schöner aus, wenn man nicht gegen ihn kämpft.
+Das Schloss ist noch immer voller Staub. Ich habe einen zweiten Stuhl neben meinen gestellt.
 Ein undichtes Raumschiff
 Den Riss im Dorf sieht man jetzt aus dem All. Dort entweichen die Namen der Dinge.
 Ich habe die Traurigkeit des Universums berechnet. Es kam ein Bruch heraus.
 Die Kamera aus der Zukunft macht ein Foto: das Dorf ganz weiß und mittendrin eine weinende Motte.
 Laut meinen Daten verdaut sie die Enden nicht. Sie probiert sie an, und keines passt.
+Der Traktor bekam Flügel und das Leck eine Dachrinne. Eins von beiden hat funktioniert, und es war nicht die Dachrinne.
 Jemand hat einen Spielzeugplaneten ans Fenster gestellt. Darauf gibt es ein Land namens Retazo.
 Schlussfolgerung: Man muss sie nicht aufhalten. Man muss sie zu Ende erzählen. Das ist schön.
 Duell beginnt. Warnung: Ich könnte vor Rührung rosten.
@@ -511,22 +527,61 @@ Die Kiste öffnet sich, wenn jemand beendet, was er begonnen hat. Verbrenn sie n
 Die Sanduhr ist kaputt. Trotzdem geht etwas zu Ende.
 Nimm so viele Enden mit, wie du willst. Sie wartet oben, wo man alles sieht.
 Ich werde drei Minuten lang mutig sein. Zähl du mit.
+Der Drache zeigt dir ein Ende, das nicht deins ist. Was tust du?
+Es lesen
+Jetzt weißt du, wie es ausgeht. Gib gut darauf acht: Ein zu früh erzähltes Ende verwelkt.
+Du hast ein fremdes Ende gelesen und niemandem davon erzählt. Ich gebe heute noch mit deinem Schweigen an.
+Es geschlossen lassen
+Du hast es geschlossen gelassen. Auch das ist Mut, und zwar einer, den sogar ich schaffe.
+Das Buch, das du nicht geöffnet hast, ist noch da. Ich habe einen Zettel drangeklebt: „Reserviert für den, dem es gehört.“
 Die letzte Zeile
 Vom Dach sieht man ganz Retazo: die eine Hälfte genäht, die andere weiß.
 Man hat mich eines Abends erfunden und ist eingeschlafen. Weißt du, wie es ist, in einem „und dann“ zu leben?
 Ich habe alle Enden des Dorfes anprobiert. Keines hatte meine Größe.
 Du stehst hier nicht allein. Das ganze Dorf leiht dir Faden.
+Ich habe dich angefangen, Motte, und bin eingeschlafen. Verzeih mir. Diesmal bleibe ich bis zum Ende.
 Wenn du mich schlecht beendest, bleibe ich für immer so. Denk darüber nach.
 Warte… Dieser Stich fühlt sich wirklich nach mir an.
 Dann näh. Ich trenne jeden Stich auf, den ich nicht glaube.
 Wie endet die Geschichte der Motte?
 Sie bleibt in Retazo
 Die Motte hörte auf, Geschichten zu fressen, und begann, sie zu erzählen. Man sagt, niemand beendet sie besser: Sie weiß, wie weh ein halbes Märchen tut.
+In jener Nacht ging die Kiste mit deinem Namen auf. Darin lagen die Enden, die sie angebissen hatte, eins nach dem anderen wieder zusammengenäht.
+Es war einmal eine Motte, die Hunger auf Enden hatte…
 Sie fliegt zum Licht
 Du hast ihr Flügel aus Flicken des ganzen Dorfes genäht. Sie flog zum Licht, wie es sich gehört, und in jener Nacht blieb kein Märchen halb erzählt.
+Als du zurückkamst, stand die Kiste mit deinem Namen offen. Darin lagen eine leuchtende Taschenlampe und ein Zettel: „Für den Heimweg.“
+Seitdem lässt man in Retazo ein Licht an.
 Sie bekommt die Nadel
-Du hast ihr die Nadel gegeben. Nun näht sie in der Nacht. Und deine Kiste ging endlich auf: Darin lag eine leere Seite.
+Du hast ihr die Nadel gegeben. Nun näht sie in der Nacht.
+Da ging die Kiste mit deinem Namen auf. Darin lag eine leere Seite.
+Der erste Stich gehört dir.
 Retazo erwachte ganz. Unten auf der letzten Seite blieb eine Stelle frei. Sie ist für die Geschichte, die du heute Abend mit deinen Leuten erzählst.
+Was die Motte erzählte
+Der Laden schloss spät. An der Theke stand ein neuer Stuhl, und jemand mit Flügeln wartete darauf, mit dem Erzählen dran zu sein.
+Jede Nacht kommt ein Brief ohne Absender. Er riecht nach Licht und bringt ein Stück Märchen mit.
+In der Bibliothek bleibt eine Lampe an. Sie näht langsam und erzählt dir, was sie näht.
+Die hier kann ich ganz. Na ja, fast. Deshalb habe ich dir die Nadel aufgehoben.
+Heute kamen mehr Leute. Die Oma sagt, es liegt am Kaffee. Ich weiß, es liegt an mir.
+Der Zauberer saß in der ersten Reihe. Er hat kein einziges Mal die Augen zugemacht.
+In der Mitte zitterte mir die Stimme. Niemand hat gelacht. Der Hund hat ein bisschen getanzt, um mir beizustehen.
+Das ist der letzte Teil. Morgen erzählt jemand anderes, und ich setze mich hin und höre zu.
+Ich schreibe dir von dort, wo das Licht herkommt. Man sieht alles, nur nicht, was man zurückgelassen hat. Das muss man erzählen.
+Hier isst man nicht. Das hatte mir niemand gesagt. Komisch ist, dass es mir nicht fehlt.
+Ich habe den Zauberer von oben gesehen. Er lässt sein Fenster offen, falls ich wiederkomme. Ich werde ihn besuchen.
+Manchmal flackert das Licht. Dann lese ich deine Stiche, und es geht vorbei.
+Das ist der letzte Brief. Das Märchen ist nicht aus: Du kannst es jetzt nur selbst weitererzählen.
+Fädle du ein, mir zittern noch die Beine. Ich sage dir, wo es langgeht.
+Heute habe ich mich gestochen. Der Prinz sagt, das zählt als Erfahrung.
+Der Zauberer hat mir Garn gebracht. Er wusste nicht, was er sagen sollte, also blieb er bis spät.
+Ich kann schon nähen, ohne hinzusehen. Aber ich sehe hin, weil es mir gefällt.
+Diese Naht schließt du. Ich halte den Stoff.
+„Es war einmal eine Motte, die mitten in einem Satz geboren wurde. Sie suchte den Rest im Licht, in den Kleidern und in der Suppe.“
+„Sie hatte Hunger auf Enden. Sie fraß ein fröhliches, ein gruseliges und eins über die Liebe und war noch immer leer: Sie gehörten anderen.“
+„Eines Tages erfuhr sie, wer sie angefangen hatte. Sie wollte böse sein, doch der Zauberer weinte, wie nur die weinen, die sich erinnern.“
+„Da stieg jemand mit einer Nadel aufs Dach. Ein Ende hatte er nicht dabei. Er brachte Zeit mit, und daraus sind Enden gemacht.“
+„Und die Motte verstand, dass ihr Märchen nicht kaputt war. Es war offen, wie eine Tür, wenn man jemanden erwartet.“
+Jetzt aber: Ende. Oder, wie wir in Retazo sagen, Gute Nacht.
 Alles begann so
 Eine Nacht wie jede andere
 Niemand hat es erwartet

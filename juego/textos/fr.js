@@ -68,6 +68,7 @@ Copie impossible
 Invente vite. Reste logique.
 Campagne
 Niveau {0} · {1}
+Tome {0}
 Terminée
 Avec ta bande
 De 2 à 10 personnes, un seul téléphone
@@ -88,7 +89,6 @@ Continuer
 Passer
 Suivant
 Tomes
-Tome {0}
 Niveau {0}
 Continuer l'histoire
 Ton histoire en est au tome {0}
@@ -117,6 +117,7 @@ Duel
 {0} cartes cousues
 En le passant, tu gagnes
 Jouer
+Nuit {0}
 {0} ne coud pas ici
 Découdre
 Indice
@@ -149,12 +150,11 @@ Il vit de ce que les gens veulent bien donner. S'il te plaît, parles-en à quel
 Faire un don
 Inviter quelqu'un
 Invente des histoires avec des cartes. C'est gratuit et sans internet :
-Il était une fois une mite qui avait faim de fins…
-Depuis, à Retazo, on laisse une lumière allumée.
-Le premier point est à toi.
 Fin
 Une idée originale de OneZero. Fait par Infinite Tree.
 Merci d'avoir fini ce que tu avais commencé.
+Cinq nuits après la fin, avec la voix de la fin que tu as choisie. Ici, pas de publicité.
+Lire le conte en entier
 Utilise les cartes dans cet ordre. Reste logique. Personne n'enregistre.
 J'ai fini
 Belle histoire
@@ -463,6 +463,13 @@ Je surveillais. Les yeux fermés, on entend mieux.
 Un téléphone déchargé sonne. À l'autre bout, un battement d'ailes.
 Ça finissait donc ainsi : quelqu'un éteint la lumière et dit bonne nuit. Merci. Bonne nuit.
 Je vais essayer de te faire peur. Si ça rate, fais un peu semblant.
+Le téléphone sonne toujours. Que fais-tu ?
+Répondre
+Ne raccroche pas. Je voulais juste entendre respirer quelqu'un qui termine les choses.
+Depuis que tu as répondu, l'hôpital garde une ligne ouverte pour ceux qui ne dorment pas.
+Laisser sonner
+Il a sonné sept fois. À la dernière, une voix a dit « bonne nuit » et a raccroché.
+Le téléphone n'a plus sonné. Je lui dis quand même bonne nuit, au cas où.
 Le train qui n'arrive pas
 Depuis trois jours, le train de nuit part de la même gare.
 La carte est mordue. On peut naviguer sans terre, mais pas sans destination.
@@ -484,14 +491,23 @@ Du château, il reste une tour, une chaise et un prince qui balaie.
 Tous ont pleuré la fin de mon royaume. Maintenant ils ne savent plus laquelle c'était. Ça fait plus mal.
 Je n'ai pas de pouvoirs. J'ai du temps. Parfois, c'est pareil.
 Le miroir menteur dit que tout va bien. Pour la première fois, quelqu'un le remercie.
+J'ai voulu acheter le château. On m'a dit que ce qui manque n'a pas de prix. Quelle jolie grossièreté.
 Je balaie parce qu'un royaume propre a l'air de vouloir revenir.
 La fin était simple : les gens sont partis, mais ensemble. Couds ça. Le reste n'est que pierre.
 Je me battrai avec courtoisie. Perdre, je sais déjà.
+Le prince te tend le balai. Que fais-tu ?
+Balayer à ses côtés
+On ne m'avait jamais aidé à nettoyer ce qui n'est pas revenu.
+Maintenant, on balaie à plusieurs. Le dimanche, des gens viennent, chacun avec sa chaise.
+L'inviter à s'asseoir
+C'est drôle. La poussière est plus belle quand on ne se bat pas contre elle.
+Le château est toujours plein de poussière. J'ai mis une autre chaise à côté de la mienne.
 Un vaisseau qui fuit
 Le trou du village se voit maintenant depuis l'espace. Les noms des choses s'échappent par là.
 J'ai calculé la tristesse de l'univers. Ça donne une fraction.
 L'appareil photo du futur prend un cliché : le village tout blanc et une mite au milieu, en larmes.
 D'après mes données, elle ne digère pas les fins. Elle les essaie et aucune ne lui va.
+J'ai mis des ailes au tracteur et une gouttière à la fuite. L'une des deux idées a marché, et ce n'était pas la gouttière.
 Quelqu'un a laissé une planète jouet à la fenêtre. Elle a un pays qui s'appelle Retazo.
 Conclusion : il ne faut pas l'arrêter. Il faut la finir. Ça sonne mal, mais c'est beau.
 Début du duel. Attention : je peux rouiller d'émotion.
@@ -511,22 +527,61 @@ La boîte s'ouvre quand quelqu'un finit ce qu'il a commencé. Ne la brûle pas :
 Le sablier est cassé. Pourtant, quelque chose s'achève.
 Emporte toutes les fins que tu veux. Elle t'attend là-haut, d'où l'on voit tout.
 Je vais avoir du courage pendant trois minutes. Compte-les pour moi.
+Le dragon te montre une fin qui n'est pas la tienne. Que fais-tu ?
+La lire
+Maintenant tu sais comment ça finit. Prends-en soin : une fin racontée trop tôt se fane.
+Tu as lu la fin d'un autre et tu ne l'as dit à personne. Je me vante encore de ton silence.
+La laisser fermée
+Tu l'as laissée fermée. Ça aussi, c'est du courage, et de celui dont je suis capable.
+Le livre que tu n'as pas ouvert est toujours là. J'y ai mis un mot : « Réservé à qui il revient. »
 La dernière ligne
 Du toit, on voit tout Retazo : une moitié cousue, l'autre toute blanche.
 On m'a inventée un soir, et puis on s'est endormi. Tu sais ce que c'est, vivre dans un « et alors » ?
 J'ai essayé toutes les fins du village. Aucune n'était à ma taille.
 Personne ne t'a laissé monter sans aide. Tout le village te prête son fil.
+C'est moi qui t'ai commencée, la Mite, et je me suis endormi. Pardonne-moi. Cette fois, je reste jusqu'à la fin.
 Si tu me finis mal, je reste mal pour toujours. Penses-y.
 Attends… Ce point-là, on dirait bien le mien.
 Couds, alors. Je déferai chaque point auquel je ne crois pas.
 Comment finit l'histoire de la Mite ?
 Elle reste à Retazo
 La Mite a cessé de manger les histoires et s'est mise à les raconter. On dit que personne ne les finit mieux : elle sait combien fait mal un conte à moitié dit.
+Cette nuit-là, la boîte à ton nom s'est ouverte. Dedans, il y avait les fins qu'elle avait mordues, recousues une par une.
+Il était une fois une mite qui avait faim de fins…
 Elle vole vers la lumière
 Tu lui as cousu des ailes avec des bouts de tout le village. Elle a volé vers la lumière, comme il se doit, et cette nuit-là personne n'a laissé un conte à moitié.
+À ton retour, la boîte à ton nom était ouverte. Dedans, une lampe allumée et un mot : « Pour le chemin du retour. »
+Depuis, à Retazo, on laisse une lumière allumée.
 Elle reçoit l'aiguille
-Tu lui as remis l'aiguille. C'est elle maintenant qui coud la nuit. Et ta boîte s'est enfin ouverte : dedans, une page blanche.
+Tu lui as remis l'aiguille. C'est elle maintenant qui coud la nuit.
+Alors la boîte à ton nom s'est ouverte. Dedans, il y avait une page blanche.
+Le premier point est à toi.
 Retazo s'est réveillé entier. Au bas de la dernière page est resté un espace vide. Il est pour l'histoire que tu vas raconter ce soir, avec ta bande.
+Ce que la Mite a raconté
+La boutique a fermé tard. Près du comptoir, il y avait une chaise neuve, et quelqu'un avec des ailes attendait son tour pour raconter.
+Chaque nuit arrive une lettre sans expéditeur. Elle sent la lumière et apporte un morceau de conte.
+À la bibliothèque, une lampe reste allumée. Elle coud lentement et te raconte ce qu'elle coud.
+Celle-ci, je la connais en entier. Enfin, presque. C'est pour ça que je t'ai gardé l'aiguille.
+Aujourd'hui, il y avait plus de monde. La grand-mère dit que c'est pour le café. Moi, je sais que c'est pour moi.
+Le magicien s'est assis au premier rang. Il n'a pas fermé les yeux une seule fois.
+Ma voix a tremblé au milieu. Personne ne s'est moqué. Le chien a dansé un petit peu, pour m'accompagner.
+C'est la dernière partie. Demain, quelqu'un d'autre raconte, et moi je m'assieds pour écouter.
+Je t'écris de là d'où vient la lumière. On voit tout, sauf ce qu'on a laissé derrière soi. Ça, il faut le raconter.
+Ici, on ne mange pas. Personne ne m'avait prévenue. Le plus étrange, c'est que ça ne me manque pas.
+J'ai vu le magicien d'en haut. Il laisse sa fenêtre ouverte au cas où je reviendrais. J'irai lui rendre visite.
+Parfois la lumière vacille. Alors je lis tes points de couture, et ça passe.
+C'est la dernière lettre. Le conte n'est pas fini : c'est que tu peux le continuer, maintenant.
+Enfile l'aiguille, toi. Mes pattes tremblent encore. Moi, je te dis par où ça passe.
+Je me suis piquée aujourd'hui. Le prince dit que ça compte comme expérience.
+Le magicien m'a apporté du fil. Il n'a pas su quoi dire, alors il est resté tard.
+Je sais déjà coudre sans regarder. Mais je regarde, parce que j'aime ça.
+Cette couture, c'est toi qui la fermes. Moi, je tiens le tissu.
+« Il était une fois une mite née au milieu d'une phrase. Elle chercha la suite dans la lumière, dans les habits et dans la soupe. »
+« Elle avait faim de fins. Elle en mangea une joyeuse, une effrayante et une d'amour, et restait vide : elles étaient à d'autres. »
+« Un jour, elle sut qui l'avait commencée. Elle voulut se fâcher, mais le magicien pleurait comme pleurent ceux qui se souviennent. »
+« Alors quelqu'un monta sur le toit avec une aiguille. Il n'apportait pas de fin. Il apportait du temps, et c'est de cela que les fins sont faites. »
+« Et la mite comprit que son conte n'était pas cassé. Il était ouvert, comme une porte quand on attend quelqu'un. »
+Cette fois, oui : fin. Ou, comme on dit à Retazo, bonne nuit.
 Tout a commencé ainsi
 Une nuit comme les autres
 Personne ne s'y attendait
