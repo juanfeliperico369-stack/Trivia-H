@@ -45,7 +45,7 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 |---|---|---|
 | 1 | Probar la APK, leer la historia y mirar los diseños | Decirme qué cambiar |
 | 2 | Confirmar el nombre y la edad mínima | Sin nombre no hay marca ni ficha |
-| 3 | Unir el PR #5 y crear la etiqueta `v2.2.0` | La APK y el AAB definitivos salen firmados solos |
+| 3 | Crear la etiqueta `v2.2.0` (el PR #5 ya está unido) y confirmar que los secretos de firma estén en GitHub | La APK y el AAB definitivos salen firmados solos |
 | 4 | Enlace para donar y grupo de la comunidad | Se ponen en `juego/config.js` |
 | 5 | Cuentas de Google Play y AdMob | Conectar anuncios y compras |
 
