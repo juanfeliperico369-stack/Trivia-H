@@ -1,33 +1,44 @@
 ---
 name: hilvana-desarrollo
-description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivia-H). Cubre la estructura del juego en juego/, el contenido (50 cartas y 100 propósitos), los modos, las reglas de la casa (un solo HTML, sin internet, seguridad, español de Colombia), las reglas de trabajo del autor y el relevo. Úsala siempre antes de leer, cambiar, probar o publicar el juego.
+description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivia-H). Cubre la estructura del juego en juego/, el contenido (50 cartas y 100 propósitos), la campaña, los modos, las reglas de la casa (un solo HTML, sin internet, seguridad, español de Colombia), las reglas de trabajo del autor y el relevo. Úsala siempre antes de leer, cambiar, probar o publicar el juego.
 ---
 # HILVANA · desarrollo
 
-## Mapa
+## Mapa (`juego/`, en el orden en que cargan)
 | Archivo | Qué es |
 |---|---|
-| `juego/index.html` | La página de desarrollo (carga los archivos por separado) |
-| `juego/estilo.css` | La identidad: lino, índigo, hilo rojo y la puntada |
-| `juego/iconos.js` | `window.HILVANA_ICONOS`: un SVG de línea por cada nombre de carta (viewBox 64; `.r` = relleno) |
-| `juego/app.js` | Pantallas, modos, contexto, reloj, votos, deshacer, vidas, compartir y fin (`VERSION`) |
-| `tools/apk.sh` + `android/` | La APK sin Gradle; el puente `AndroidApp.compartir` y `HilvanaAtras()` para el botón atrás |
-| `tools/build.js` | `dist/web` (PWA de un archivo con CSP por hash) y `dist/HILVANA-<v>.html` |
-| `juego/especiales.js` | `window.HILVANA_ESP` (F2): las 4 cartas especiales, 20 retos, `tirar(activas, modo)` y `validar()`; se apagan con `CFG.esp` |
-| `juego/contenido.js` | `window.HISTORIAS`: `cartas` ([tipo, emoji, nombre]) y `propositos` |
-| `docs/DISENO.md` | Diseño |
-| `docs/PLAN-FASES.md` | Plan con estados |
-| `docs/RELEVO.md` | Prompt del relevo |
-| `docs/BITACORA.md` | Registro |
+| `config.js` | Lo que pone el titular: canal, enlaces de donar, comunidad y tiendas |
+| `textos/*.js` | 10 idiomas. **`es.js` manda:** los demás llevan los mismos renglones en el mismo orden |
+| `iconos.js`, `contenido.js`, `especiales.js` | El dibujo de línea de cada carta, las 50 cartas y 100 propósitos, y las cartas especiales con los 20 retos |
+| `hilos.js` | El motor de la campaña, sin interfaz: hilos, puntadas, combos, los 100 niveles y su tabla de semillas |
+| `historia.js` | Los 10 tomos, los finales y las frases de las historietas |
+| `coleccion.js` | Los 100 objetos, rango, carretes y guardado (`hilvana.progreso`), que siempre pasa por `sanear` |
+| `idiomas.js`, `sonido.js` | `T('texto {0}', x)`; música y efectos hechos en el momento |
+| `escenas.js` | **Gráficos vectoriales:** 16 escenarios (`X`), 18 personajes (`G`) y el color de cada carta (`COL`) |
+| `comic.js` | Viñetas, símbolos, reversos, retratos y golpes |
+| `nucleo.js` | `VERSION`, ajustes, cartas, botones y ayudas comunes (`HV`) |
+| `solo.js`, `tienda.js`, `mesa.js` | Campaña y modos para una persona; colección y tienda; los 5 modos en grupo |
+| `estilo.css` | El cómic: `--ac` y `--cielo` cambian con `.tomo-0` a `.tomo-9` |
+
+## Herramientas
+| Comando | Qué hace |
+|---|---|
+| `node tools/build.js` | `dist/web` y `dist/HILVANA-<v>.html`, con CSP por hash |
+| `node tools/textos.js [--escribir]` | Revisa las traducciones, o rehace `es.js` |
+| `node tools/semillas.js` | Comprueba que los 100 niveles se pueden ganar |
+| `node tools/bot.js [campana\|gente\|idiomas]` | Juega todo en Chromium. Usa el archivo de `dist/`: arma antes |
+| `node tools/documentos.js` | Rehace `docs/HISTORIA.md`, `docs/HISTORIA.html` y `docs/DISENOS.html` |
+| `bash tools/apk.sh [--prueba]`, `bash tools/escritorio.sh [pago]` | APK y programas de computador |
+| `node tools/simular-lanzamiento.js` | La simulación de `docs/NEGOCIO.md` |
 
 ## Reglas
-1. **Formato:** un solo HTML al final, sin internet y sin librerías; el texto que escriben los jugadores se escapa
-   (`esc`) y se limita (`limpiar`).
-2. **Idioma:** español de Colombia, para todo público, sin datos personales.
-3. **Una carta nueva necesita su dibujo** en `iconos.js` con el mismo nombre; si no lo tiene, se ve el emoji de
-   respaldo.
-4. **Pruebas:** comprueba la sintaxis (`node --check juego/app.js juego/contenido.js juego/especiales.js`) y juega una partida corta de
-   cada modo que toques. Las pruebas largas solo cuando el autor las pida.
-5. **Al cerrar:** marca los estados en `docs/PLAN-FASES.md`, deja una entrada corta en la bitácora y actualiza
-   `docs/RELEVO.md`.
-6. **Inspiración, no copia:** de juegos parecidos se toman solo mecánicas.
+1. **Formato:** un solo HTML, sin internet y sin librerías. Nada de `style=""` en el HTML generado, porque la CSP lo bloquea: usa clases o atributos SVG. Lo que escriben los jugadores se escapa (`esc`) y se limita (`limpiar`).
+2. **Los `<script>` de `index.html` van en un solo renglón**, o `build.js` no los incrusta.
+3. **Un texto nuevo** va dentro de `T('…')`. Después corre `node tools/textos.js --escribir` y agrega el renglón en los otros 9 idiomas, en el mismo lugar.
+4. **Una carta nueva** necesita dibujo en `iconos.js`, color en `COL` y sus dos hilos en `DE`. Si es personaje, también su figura en `G`; si es lugar, su escenario en `X`.
+5. **Si cambias `hilos.js`** cambian las semillas: vuelve a correr `semillas.js`.
+6. **Todo se gana jugando.** Ningún objeto es solo de compra ni da ventaja. Un anuncio por nivel superado, nunca al empezar.
+7. **Idioma:** español de Colombia, para todo público, sin datos personales y sin nombres de IA en lo que ve el jugador.
+8. **Pruebas:** sintaxis y la parte del bot que toque. Las largas, solo cuando el autor las pida.
+9. **Al cerrar:** estados en `docs/PLAN-FASES.md`, una línea en la bitácora y `docs/RELEVO.md` al día.
+10. **Inspiración, no copia:** de juegos parecidos se toman solo mecánicas.

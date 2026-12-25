@@ -1,6 +1,6 @@
 # Coordinación entre las IA · HILVANA (Trivia-H)
 **Antes de empezar:** `git fetch --all`, une a tu rama la rama más nueva y mira esta tabla. **Al empezar:** pon tu línea y súbela. **Al cerrar:** cámbiale el estado.
-Lo común (`juego/app.js`, `juego/estilo.css`, `juego/index.html`) se toca con cambios pequeños; lo nuevo va en un archivo propio (`juego/especiales.js`, `juego/mazos/…`). Nadie sube directo a `main`: rama y PR.
+Lo común (`juego/nucleo.js`, `juego/estilo.css`, `juego/index.html`) se toca con cambios pequeños; lo nuevo va en un archivo propio. Desde la 2.0 ya no existe `juego/app.js`: se partió en módulos (mapa en la skill `hilvana-desarrollo`). Nadie sube directo a `main`: rama y PR.
 
 | Quién (sesión) | Rama | Qué hace | Archivos | Estado |
 |---|---|---|---|---|
@@ -8,3 +8,4 @@ Lo común (`juego/app.js`, `juego/estilo.css`, `juego/index.html`) se toca con c
 | Claude «Like Music» (`…JBH`) | `claude/epic-darwin-sdneeh` | Mantiene solo la copia de su skill `like-music-desarrollo` (1.4.0 integrada); no toca HILVANA y avisa antes si necesita algo más aquí. Like-Music lo lleva con la IA de `claude/trusting-cray-6gpc9w` | `.claude/skills/like-music-desarrollo`, `.agents/skills/like-music-desarrollo` | ✅ Acordado (21‑dic) |
 | Claude «Trivia-H» (`…mUjK2`) | `claude/clever-archimedes-xiijb3` | Hizo en paralelo una F2 y una guía que quedan descartadas: se unió la 1.2.0 de `optimistic-thompson` tal cual. Aporta solo `tools/bot.js` | `tools/bot.js` | ✅ (22‑dic). Para no repetir trabajo: el siguiente que empiece pone su línea aquí primero |
 | Claude «confident-turing» | `claude/confident-turing-nh28px` | Une las ramas de HILVANA y arregla `/descargas/` (404) | `tools/descargas.js`, `tools/build.js`, `docs/` | ✅ 22‑dic. Falta subir la página a `gh-pages` |
+| Claude «confident-turing» | `claude/confident-turing-nh28px` | **La 2.0.0 completa** (25‑dic): campaña, arte, idiomas, tienda, escritorio y documentos | todo `juego/`, `tools/`, `docs/` | ✅ En el PR #5. Falta unirla a `main` |
