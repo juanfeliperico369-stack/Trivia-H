@@ -5,9 +5,13 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f4eee1",
- "theme_color": "#1f2a4a",
- "description": "Cartas para contar historias rápidas y verosímiles contra el reloj.",
+ "background_color": "#f1e8d4",
+ "theme_color": "#15130f",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "description": "Inventa historias con cartas: campaña de 100 niveles y juego en grupo, sin internet.",
  "icons": [
   {
    "src": "icono.svg",
