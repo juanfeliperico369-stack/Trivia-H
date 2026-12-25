@@ -40,7 +40,7 @@
   const nudos = i => '<span class="nudos">' + H.DE[i].split('').map(K.simbolo).join('') + '</span>';
   // o: { n: número de orden, hilos: mostrar los hilos, extra: clases }
   function carta(i, o) {
-    o = o || {}; const c = CA[i]; return '<div class="carta ' + c[0] + ' ' + (o.extra || '') + '" role="img" aria-label="' + esc(T(TIPO[c[0]]) + ': ' + nombre(i) + (o.hilos ? '. ' + H.DE[i].split('').map(h => T(H.HILOS[h].n)).join(', ') : '')) + '">' + (o.n ? '<span class="num">' + o.n + '</span>' : '') + '<span class="tipo">' + esc(T(TIPO[c[0]])) + '</span><span class="ilu">' + K.svg(i) + '</span><b>' + esc(nombre(i)) + '</b>' + (o.hilos ? nudos(i) : '') + '</div>';
+    o = o || {}; const c = CA[i]; return '<div class="carta ' + c[0] + ' ' + (o.extra || '') + '" role="img" aria-label="' + esc(T(TIPO[c[0]]) + ': ' + nombre(i) + (o.hilos ? '. ' + H.DE[i].split('').map(h => T(H.HILOS[h].n)).join(', ') : '')) + '">' + (o.n ? '<span class="num">' + o.n + '</span>' : '') + '<span class="tipo">' + esc(T(TIPO[c[0]])) + '</span><span class="ilu">' + (C.puesto('trazo') === 'linea' ? K.cabeza(i) : K.svg(i)) + '</span><b>' + esc(nombre(i)) + '</b>' + (o.hilos ? nudos(i) : '') + '</div>';
   }
   const EST = (n, tot) => '<span class="strs" role="img" aria-label="' + esc(T('{0} de {1} estrellas', n, tot || 3)) + '">' + [1, 2, 3].map(k => '<i class="' + (k <= n ? 'si' : '') + '">★</i>').join('') + '</span>';
   const barra = (tit, der, a) => '<header class="barra"><button class="vuelve" data-a="' + (a || 'inicio') + '" aria-label="' + esc(T('Volver')) + '">‹</button><h2>' + esc(tit) + '</h2><span class="der">' + (der || '') + '</span></header>';

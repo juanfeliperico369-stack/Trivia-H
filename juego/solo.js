@@ -9,7 +9,7 @@
   // ---------- portada ----------
   function inicio() {
     const n = C.siguiente(), t = tomoHoy(), hoy = fecha(), hecho = P().dia === hoy, tm = HI.tomos[t];
-    ver('<div class="pag portada"><div class="tapa">' + K.vineta(tm.guarda, tm.lugar, t + 5, 360, 300) + K.LOGO + '<p class="lema">' + esc(T('Inventa rápido. Que tenga lógica.')) + '</p></div>' +
+    ver('<div class="pag portada"><div class="tapa">' + K.vineta(tm.guarda, tm.lugar, t + 5, 360, 300, .74) + K.LOGO + '<p class="lema">' + esc(T('Inventa rápido. Que tenga lógica.')) + '</p></div>' +
       '<div class="menu">' + btn('campana', '<b>' + esc(T('Campaña')) + '</b><small>' + esc(n ? T('Nivel {0} · {1}', n, T(tm.t)) : T('Terminada')) + ' · ★ ' + C.estrellas() + '/300</small>', 'hilo gr') +
       btn('mesa', '<b>' + esc(T('Con tu gente')) + '</b><small>' + esc(T('De 2 a 10 personas, un solo celular')) + '</small>', 'ocre gr') +
       '<div class="dos">' + btn('dia', '<b>' + esc(T('Hilo del día')) + '</b><small>' + esc(hecho ? T('Hecho') + ' · ' + P().diaPts : T('Una mano igual para todos')) + '</small>', 'gr') + btn('infinito', '<b>' + esc(T('Hilo infinito')) + '</b><small>' + esc(P().record ? T('Récord: {0}', P().record) : T('¿Cuánto aguanta?')) + '</small>', 'gr') + '</div>' +
@@ -63,7 +63,7 @@
   const nombreObj = o => o.tipo === 'retrato' ? nombre(o.id === 'P' ? 'P' : +o.id) : T(C.NOMBRES[o.tipo][o.id]);
   // Muestra pequeña de un objeto de la colección
   function muestra(o, solo) {
-    const c = o.tipo === 'reverso' ? K.reverso(o.id) : o.tipo === 'retrato' ? K.svg(o.id === 'P' || o.id === 'aguja' ? o.id : +o.id) : o.tipo === 'golpe' ? '<svg viewBox="0 0 64 64" class="m-g g-' + o.id + '"><path class="g-e" d="M32 4l6 14 15-7-6 15 14 6-14 6 6 15-15-6-6 14-6-14-15 6 6-15L3 32l14-6-6-15 15 7z"/></svg>' : o.tipo === 'titulo' ? '<b class="m-t">«»</b>' : o.tipo === 'hilo' ? '<svg viewBox="0 0 64 64" class="m-h"><path d="M6 44C18 10 26 60 36 30S52 20 58 14"/></svg>' : o.tipo === 'papel' ? '<span class="m-p"></span>' : o.tipo === 'marco' ? '<span class="marco m-m"></span>' : K.svg(0);
+    const c = o.tipo === 'reverso' ? K.reverso(o.id) : o.tipo === 'retrato' ? K.cabeza(o.id) : o.tipo === 'golpe' ? '<svg viewBox="0 0 64 64" class="m-g g-' + o.id + '"><path class="g-e" d="M32 4l6 14 15-7-6 15 14 6-14 6 6 15-15-6-6 14-6-14-15 6 6-15L3 32l14-6-6-15 15 7z"/></svg>' : o.tipo === 'titulo' ? '<b class="m-t">«»</b>' : o.tipo === 'hilo' ? '<svg viewBox="0 0 64 64" class="m-h"><path d="M6 44C18 10 26 60 36 30S52 20 58 14"/></svg>' : o.tipo === 'papel' ? '<span class="m-p"></span>' : o.tipo === 'marco' ? '<span class="marco m-m"></span>' : K.svg(0);
     return '<span class="mues' + (solo ? ' ch' : '') + '" data-' + o.tipo + '="' + o.id + '" aria-hidden="true">' + c + '</span>';
   }
 
