@@ -1,0 +1,656 @@
+/* HILVANA · textos. Un renglón por texto, en el mismo orden en los 10 idiomas. Lo revisa tools/textos.js */
+(window.HILVANA_TEXTOS = window.HILVANA_TEXTOS || {}).en = `Dancing dog
+Detective grandma
+Crying robot
+Retired wizard
+Lost astronaut
+Lying parrot
+Chef with no smell
+Shy ghost
+Prince with no kingdom
+Clumsy spy
+Vegetarian vampire
+Sleepy policeman
+Scared dragon
+Pirate teacher
+Powerless superhero
+Millionaire cat
+Inventor farmer
+Rusty key
+Self-talking radio
+Unfinished map
+Broken hourglass
+Box that won't open
+Enchanted violin
+Lost sock
+Camera from the future
+Unsigned letter
+Lying mirror
+Giant cake
+Dead phone
+Magic hat
+Backwards compass
+Toy planet
+Eternal flashlight
+Golden egg
+House on the mountain
+Night train
+Desert island
+Ruined castle
+Corner shop
+Sleeping volcano
+Abandoned school
+Spaceship
+Bottom of the sea
+Traveling circus
+Hospital at midnight
+Whispering forest
+Long-distance bus
+Empty stadium
+Secret library
+City rooftop
+The Moth
+Mystery
+Laughter
+Fright
+Journey
+Magic
+Heart
+Wit
+Party
+Character
+Object
+Place
+{0} of {1} stars
+Back
+Text copied
+Couldn't copy
+Make it up fast. Make it make sense.
+Campaign
+Level {0} · {1}
+Finished
+With your people
+2 to 10 people, one phone
+Thread of the day
+Done
+Same hand for everyone
+Endless thread
+Record: {0}
+How long will it hold?
+Collection
+My book
+Shop
+Settings
+Rank {0}
+A game by OneZero for Infinite Tree
+spools
+Continue
+Skip
+Next
+Volumes
+Volume {0}
+Level {0}
+Continue the story
+Your story is in volume {0}
+Read this volume
+Choose the ending again
+Stitch cards that share a thread.
+Stitch along the thread you're asked for.
+Get from the first card to the last.
+Stitch in order: character, object, place.
+Score points: stay on one thread to build a combo.
+Same thing, but against the clock.
+The Moth ate a thread: that one won't stitch.
+Take turns. Whoever can't stitch loses a life.
+Stitching
+Follow the thread
+The bridge
+In order
+Fine sewing
+Against the clock
+Bitten thread
+Duel
+{0} {1} stitches
+{0} or more cards to the end
+{0} cards in order
+{0} points
+{0} cards stitched
+Beat it to win
+Play
+{0} won't stitch here
+Unpick
+Hint
+Close the story
+combo
+They share no thread
+In order: character, object, place
+You can close it now
+No way out from here: unpick a stitch
+Leave the game?
+You'll lose this level's progress. Everything else is saved.
+Keep playing
+Leave
+Time's up
+The story was left half told. That's exactly what she's looking for.
+Again
+Skip this level
+Well stitched!
+For three stars: sew doubles and stay on one thread, no hints.
+Use
+experience
+Next level
+Tell it out loud
+Share
+Map
+In use
+Pause
+HILVANA is free
+It lives on whatever people want to give. If you like it, tell someone.
+Donate
+Invite someone
+Make up stories with cards. It's free and needs no internet:
+Once upon a time there was a moth hungry for endings…
+Ever since, Retazo leaves one light on.
+The first stitch is yours.
+The End
+An original idea by OneZero. Made by Infinite Tree.
+Thank you for finishing what you started.
+Use the cards in that order. Make it make sense. Nobody is recording.
+I'm done
+Good story
+Every stitch buys time
+Your turn
+{0}'s turn
+The Moth ate another thread: {0}
+That thread is bitten
+Your thread snapped
+{0} ran out of thread
+You ran out of thread
+Again, no rush. Look at the symbols: one match is enough.
+New record!
+Home
+The best possible story is worth {0}.
+Streak: {0}
+Improve my story
+The comics you build in the campaign are kept here.
+The needle
+Won at level {0} of the campaign.
+Trade for {0} spools
+Or for {0} spools. You need {1} more.
+Buy
+It's yours
+Purchases open once the game is in the store
+Couldn't open the purchase
+Looking for your purchases
+Thank you. Truly.
+Everything is open here
+On the official site and in the computer downloads the game is free and complete. All one hundred items are already yours.
+Download for Windows, Mac or Linux
+You have the full game
+Everything open, no ads, forever. Thank you.
+Everything open
+All one hundred items, all ten volumes, no ads. Pay just once.
+Open everything
+I already bought it
+Or win it by playing
+Every campaign level gives you an item. Finish it and you own everything without paying a thing.
+See the collection
+It's optional and doesn't change the game.
+Where else to play
+Buying it in a store costs {0} and is the best way to support us.
+Open
+Soon
+Join the community
+Music
+Sound effects
+Vibration
+Less motion
+Large text
+High contrast
+Language
+Your game is yours
+It's saved only on this device. Copy this text to take it to another one.
+Copy of the game
+Export copy
+Load copy
+Delete my game
+That text isn't a saved game
+Game loaded
+Delete your game?
+You'll lose levels, items and the book. Purchases can be restored in the store.
+Don't delete
+Delete everything
+Game deleted
+Classic
+You get a character, an object and a place. Tell a full story with all three.
+Like Classic, but cards must be used in the order they came out. Harder, more points.
+Chain
+One story for everyone: draw a card and continue what's being told.
+Fast
+Chain at full speed. If you can't say something with your card, you lose a point.
+Knockout
+Chain with 3 lives. Fail to continue the story and you lose one. Last one standing wins.
+Random purpose
+The group writes it
+Both
+Player {0}
+Player
+Group's context: {0}
+Challenge
+Every turn starts like this: the phone goes to whoever is next and nobody else looks at their cards.
+These are your cards. Think how to join them with the purpose; the clock starts when you tap “Tell it!”.
+Tell it out loud. If you finish early, tap “I'm done”. When time runs out it rings and buzzes.
+Now the group votes, not you. If someone slips, the vote can be undone on the next turn.
+Step by step
+Got it
+Mode
+What the story is about
+Time per turn
+First to reach
+Special cards
+Players
+Remove
+Add player
+Start
+How to play
+The purpose.
+A slip of paper says what the story is about: a mystery, a commercial, a legend… The group can also set its own context.
+Your cards.
+You get characters, objects and places. Look at yours without anyone else seeing.
+Tell it!
+The clock runs. Your story must use your cards and make sense with the purpose and with what's been told.
+Specials.
+Sometimes a special card shows up (twist, flashback, lie or wild) or a challenge. Pull it off for +1 extra.
+The group decides.
+Was it believable and did it use the cards? Yes scores, halfway scores a little, no takes away.
+Golden rule:
+if it makes no sense, it doesn't count. No random ideas just to fill in.
+Play a guided game
+The group's context
+Agree on it: where, when or in what tone does the story happen?
+E.g.: in a small town, at Christmas
+And the random purpose
+Ready
+Write a short context
+A free story that respects the group's context
+goal {0}
+The story so far
+Pass the phone to
+Draw my card
+See my cards
+Change purpose
+Undo the last vote
+{0}'s cards
+Change {0}
+Continue the story with your card. Make it fit what's been told.
+Start the story with your card and the purpose.
+Use the 3 cards in this order: 1, 2 and 3.
+Use the 3 cards in a believable story.
+3 seconds left
+Time!
+{0} is done
+The group decides: was it believable and did it use the cards?
+Yes, and nobody caught the lie
+Yes, but they caught it
+Yes, well stitched!
+Halfway
+Couldn't say anything
+No, it made no sense
+{0} is out
+You know the game now: the guide turns off
+Vote undone: vote again
+Last one standing
+Reached the goal
+Best stitcher of the night!
+The full story
+The stories that counted
+Share the story
+Another game
+Card changed
+Threads
+Card backs
+Papers
+Portraits
+Strokes
+Panels
+Hits
+Titles
+Same old red
+Copper
+Tide
+Honey
+Moss
+Lilac
+Coral
+Mint
+Midnight
+Bone
+Bubblegum pink
+Silver
+Gold
+Neon
+Seven colors
+Gray dust
+Stitch
+Cross-stitch
+Herringbone
+Diamonds
+Waves
+Scales
+Stars
+A thousand eyes
+Buttons
+Needles
+Labyrinth
+Sun
+Moons
+Moths
+Linen
+Cardboard
+Newspaper
+Big top
+Night shift
+Blueprint sky
+Forest
+Parchment
+Technical plan
+Playing field
+Lavender
+Blackboard
+Red ink
+Aurora
+Line
+Marker
+Double line
+Basting
+Chalk
+Watercolor
+Stamp
+Shadow
+Neon tube
+Broken ink
+Gilded
+Straight
+Crooked
+Torn
+Round
+Double
+Taped
+Jagged
+Cut corners
+Old photo
+Film reel
+Curtain
+Sewn
+Burst
+Blot
+Slam
+Echo
+Scribble
+Confetti
+Smoke
+Whirl
+Lightning
+Flutter
+Apprentice
+Mender
+Easy laugh
+Insomnia
+One-way ticket
+Half a spell
+Stitched heart
+Loose screw
+Stadium throat
+Brave now and then
+Full stop
+Voice of Retazo
+Unexpected twist
+Halfway through your story something changes everything: what was going well goes wrong, or the other way round.
+Your part turns around what was being told, without losing the logic.
+Flashback
+Tell your story starting from the end, then explain how it got there.
+Tell something that happened BEFORE everything told so far. Your card goes to the start of the thread.
+Lying narrator
+Slip a lie into your story. If the group can't spot it, you win the extra.
+Slip a lie into your part. If the group can't spot it, you win the extra.
+Wild card
+Before you start, tap one of your cards to swap it for another of the same kind.
+Before you start, tap your card to swap it for another.
+Twist
+Liar
+Challenges
+Your story must end well.
+Your story must end badly, but with charm.
+Don't say the names of your cards: describe them.
+Someone in your story must apologize.
+A sound must appear: imitate it.
+Tell it like breaking news.
+Whisper it, like a secret.
+It must happen in a single day.
+There must be a misunderstanding.
+A character changes their mind.
+End with a question.
+Start with “Nobody believed it, but…”.
+Don't say the word “then”.
+A promise must be kept.
+Make the place as important as the character.
+An animal that isn't on your cards must appear.
+Tell it like a grandma in the kitchen.
+Finish with a moral.
+Someone finds something they weren't looking for.
+It has to rain at some point.
+The shop that forgot its tales
+Retazo is a town sewn together with stories. Every night someone tells one, and the town holds for another day.
+Last night nobody could finish theirs. The words had holes in them, like an old sweater.
+This isn't forgetting, it's a bite mark. Take this needle: you're going to sew what's missing.
+I saw wings on the train. Or it was my scarf. Put it down as wings.
+There's gray dust on the counter. It smells like the end of a tale.
+Good stitch. Whoever ate the endings is heading for the circus. She always did like applause.
+Before I let you out, prove you don't sew just to sew.
+The circus that wasn't funny
+At the circus the clowns tell the joke and then go quiet. Nobody remembers the punchline.
+I added salt, I added sugar, and I still missed something. That's no way to cook a joke.
+I dance because someone once told me why. Now I dance and I don't know why.
+The radio talks to itself in the tent: “Don't follow me. I'm hungry, and not for bread.”
+It sounded sad to me. And I know three dances for sadness.
+Now I remember! I danced so someone would laugh on a bad day. That's enough for me.
+Follow my steps. If you trip, trip with style.
+The midnight shift
+At the hospital even frights get sick. This one couldn't scare a child anymore.
+Sorry for appearing. I lost my ending and I've been in this hallway for a hundred years.
+The flashlight finds an empty room. On the wall, someone bit into the word “rest”.
+I was on watch. You hear better with your eyes closed.
+A phone with no battery rings. On the other end, a flutter.
+So that's how it ended: someone turns off the light and says good night. Thank you. Good night.
+I'm going to try to scare you. If it doesn't work, pretend a little.
+The train that never arrives
+The night train has been leaving the same station for three days.
+The map has been bitten. You can sail without land, but not without a destination.
+In the last car there's sand, an open suitcase and more gray dust.
+I saw the town from above. There's a huge tear right in the middle.
+I found her and lost her in the same minute. I'm a very thorough professional.
+Code name: the Moth. She doesn't steal out of spite. She's looking for something among the tales.
+I'm going to interrogate you. I don't know how it's done. You start.
+The forest of broken sentences
+The forest whispers, but only half of every sentence.
+I retired so I wouldn't have to explain things. And look: here I am, explaining things.
+A violin plays by itself. The melody always breaks off on the same note.
+Are you going to leave me half told too?
+It was the first time you saw her eyes. They weren't a thief's eyes.
+Years ago I started a tale about a moth. I never finished it. I didn't think she'd ever notice.
+An old trick: magic is a story nobody interrupted.
+Nobody's castle
+All that's left of the castle is a tower, a chair and a prince who sweeps.
+Everyone wept at the end of my kingdom. Now they can't remember what it was. That hurts more.
+I have no powers. I have time. Sometimes it's the same thing.
+The lying mirror says everything is fine. For the first time, someone thanks it.
+I sweep because a clean kingdom looks like it might come back.
+The ending was simple: the people left, but they left together. Sew that. The rest is stone.
+I shall fight with courtesy. Losing I already know.
+A leaky ship
+The tear in the town can be seen from space now. The names of things are leaking out through it.
+I calculated the sadness of the universe. I got a fraction.
+The camera from the future takes a picture: the town gone blank and a moth in the middle, crying.
+According to my data, she can't digest endings. She tries them on and they don't fit.
+Someone left a toy planet by the window. It has a country called Retazo.
+Conclusion: she must not be stopped. She must be finished. It sounds awful, but it's lovely.
+Starting duel. Warning: I may rust with emotion.
+The stadium with no goals
+Forty thousand empty seats and a parrot calling a match that doesn't exist.
+Goooal! Lie. Goooal! Also a lie. You can't live like this.
+I came for the salad and stayed for the silence. It's scarier than I am.
+The golden egg cracks open on the field. Inside there's a page: “Once upon a time there was a moth who…”
+I didn't say that. And it's the first time that's been true.
+The page is hers. It's her first line. She has no more.
+I'll tell you a truth: you're going to win. Oh dear, was that a lie? I can't tell anymore.
+The library of beginnings
+The shelves are full of books that start very well.
+This is where I hide the good endings. I was scared to say so. I'm scared of everything.
+There's a box that won't open. It has your name on the lid.
+The box opens when someone finishes what they started. Don't burn it: I already tried.
+The hourglass is broken. Even so, something is running out.
+Take all the endings you want. She's waiting up there, where you can see everything.
+I'm going to be brave for three minutes. You count them.
+The last line
+From the rooftop you can see all of Retazo: half of it sewn, half of it blank.
+They made me up one night and fell asleep. Do you know what it's like to live inside an “and then”?
+I tried on every ending in town. None of them was my size.
+You didn't come up here alone. The whole town is lending you thread.
+If you end me badly, I stay that way forever. Think about it.
+Wait… That stitch does feel like mine.
+Sew, then. I'll undo every stitch I don't believe.
+How does the Moth's story end?
+She stays in Retazo
+The Moth stopped eating stories and started telling them. They say nobody finishes them better: she knows how much a half-told tale hurts.
+She flies to the light
+You sewed her wings from scraps of the whole town. She flew to the light, as moths should, and that night nobody left a tale half told.
+She receives the needle
+You handed her the needle. Now she's the one who sews at night. And your box finally opened: inside was a blank page.
+Retazo woke up whole. At the foot of the last page there was an empty space left. It's for the story you're going to tell tonight, with your people.
+It all began like this
+One night like any other
+Nobody saw it coming
+Someone left a clue
+Nobody could explain it
+The answer was right there
+And the worst part was this
+Nobody could keep a straight face
+As if that weren't enough
+Something moved in the shadows
+Then the lights went out
+Everyone froze
+The road led here
+Far away, this was waiting
+And on the other side appeared
+As if by magic
+Three strange words and done
+Nobody believed it, but
+And the heart skipped a beat
+What was missing was this
+So as never to forget it
+There was only one solution
+With some wire and patience
+According to the calculations
+The music started
+The whole block shouted
+And the party broke out
+A mystery: someone lost something very important
+An impossible love story
+A tale to put a child to sleep
+Breaking news
+A legend from your town
+A TV commercial
+The worst first date
+A horror story (no blood)
+A letter of apology
+The origin of a superhero
+A perfect heist gone wrong
+A very strange recipe
+An ordinary day that turned epic
+A very polite revenge
+A trip through time
+A trial in court
+A fable with a moral
+A job interview
+A championship final
+A wedding nobody will forget
+An invention that changed the world
+A lie that grew too big
+The last day on Earth
+A heroic rescue
+A talent show
+A dream come true
+A funny nightmare
+A cooking contest
+A chaotic house move
+A holiday adventure
+A family secret
+An ancient prophecy
+A giant misunderstanding
+A race against the clock
+A story that starts at the end
+An animal documentary
+A sad song told as a story
+A Christmas tale
+A prank gone wrong
+The first day at a new job
+An unexpected friendship
+A city without electricity
+A detective solves a case
+A failed science experiment
+A surprise party
+A hidden treasure
+A storm that changes everything
+An impossible exam
+A visit from aliens
+A neighborhood soccer match
+A very odd inheritance
+A bus ride that never ends
+A story told by an object
+A king who lost everything
+A contest between siblings
+A scary story for the campfire
+A message in a bottle
+A door that should have stayed shut
+A reunion after 20 years
+A backwards day
+An absurd bet
+A power nobody wanted
+An escape across the rooftops
+A journey to the center of the Earth
+An interview with a villain
+A diary found in the attic
+A shop that sells memories
+A floating city
+A disastrous driving test
+A story without the letter "e" (or almost)
+A secret club
+The hundredth birthday
+A pet that ruins everything
+A mispronounced spell
+A caravan across the desert
+A stuck elevator
+The night before a big trip
+A letter that arrived 50 years late
+A music festival
+An island that appears and disappears
+A slow-motion chase
+An undeserved prize
+A magical garage sale
+A pact between enemies
+A flood in the kitchen
+A day without internet
+A robot learns to feel
+The truth about the tooth fairy
+A trip to the Moon by bicycle
+A soap opera in 1 minute
+A modern fairy tale
+A blackout at the stadium
+The first time it ever rained
+A train that travels to the past
+A town where nobody lies
+A map that draws the future
+A lying contest
+A happy goodbye
+The story nobody dared to tell
+A hero who's late for everything`;

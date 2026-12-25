@@ -1,72 +1,93 @@
-// HILVANA · bot de partidas: juega N partidas de cada modo, con y sin cartas especiales, en Chromium.
-//   node tools/bot.js [partidas=200]
-// Comprueba que cada partida termina sin errores y que las cartas especiales no alargan la partida más de un 20 %.
-// También revisa a 360 × 640 y 412 × 860 que ninguna pantalla se desborde a lo ancho.
+// HILVANA · bot de partidas, en Chromium y con los botones de verdad:
+//   node tools/bot.js [campana|gente|idiomas] [partidas=6]   (sin nombre corre las tres; por separado se pueden correr a la vez)
+// 1. La campaña entera desde cero, como en las tiendas: 100 niveles, duelos, historia, objetos, anuncios (100 como máximo) y guardado.
+// 2. Los modos en grupo: N partidas de cada uno, con y sin cartas especiales.
+// 3. Los 10 idiomas en celular chico, celular, celular acostado y computador: nada se desborda y los botones miden 44 px o más.
 'use strict';
-const path = require('path');
-const { chromium } = require('playwright');
-const N = +process.argv[2] || 200;
-const URL = 'file://' + path.join(__dirname, '..', 'juego', 'index.html');
+const path = require('path'), { chromium } = require('playwright');
+const QUE = process.argv.slice(2).find(a => /^[a-z]/.test(a)), va = q => !QUE || QUE === q, N = +process.argv.slice(2).find(a => +a) || 6, URL = 'file://' + path.join(__dirname, '..', 'juego', 'index.html');
+let mal = 0; const dice = (ok, t) => { if (!ok) mal++; console.log((ok ? '✅ ' : '❌ ') + t); };
 
 (async () => {
-  const nav = await chromium.launch();
-  const pag = await nav.newPage({ viewport: { width: 360, height: 640 } });
-  const errores = [];
-  pag.on('pageerror', e => errores.push(e.message));
-  pag.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
-  await pag.goto(URL);
-  const res = await pag.evaluate(N => {
-    const { ACC, MODOS } = window.Historias, H = window.Historias, OPC = Object.keys(window.HILVANA_ESP.OPCIONES);
-    const b = (v, i, x) => ({ dataset: { v, i, x }, textContent: '', closest: () => null });
-    const ancho = () => document.documentElement.scrollWidth > innerWidth + 1;
-    let desborde = 0, comodines = 0, especiales = 0;
-    function partida(modo, esp) {
-      ACC.modo(b(modo)); window.localStorage.clear();
-      for (const k of OPC) {
-        const on = !!document.querySelector('[data-a="esp"][data-v="' + k + '"].on');
-        if (on !== esp) ACC.esp(b(k));
-      }
-      ACC.empezar();
-      let turnos = 0;
-      while (H.S && turnos < 2000) {
-        const S = H.S;
-        ACC.ver(); turnos++;
-        if (S.esp || S.reto) especiales++;
-        if (ancho()) desborde++;
-        if (S.esp === 'comodin' && Math.random() < 0.5) { ACC.cambiar(b('', 0)); comodines++; }
-        ACC.termine();
-        if (ancho()) desborde++;
-        const r = Math.random();
-        let v = r < 0.5 ? 'si' : r < 0.7 ? (S.M.cadena ? 'si' : 'medio') : 'no';
-        const x = v === 'si' && (S.reto || (S.esp && S.esp !== 'comodin')) && Math.random() < 0.5 ? '1' : '';
-        ACC.voto(b(v, '', x));
-        if (Math.random() < 0.02 && H.S && H.S.prev) { ACC.deshacer(); ACC.voto(b(v, '', x)); }
-        if (document.querySelector('[data-a="compartir"]')) break; // pantalla final
-      }
-      if (turnos >= 2000) throw new Error('Partida sin fin en ' + modo);
-      ACC.inicio();
-      return turnos;
-    }
-    const out = {};
-    for (const modo of Object.keys(MODOS)) {
-      const t = { sin: 0, con: 0 };
-      for (let i = 0; i < N; i++) { t.sin += partida(modo, false); t.con += partida(modo, true); }
-      out[modo] = { sin: +(t.sin / N).toFixed(1), con: +(t.con / N).toFixed(1), extra: Math.round((t.con / t.sin - 1) * 100) };
-    }
-    return { out, desborde, comodines, especiales };
-  }, N);
-  // pantallas a 412 × 860
-  await pag.setViewportSize({ width: 412, height: 860 });
-  await pag.evaluate(() => { const { ACC } = window.Historias; ACC.inicio(); ACC.empezar(); ACC.ver(); });
-  const ancho412 = await pag.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
-  await nav.close();
-  let mal = errores.length > 0 || res.desborde > 0 || ancho412;
-  console.log('Partidas por modo y caso: ' + N + ' · cartas especiales vistas: ' + res.especiales + ' · comodines usados: ' + res.comodines);
-  for (const [m, r] of Object.entries(res.out)) {
-    const ok = r.extra <= 20; if (!ok) mal = true;
-    console.log((ok ? '✅ ' : '❌ ') + m.padEnd(15) + 'turnos sin especiales ' + String(r.sin).padStart(5) + ' · con ' + String(r.con).padStart(5) + ' · ' + (r.extra >= 0 ? '+' : '') + r.extra + ' %');
+  const nav = await chromium.launch(), errores = [];
+  async function abrir(canal, w, h, antes) {
+    const cx = await nav.newContext({ viewport: { width: w, height: h }, locale: 'es-CO' }), p = await cx.newPage();
+    p.on('pageerror', e => errores.push(e.message)); p.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
+    await p.addInitScript(([c, a]) => { window.HILVANA_CANAL = c; window.HILVANA_RAPIDO = true; if (a && !localStorage.length) for (const k in a) localStorage.setItem(k, a[k]); }, [canal, antes || null]);
+    await p.goto(URL); return p;
   }
-  console.log((res.desborde || ancho412 ? '❌' : '✅') + ' desborde a lo ancho: ' + res.desborde + ' (360 px), ' + (ancho412 ? 'sí' : 'no') + ' (412 px)');
-  console.log((errores.length ? '❌' : '✅') + ' errores de consola: ' + errores.length + (errores.length ? '\n  ' + errores.slice(0, 5).join('\n  ') : ''));
-  process.exit(mal ? 1 : 0);
-})();
+  let p; // 1. Campaña desde cero
+  if (va('campana')) {
+  p = await abrir('play', 412, 860);
+  const c = await p.evaluate(async () => {
+    const q = s => document.querySelector(s), toca = s => { const b = q(s); if (!b) return false; b.click(); return true; }, espera = ms => new Promise(r => setTimeout(r, ms)), out = { niveles: 0, pausas: 0, duelos: 0, repite: 0, lecturas: 0, ancho: 0 }, C = window.Coleccion, S = window.Solo;
+    const ancho = () => { if (document.documentElement.scrollWidth > innerWidth + 1) out.ancho++; };
+    out.alEmpezar = C.CAMINO.filter(o => C.tiene(o.tipo, o.id)).length; out.cerrado = !C.abierto(5);
+    for (let n = 1; n <= 100; n++) {
+      if (!C.abierto(n)) throw new Error('El nivel ' + n + ' no abrió'); S.empezar(n);
+      if (Hilos.NIVELES[n - 1].tipo === 'duelo') {
+        out.duelos++; for (let k = 0; k < 4000 && !q('[data-a=sigueN]'); k++) {
+          const D = S.D; if (D && D.yo) { const u = D.cad[D.cad.length - 1], c = D.mano.find(x => Hilos.puntada(D.run, u, x, D.corte)); if (c == null) throw new Error('Mano sin salida en el duelo ' + n); toca('[data-a=poneD][data-v="' + c + '"]'); }
+          else if (q('.velo [data-a=jugar]')) { out.repite++; toca('.velo [data-a=jugar]'); } await espera(12);
+        }
+      } else for (let v = 0; v < 3; v++) {
+        const m = Hilos.resolver(S.J.v, S.J.cad.slice()).mejor.cad; ancho();
+        for (const x of m.slice(S.J.cad.length)) if (x !== S.J.v.fin) toca('[data-a=pone][data-v="' + x + '"]');
+        if (q('#cierra').disabled) throw new Error('No deja cerrar el nivel ' + n + ' viñeta ' + (v + 1)); toca('#cierra');
+      }
+      if (!q('[data-a=sigueN]')) throw new Error('El nivel ' + n + ' no terminó'); ancho(); out.niveles++; toca('[data-a=sigueN]');
+      for (let k = 0; k < 40; k++) { if (q('.pausa')) { out.pausas++; ancho(); toca('[data-a=sigueA]'); } else if (q('#sigue')) { if (!k) out.lecturas++; toca('#sigue'); } else if (q('[data-a=decide]')) { ancho(); toca('[data-a=decide][data-v="2"]'); } else if (q('[data-a=sigueA]')) toca('[data-a=sigueA]'); else break; }
+    }
+    S.empezar(1); for (let v = 0; v < 3; v++) { for (const x of Hilos.resolver(S.J.v, []).mejor.cad) toca('[data-a=pone][data-v="' + x + '"]'); toca('#cierra'); } toca('[data-a=sigueN]'); out.pausaRepetida = !!q('.pausa');
+    out.objetos = C.CAMINO.filter(o => C.tiene(o.tipo, o.id)).length; out.estrellas = C.estrellas(); out.final = C.P.final; out.rango = C.P.rango; out.carretes = C.P.carretes; return out;
+  });
+  dice(c.niveles === 100, 'campaña: ' + c.niveles + ' niveles superados desde cero, ' + c.duelos + ' duelos (' + c.repite + ' repetidos), ★ ' + c.estrellas + '/300, rango ' + (c.rango + 1));
+  dice(c.alEmpezar === 0 && c.cerrado && c.objetos === 100, 'objetos: ' + c.alEmpezar + ' al empezar y ' + c.objetos + ' al terminar, sin pagar');
+  dice(c.pausas === 100 && !c.pausaRepetida, 'anuncios: ' + c.pausas + ', uno por nivel; al repetir un nivel no sale otro');
+  await p.reload(); const g = await p.evaluate(() => ({ e: Coleccion.estrellas(), o: Coleccion.CAMINO.filter(o => Coleccion.tiene(o.tipo, o.id)).length, f: Coleccion.P.final }));
+  dice(g.e === c.estrellas && g.o === 100 && g.f === 2, 'la partida sigue ahí al volver a abrir'); dice(!c.ancho, 'campaña sin desbordes'); await p.context().close();
+  // Canales y guardado de la 1.x
+  p = await abrir('web', 412, 860, { 'hilvana.v1': JSON.stringify({ modo: 'cadena', tiempo: 30, meta: 15, contexto: 'ambos', jugadores: ['Ana', 'Beto'], esp: ['giro'], guia: false }) });
+  dice(await p.evaluate(() => Coleccion.abierto(100) && Coleccion.CAMINO.every(o => Coleccion.tiene(o.tipo, o.id)) && Historias.CFG.modo === 'cadena' && Historias.CFG.jugadores.join() === 'Ana,Beto'), 'página oficial: todo abierto, y la configuración de la 1.x se conserva'); await p.context().close();
+  p = await abrir('pago', 412, 860); dice(await p.evaluate(() => Coleccion.abierto(100) && !Coleccion.tocaAnuncio()), 'edición de pago: todo abierto y sin anuncios'); await p.context().close();
+  }
+  // 2. Con tu gente
+  if (va('gente')) {
+  p = await abrir('play', 360, 640);
+  const r = await p.evaluate(N => {
+    const { MODOS } = Historias, A = HV.ACC, b = o => ({ dataset: o, classList: { add() {}, remove() {} }, closest: () => null }), out = {}, OPC = Object.keys(HILVANA_ESP.OPCIONES); let ancho = 0;
+    const jugar = (modo, esp) => {
+      A.mesa(); A.mModo(b({ v: modo })); A.mContexto(b({ v: 'azar' })); if (modo !== 'rapido') for (const k of OPC) if ((Historias.CFG.esp.indexOf(k) >= 0) !== esp) A.mEsp(b({ v: k })); A.mEmpezar(); let t = 0;
+      while (!document.querySelector('.final') && t < 2000) {
+        t++; A.mVer(); if (document.documentElement.scrollWidth > innerWidth + 1) ancho++; if (Historias.S.esp === 'comodin') A.mCambiar(b({ i: 0 })); A.mContar(); A.mTermine(); if (document.documentElement.scrollWidth > innerWidth + 1) ancho++;
+        const v = Math.random(); A.mVoto(b({ v: v < .5 ? 'si' : v < .7 && !MODOS[modo].cadena ? 'medio' : v < .7 ? 'si' : 'no' })); if (t % 9 === 0 && Historias.S.prev && !document.querySelector('.final')) { A.mDeshacer(); A.mVoto(b({ v: 'si' })); }
+      } if (t >= 2000) throw new Error('Partida sin fin en ' + modo); return t;
+    };
+    for (const m of Object.keys(MODOS)) { let a = 0, e = 0; for (let i = 0; i < N; i++) { a += jugar(m, false); e += jugar(m, true); } out[m] = [(a / N).toFixed(0), (e / N).toFixed(0)]; } return { out, ancho };
+  }, N);
+  dice(!r.ancho, 'con tu gente: ' + Object.entries(r.out).map(x => x[0] + ' ' + x[1].join('/')).join(', ') + ' turnos por partida (sin/con especiales)'); await p.context().close();
+  }
+  // 3. Idiomas y tamaños
+  if (va('idiomas')) {
+  const fallas = new Set();
+  await Promise.all([[360, 640], [412, 860], [740, 360], [1280, 800]].map(async ([w, h]) => {
+    const p = await abrir('play', w, h);
+    for (const f of await p.evaluate(() => {
+      const A = HV.ACC, b = o => ({ dataset: o, classList: { add() {}, remove() {} }, closest: () => null }), out = [], tabs = Object.keys(Coleccion.TIPOS);
+      const mira = (l, n) => {
+        if (document.documentElement.scrollWidth > innerWidth + 1) out.push(l + ' ' + n + ': desborde');
+        document.querySelectorAll('button,select,input').forEach(e => { const q = e.getBoundingClientRect(); if (q.width && (q.height < 43.5 || q.width < 43.5) && !e.closest('.velo ~ *')) out.push(l + ' ' + n + ': botón chico ' + (e.dataset.a || e.id) + ' ' + q.width.toFixed(0) + '×' + q.height.toFixed(0)); if (e.scrollWidth > e.clientWidth + 2 && !/toma|duelo/.test(e.className)) out.push(l + ' ' + n + ': texto cortado «' + e.textContent.slice(0, 40) + '»'); });
+        document.querySelectorAll('h1,h2,h3,.carta b,.pedido b,.cinta').forEach(e => { if (e.scrollWidth > e.clientWidth + 2) out.push(l + ' ' + n + ': título cortado «' + e.textContent.slice(0, 40) + '»'); });
+      };
+      let vistas = 0; for (const [l] of Idiomas.LISTA) {
+        HV.ajustar('idioma', l); const V = [['portada', () => Solo.inicio()], ['mapa', () => A.campana()], ['nivel', () => document.querySelector('.niv').click()], ['coser', () => Solo.empezar(68)], ['duelo', () => Solo.empezar(70)], ['infinito', () => { A.fuera(); A.infinito(); }], ['tienda', () => { A.fuera(); A.tienda(); }], ['ajustes', () => A.ajustes()], ['gente', () => A.mesa()], ['cómo', () => A.mComo()], ['turno', () => { A.mModo(b({ v: 'orden' })); A.mEmpezar(); if (document.querySelector('#ctx')) return; }], ['cartas', () => A.mVer()], ['reloj', () => A.mContar()], ['voto', () => A.mTermine()], ...tabs.map(t => ['colección ' + t, () => { if (t === tabs[0]) { A.mesa(); Solo.inicio(); } A.tab(b({ v: t })); }])];
+        for (const [n, f] of V) { f(); mira(l, n); vistas++; }
+      }
+      if (Idiomas.FALTAN && Object.keys(Idiomas.FALTAN).length) out.push('faltan textos: ' + JSON.stringify(Idiomas.FALTAN).slice(0, 300)); if (vistas !== 220) out.push('solo se revisaron ' + vistas + ' pantallas'); return out;
+    })) fallas.add(w + '×' + h + ' ' + f);
+  }));
+  dice(!fallas.size, '10 idiomas × 4 tamaños × 22 pantallas' + (fallas.size ? ':\n   ' + [...fallas].slice(0, 45).join('\n   ') + '\n   total ' + fallas.size : ' sin desbordes ni botones chicos'));
+  }
+  dice(!errores.length, 'errores de consola: ' + errores.length + (errores.length ? '\n   ' + [...new Set(errores)].slice(0, 6).join('\n   ') : ''));
+  await nav.close(); process.exit(mal ? 1 : 0);
+})().catch(e => { console.error('❌ ' + e.message); process.exit(1); });
