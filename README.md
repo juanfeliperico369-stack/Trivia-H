@@ -24,6 +24,8 @@ Abre `juego/index.html`, o la [página oficial](https://juanfeliperico369-stack.
 ## Leer
 | Documento | Qué trae |
 |---|---|
+| [`docs/PROMPT-AUDITORIA.md`](docs/PROMPT-AUDITORIA.md) | El encargo para que otra IA audite todo |
+| [`docs/MUDANZA.md`](docs/MUDANZA.md) | Cómo pasar el código a un repositorio privado sin perder la página |
 | [`docs/REPORTE-ESTADO.md`](docs/REPORTE-ESTADO.md) | Cómo va y qué falta |
 | [`docs/HISTORIA.md`](docs/HISTORIA.md) · `docs/HISTORIA.html` | La historia completa, en texto e ilustrada |
 | `docs/DISENOS.html` | Personajes, escenarios, cartas y objetos |

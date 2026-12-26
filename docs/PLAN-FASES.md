@@ -22,6 +22,8 @@ atrás a pulir cuando haga falta.
 | App de iPhone | ⏳ Necesita la cuenta de Apple y un Mac |
 | Programa de computador en su propia ventana | ✅ Usa el Edge o Chrome del equipo. 💡 Meterle un navegador propio para Steam: unos 100 MB más |
 | **2.2.0:** que no parezca hecho por IA: tela y tinta, tipografías nuevas, personajes detallados, 17 objetos redibujados, nombre e ícono | ✅ Publicada en la página el 25‑dic, con permiso del autor |
+| **Auditoría externa** por otra IA: el prompt está en `docs/PROMPT-AUDITORIA.md` y sus notas irán en `docs/auditoria/` | ⏳ 👤 Dárselo a la otra IA |
+| **Repositorio privado,** con la página pública en la misma dirección: `docs/MUDANZA.md` | ⏳ 👤 Empieza el titular |
 | **2.1.0:** los cinco ajustes de la historia: la caja se abre en los tres finales, el perdón del mago, voz para el gato y el granjero, tres decisiones y el tomo 11 | ✅ Publicada en la página el 25‑dic |
 
 ## F0 · Base (20‑dic‑2026)
@@ -45,7 +47,7 @@ atrás a pulir cuando haga falta.
 | Un solo HTML (44 KB, CSP por hash) y PWA (manifest, service worker, íconos): `node tools/build.js` | ✅ |
 | La configuración y los nombres se recuerdan en el dispositivo; «Salir» pide confirmación | ✅ |
 | Web publicada en GitHub Pages (el titular la activó) | ✅ |
-| Página de descargas (`/descargas/`): `tools/descargas.js` la arma con las sumas SHA‑256; `build.js` la llama | ✅ 22‑dic. 👤/IA: falta subirla a `gh-pages` |
+| Página de descargas (`/descargas/`): `tools/descargas.js` la arma con las sumas SHA‑256; `build.js` la llama | ✅ En línea |
 | APK 1.0.0 (`com.infinitetree.hilvana`, 58 KB, solo el permiso de vibrar, compartir nativo y el botón atrás que pide confirmar); se firma en la CI con secretos | ✅ |
 | Una segunda edición con otra firma | 💡 Cuando el autor la apruebe |
 | CI: comprobación rápida en cada push y publicación de la APK con cada etiqueta | ✅ (escrita) |
