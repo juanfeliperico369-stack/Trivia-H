@@ -22,8 +22,8 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 | 10 idiomas | ✅ Falta que los revisen personas nativas |
 | Gratis, un anuncio por nivel, 3 USD por todo, donación | ✅ en el juego. El cobro real espera tus cuentas |
 | Página y programas de Windows, Mac y Linux | ✅ La página oficial tiene la 2.2.0, con las descargas |
-| APK | ✅ de prueba. La definitiva se firma con tu llave |
-| Google Play: paquete AAB, ficha en 10 idiomas, capturas y política de privacidad | ✅ El AAB se firma con tu llave |
+| APK definitiva 2.2.0 | ✅ Firmada con tu llave nueva (26‑dic). Para instalarla hay que quitar la 1.0.0 |
+| Google Play: paquete AAB, ficha en 10 idiomas, capturas y política de privacidad | ✅ El AAB está firmado |
 | Anuncios y cobro reales; app de iPhone | ⏳ Necesitan tus cuentas |
 | Steam | 🔄 El programa ya abre en su propia ventana, pero usa el Edge o Chrome del equipo. Falta decidir si se le mete uno propio (pesaría unos 100 MB más) |
 
@@ -45,7 +45,7 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 |---|---|---|
 | 1 | Probar la APK, leer la historia y mirar los diseños | Decirme qué cambiar |
 | 2 | Confirmar el nombre y la edad mínima | Sin nombre no hay marca ni ficha |
-| 3 | Crear la etiqueta `v2.2.0` (el PR #5 ya está unido) y confirmar que los secretos de firma estén en GitHub | La APK y el AAB definitivos salen firmados solos |
+| 3 | Guardar la llave nueva y ponerla en los secretos de GitHub | Las próximas versiones salen firmadas solas con cada etiqueta |
 | 4 | Enlace para donar y grupo de la comunidad | Se ponen en `juego/config.js` |
 | 5 | Cuentas de Google Play y AdMob | Conectar anuncios y compras |
 

@@ -16,7 +16,7 @@ atrás a pulir cuando haga falta.
 | 10 idiomas, 710 textos cada uno (`node tools/textos.js`) | ✅ ⏳ 👤 Revisión de personas nativas |
 | Optimizar | ✅ Con el procesador 6 veces más lento abre en 0,5 s y va a 60 cuadros |
 | Programas de Windows, Mac y Linux, y la edición de pago | ✅ armados. ⏳ 👤 Probarlos en un Windows y un Mac de verdad |
-| APK 2.2.0 de prueba | ✅ ⏳ 👤 Probarla en celulares; la definitiva sale con la etiqueta `v2.2.0` |
+| APK y AAB 2.2.0 firmados con la llave nueva | ✅ ⏳ 👤 Probar la APK en celulares |
 | Negocio, lanzamiento, comunidad, historia y diseños | ✅ |
 | AAB para Google Play (`tools/aab.sh`), ficha en 10 idiomas, capturas (`tools/capturas.js`) y política de privacidad | ✅ |
 | App de iPhone | ⏳ Necesita la cuenta de Apple y un Mac |

@@ -7,7 +7,7 @@
 > **Publicar en `gh-pages`** (cada vez con permiso del autor): `bash tools/escritorio.sh`, `node tools/build.js`, copia `dist/web/` encima sin borrar las `descargas/` viejas, y corre `node tools/descargas.js <gh-pages>/descargas`.
 > **APK:** `bash tools/apk.sh`, con `ANDROID_BT`, `ANDROID_JAR`, `HILVANA_KS` y `HILVANA_KS_PASS`; con `--prueba` usa una llave desechable y otro paquete, y se instala al lado de la publicada. La llave de verdad la tiene el titular.
 > **AAB de Google Play:** `bash tools/aab.sh`, con las mismas variables (`--prueba` lo arma sin firmar). La etiqueta `vX.Y.Z` arma y firma los dos. **Tiendas:** `docs/FICHA-TIENDAS.md` y `node tools/capturas.js <idioma>`.
-> Huella SHA‑256 del certificado: `3fe1e023d5d73e2d29383053eee41044567ee2079971c494b137298e4641d213`.
+> Huella SHA‑256 del certificado: `6ad3a4482a3f02cd1751ae302f00c2856b16db9e86679c037079f6bcac6f755f` (llave nueva desde el 26‑dic‑2026, pedida por el titular; la de la 1.0.0 ya no se usa).
 > Ninguna IA genera otra llave de publicación sin que el titular lo pida.
 > **Lo de abajo es el prompt original del 19‑dic.** Sirve para la idea y las reglas; en el estado y el código manda lo de arriba.
 > Cópialo entero en la sesión nueva (Claude, Codex, Gemini u otra IA) que se encargará de este juego.

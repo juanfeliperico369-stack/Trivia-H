@@ -46,7 +46,7 @@
 | Cuenta de desarrollador (25 USD, una vez) y verificación de identidad | 👤 |
 | Prueba cerrada: 12 personas inscritas durante 14 días seguidos, si la cuenta es personal | 👤 |
 | Cuenta de AdMob y de pagos, y crear los productos de la tabla de abajo | 👤 |
-| Paquete AAB (`bash tools/aab.sh`) | ✅ listo; se firma con la llave del titular |
+| Paquete AAB (`bash tools/aab.sh`) | ✅ listo y firmado |
 | Conectar anuncios y compras | 🤖 cuando existan las cuentas |
 | Ficha en 10 idiomas (`docs/FICHA-TIENDAS.md`), capturas (`node tools/capturas.js`) y política de privacidad | ✅ listas, 👤 sube |
 | Video corto | 🤖 cuando el autor diga |
