@@ -18,7 +18,15 @@ Al desplazar: 60 cuadros por segundo de mediana (mínimo 59,6). Peor cuadro: 17 
 El reporte del proyecto dice «abre en 0,5 s a 6×». Yo medí 0,74 s. No es la misma forma de medir.
 
 ## Memoria en 30 minutos
-MEMORIA
+Un robot jugó 30 minutos seguidos (1.155 pantallas), midiendo cada 5 minutos tras limpiar la memoria. Marca: Medido.
+
+| Minuto | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
+|---|---|---|---|---|---|---|---|
+| Memoria (MB) | 1,7 | 3,4 | 3,4 | 3,5 | 3,5 | 3,5 | 3,5 |
+| Elementos en pantalla | 867 | 461 | 489 | 489 | 182 | 182 | 182 |
+| Oyentes de eventos | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+
+La memoria sube al principio y se queda quieta. **No hay fuga** en este recorrido. No cubre partidas en grupo completas ni duelos terminados.
 
 ## Peso
 | Pieza | Bytes | Comprimido |
