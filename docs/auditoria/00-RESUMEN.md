@@ -13,6 +13,8 @@ No botarlo: cambiar el centro. **Lo bueno es el juego de grupo.** La campaña se
 4. **La APK que regalas en la página viene cerrada**, con pausas y sin poder comprar (H-005).
 5. **Cuesta entender y ver:** los tipos de carta no se escriben y «Texto grande» no funciona (H-008, H-009).
 
+Los graves los comprobé dos veces.
+
 ## Las 5 fortalezas reales
 1. «Con tu gente»: rápido de armar y con buenas ideas.
 2. Muy liviano y sin internet: abre en menos de 1 s aun frenado 6 veces.
@@ -57,6 +59,7 @@ Arreglar el reloj, las dos pestañas y la APK (un día de trabajo). Luego, **10 
 | `juego/` módulos | En parte | No leí a fondo `escenas.js`, `iconos.js` ni todo `estilo.css` |
 | Idiomas | Completo | Sin hablante nativo |
 | Letras, iconos, privacidad | En parte | Iconos solo a la vista |
+| Fuentes citadas en `NEGOCIO.md` y `LANZAMIENTO.md` | Sin revisar | No las abrí una por una |
 | `tools/` | En parte | No leí `fuentes.py`, `icono.js`, `iconos_escritorio.py`; no corrí `apk.sh` (falta el SDK de Android) |
 | `android/`, `escritorio/` | En parte | Leídos; no probados en equipos |
 | `.github/`, `LICENSE`, `SECURITY.md` | Completo | |
@@ -64,6 +67,8 @@ Arreglar el reloj, las dos pestañas y la APK (un día de trabajo). Luego, **10 
 | `.claude/`, `.agents/`, `CLAUDE.md` | En parte | Comparé carpetas; no leí cada skill |
 | Página oficial y `/descargas/` | En parte | La web no abre desde mi entorno; revisé la copia de `gh-pages` |
 | Historial de cambios | En parte | Bitácora y ramas; no cada commit |
+| Cada botón en los 4 canales; rotar, minimizar, llamada | En parte | Probé recorridos y «atrás», no botón por botón; llamada sin probar |
+| Actualizar desde una versión vieja | Sin revisar | Faltó instalar la anterior y actualizar |
 | Personas jugando, celulares, Windows, Mac | Sin revisar | No tengo acceso |
 
 Detalle: `01` primera impresión · `02` hallazgos · `03` rendimiento · `04` jugabilidad · `05` historia y arte · `06` idiomas · `07` negocio y simulación · `08` reflexión · `09` plan de arreglos.

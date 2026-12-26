@@ -20,7 +20,7 @@ En general están **mejor de lo que esperaba**. Ninguno se desborda en pantalla 
 ## Español
 | Texto | Problema | Propuesta | Gravedad |
 |---|---|---|---|
-| «cose dobles» (línea 138 de `es.js`) | No se entiende qué es «dobles» | «cose cartas que compartan dos hilos» | Media |
+| «cose dobles» (texto n.º 138 de `es.js`) | No se entiende qué es «dobles» | «cose cartas que compartan dos hilos» | Media |
 | «Sí suma, a medias suma poco, no resta.» | «no resta» se lee como «no quita nada» | «“Sí” suma, “A medias” suma poco, “No” resta.» | Media |
 
 ## Inglés
@@ -34,7 +34,7 @@ En general están **mejor de lo que esperaba**. Ninguno se desborda en pantalla 
 |---|---|---|---|
 | Encontrei e perdi ela | Muy oral | Encontrei-a e a perdi (o dejar el tono y unificar) | Baja |
 | {0} pontos de costura de {1} | Pesado | {0} pontos de {1} | Baja |
-| «pontos» para puntadas y para puntaje | Ambiguo | «pontadas» o «costuras» para puntada | Media |
+| «pontos» para puntadas y para puntaje | Ambiguo | «costuras» para puntada y «pontos» solo para puntaje | Media |
 
 ## Francés
 | Clave | Actual | Problema | Propuesta | Gravedad |

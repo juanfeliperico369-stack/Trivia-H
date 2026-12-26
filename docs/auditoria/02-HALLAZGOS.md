@@ -48,7 +48,7 @@ Qué haría yo: publicar en la página una APK de canal `web`; dejar `play` solo
 ### H-006 · Una pantalla de «pausa» propia después de cada nivel, sin anuncio que la pague
 Gravedad: Alta     Tipo: diseño
 Dónde: campaña, entre niveles (canal web y Play)      Marca: Visto + Opinión
-Qué pasa y a quién afecta: desde el nivel 2 sale una y otra vez «HILVANA es gratis». En la página no gana nada y corta el ritmo en el momento en que el jugador quiere seguir. Fue lo que más me cansó jugando.
+Qué pasa y a quién afecta: la primera vez que se pasa cada nivel sale «HILVANA es gratis». Es el hueco donde irá el anuncio de la tienda. En la página no gana nada y corta el ritmo en el momento en que el jugador quiere seguir. Fue lo que más me cansó jugando.
 Cómo repetirlo: jugar tres niveles seguidos.
 Qué haría yo: mostrarla solo al terminar un tomo.     Esfuerzo: 1 h
 
@@ -197,6 +197,20 @@ Gravedad: Baja     Tipo: diseño
 Dónde: Ajustes → Cargar copia      Marca: Medido
 Qué pasa: acepta carretes 999999. Es normal en un juego sin servidor; importa solo si algún día se venden objetos.
 Qué haría yo: nada por ahora.     Esfuerzo: 0 h
+
+## Lo que dice el proyecto y lo que hallé
+
+| Dice | Hallé |
+|---|---|
+| 100 niveles, 10 duelos, 3 finales, tomo 11 | Cierto (el robot los terminó) |
+| 710 textos en 10 idiomas | Cierto |
+| Un anuncio por nivel, máximo 100 | Cierto en el juego; no hay anuncios reales |
+| Un solo HTML, sin librerías ni internet | Cierto |
+| 100 objetos sin ventaja | Cierto; en web ya vienen abiertos |
+| «Listo para Google Play» (AAB) | **Falso hoy** (H-001) |
+| «APK… gratis y con todo abierto» | **Falso** (H-005) |
+| «Abre en 0,5 s a 6×» | Medí 0,74 s, con otra forma de medir |
+| «El juego está terminado» | Falta probarlo con personas y corregir los errores de arriba |
 
 ## Lo que revisé y salió bien
 

@@ -1,9 +1,10 @@
 # Negocio
 
 ## Lo que debes saber
-- **Como negocio digital, hoy no es un ingreso.** En mi simulación, sumando escenarios, pierde plata de caja en 97 de cada 100 casos. Contando tus horas, casi siempre.
+- **Como negocio digital, hoy no es un ingreso.** En mi simulación, gastando como supongo, pierde plata de caja en 97 de cada 100 casos. Contando tus horas, casi siempre.
 - **La causa principal es gastar antes de saber si la gente vuelve** (marca, publicidad, caja).
 - Gastando casi nada, el caso «realista» queda en unos **390 USD en 3 años** (1,3 millones de pesos).
+- **Ojo:** ese número depende sobre todo de una licencia escolar y de vender en computador. La licencia hoy no existe.
 
 ## Cómo repetirlo
 `node docs/auditoria/simulacion.js` · 36 meses, 5.000 corridas, semilla fija. TRM 3.386,60 ([26-dic-2026](https://www.teleantioquia.co/noticias/dolar-hoy-en-colombia-trm-del-26-de-diciembre-636003)).
