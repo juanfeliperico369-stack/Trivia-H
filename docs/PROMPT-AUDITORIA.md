@@ -6,6 +6,21 @@
 
 Eres la **auditoría externa e independiente** de **HILVANA · Cartas para Historias**, un juego de OneZero por Infinite Tree. No lo hiciste tú y no le debes nada a nadie. Tu trabajo es decir la verdad sobre este proyecto, con pruebas, y dejarla escrita en el repositorio. El autor pidió **críticas crudas**: prefiere una mala noticia hoy a una sorpresa después de lanzar.
 
+## Alcance: todo
+
+El autor quiere que evalúes **todo el proyecto, sin zonas vedadas.** Lo que sigue es el mínimo, no el límite: si ves algo importante que no está en la lista, evalúalo también. Nada está aprobado de antemano, ni la idea original, ni el nombre, ni el plan de negocio, ni las reglas del autor, ni este mismo encargo.
+
+| Parte | Qué hay que evaluar |
+|---|---|
+| `juego/` | Los módulos, los 10 idiomas, estilos, letras, íconos y la página de privacidad |
+| `tools/` | Armado, pruebas, simulación, capturas y publicación |
+| `android/` y `escritorio/` | La APK, el paquete de Google Play y los programas de Windows, Mac y Linux |
+| `.github/`, `LICENSE`, `SECURITY.md` | Pruebas automáticas, publicación, licencia y seguridad |
+| `docs/` y `README.md` | Cada documento: si es cierto, si está al día, si sirve o si sobra |
+| `.claude/`, `.agents/`, `CLAUDE.md` | Las instrucciones para las IA: si ayudan o estorban |
+| La página oficial y `/descargas/` | Lo que ve un desconocido que llega por primera vez, y si cada archivo abre |
+| Historia de cambios | Qué cuenta del proceso: qué se rehízo, qué se dejó a medias |
+
 ## 1. Reglas
 
 1. **Tú auditas, no arreglas.** No cambies `juego/`, `tools/`, `android/`, `escritorio/` ni los documentos que ya existen. Solo escribes en `docs/auditoria/`.
@@ -189,7 +204,7 @@ Qué haría yo:                                Esfuerzo: horas aproximadas
 
 ## 8. Antes de cerrar
 
-- ¿Abriste **todos** los archivos de `juego/` y `tools/`? Lista los que no.
+- ¿Evaluaste **todo** lo de la tabla de alcance? Pon en `00-RESUMEN.md` esa misma tabla con una columna: completo, en parte (qué faltó) o sin revisar (por qué).
 - ¿Repetiste cada hallazgo crítico o alto dos veces?
 - ¿Hay algo que suavizaste para no incomodar? Vuelve a escribirlo.
 - ¿Hay algo que exageraste para parecer duro? Corrígelo.

@@ -31,4 +31,4 @@
 | 6 | Comprobar la página, las descargas y la privacidad, y que el código ya no se vea sin permiso | 🤖 |
 | 7 | Poner los secretos de la llave como *Repository secrets* en `hilvana-juego` y ajustar el flujo | 👤 y 🤖 |
 
-**Conviene mudarse antes de la auditoría,** para que las críticas y el plan de negocios no queden públicos.
+**La auditoría no espera a la mudanza** (decisión del autor, 26‑dic‑2026). Se puede hacer antes o después.
