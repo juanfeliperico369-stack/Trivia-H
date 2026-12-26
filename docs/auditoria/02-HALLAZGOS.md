@@ -69,7 +69,7 @@ Qué haría yo: icono propio por tipo con su palabra; una pantalla corta que pre
 ### H-009 · «Texto grande» casi no agranda nada
 Gravedad: Alta     Tipo: error
 Dónde: Ajustes → Texto grande; `juego/estilo.css` (tamaños en `rem`)      Marca: Medido
-Qué pasa y a quién afecta: textos que crecen al activarlo: nivel 0 de 21, colección 0 de 45, mapa 1 de 57, inicio 2 de 17. La opción promete algo que no hace, justo a quien más lo necesita.
+Qué pasa y a quién afecta: textos que crecen al activarlo: nivel 0 de 17 (y 0 de 21 en otro), colección 0 de 45, mapa 1 de 57, inicio 2 de 17. La opción promete algo que no hace, justo a quien más lo necesita.
 Cómo repetirlo: activar, entrar a un nivel y comparar.
 Qué haría yo: subir `font-size` de `:root` (no del `body`) y revisar desbordes.     Esfuerzo: 3–5 h
 
