@@ -1,7 +1,7 @@
 # Relevo y prompt de HILVANA (nombre provisional) · Cartas para Historias
 
 > **Estado (25‑dic‑2026): versión 2.2.0, completa,** unida a `main` (PR #5). La página oficial ya tiene la 2.2.0; `main` está al día. Detalle: `docs/REPORTE-ESTADO.md`.
-> **Lo que sigue, en orden:** 1) lo que el autor corrija después de probarla; 2) crear la etiqueta `v2.2.0` (👤: la sesión de la IA no tiene permiso para crear etiquetas); 3) anuncios, compras y app de iPhone cuando existan las cuentas; 4) decidir si el programa de Steam lleva navegador propio.
+> **Lo que sigue, en orden:** 1) la mudanza a un repositorio privado (`docs/MUDANZA.md`); 2) la auditoría de otra IA (`docs/PROMPT-AUDITORIA.md`) y corregir lo que halle; 3) lo que el autor corrija después de probar la APK firmada; 4) la llave nueva en los secretos de GitHub (👤) y, si se quiere, la etiqueta; 5) anuncios, compras y app de iPhone cuando existan las cuentas; 6) decidir si el programa de Steam lleva navegador propio.
 > **Arte (2.2.0):** todo sale de `juego/escenas.js`: `mano()` tuerce el trazo, `retazo()` hace la tela de los lugares y `tinta()` los personajes y objetos. Las reglas para no caer en lo genérico están en `docs/DISENO.md`. El ícono sale de `tools/icono.js`.
 > **Mapa del código:** la skill `hilvana-desarrollo`. **Comprobar:** `node tools/textos.js`, `node tools/semillas.js` y `node tools/bot.js campana|gente|idiomas` (se pueden correr a la vez).
 > **Publicar en `gh-pages`** (cada vez con permiso del autor): `bash tools/escritorio.sh`, `node tools/build.js`, copia `dist/web/` encima sin borrar las `descargas/` viejas, y corre `node tools/descargas.js <gh-pages>/descargas`.

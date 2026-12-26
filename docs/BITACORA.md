@@ -24,3 +24,4 @@
 - 2026-12-25 · **PR #5 unido a `main`** (`e72b30d`), por pedido del autor. La etiqueta `v2.2.0` la crea el titular: GitHub le devolvió 403 a la sesión. El flujo de la APK ahora funciona también si la etiqueta se crea desde la página de versiones de GitHub. 🔄
 - 2026-12-26 · **Llave de publicación nueva,** a pedido del titular porque no aparecía la anterior (huella `6ad3a448…ac6f755f`). APK y AAB 2.2.0 firmados y validados. Arreglado `tools/aab.sh`, que se detenía al firmar de verdad (antes solo se había probado con `--prueba`). La 1.0.0 no se actualiza encima: hay que desinstalarla. ✅
 - 2026-12-26 · **APK 2.2.0 firmada, publicada en las descargas** (`gh-pages` `92b82f6`), con permiso del autor; PR #7 unido a `main`. ⏳ 👤 Poner la llave nueva en los secretos de GitHub y probar en celulares.
+- 2026-12-26 · **Prompt de auditoría externa** y **plan de mudanza** a un repositorio privado. Corregida la licencia, que aún nombraba solo a Nexus Caos y enlazaba su página. ✅
