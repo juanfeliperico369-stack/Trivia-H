@@ -9,7 +9,7 @@ BT=${ANDROID_BT:?Falta ANDROID_BT}; JAR=${ANDROID_JAR:?Falta ANDROID_JAR}; PRUEB
 VERSION=$(sed -n "s/.*VERSION = '\([0-9.]*\)'.*/\1/p" "$R/juego/nucleo.js" | head -1)
 IFS=. read -r MA MI PA <<< "$VERSION"; CODE=$((MA * 10000 + MI * 100 + PA))
 B=$R/dist/aab-build; rm -rf "$B"; mkdir -p "$B/classes" "$B/dex" "$B/assets" "$B/res" "$B/base"
-SAL=$R/dist/HILVANA-$VERSION$([ -n "$PRUEBA" ] && echo -sin-firmar).aab; rm -f "$SAL"
+SAL=$R/dist/HILVANA-$VERSION$([ -z "$PRUEBA" ] || echo -sin-firmar).aab; rm -f "$SAL"
 node "$R/tools/build.js" --canal=play --salida="$B/assets/index.html" >/dev/null; node "$R/tools/build.js" >/dev/null
 cp -r "$R/android/res/." "$B/res/"
 for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do mkdir -p "$B/res/mipmap-${d%%:*}"; cp "$R/android/iconos/ic_launcher-${d##*:}.png" "$B/res/mipmap-${d%%:*}/ic_launcher.png"; done
