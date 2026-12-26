@@ -56,19 +56,20 @@ Arreglar el reloj, las dos pestañas y la APK (un día de trabajo). Luego, **10 
 ## Alcance
 | Qué | Estado | Qué faltó |
 |---|---|---|
-| `juego/` módulos | En parte | No leí a fondo `escenas.js`, `iconos.js` ni todo `estilo.css` |
+| `juego/` módulos | Completo | Las líneas muy largas de `escenas.js` y `estilo.css` las leí recortadas |
 | Idiomas | Completo | Sin hablante nativo |
+| Girar y minimizar; llamada | En parte | Girar en un duelo conserva la partida; llamada sin probar |
 | Letras, iconos, privacidad | En parte | Iconos solo a la vista |
-| Fuentes citadas en `NEGOCIO.md` y `LANZAMIENTO.md` | Sin revisar | No las abrí una por una |
-| `tools/` | En parte | No leí `fuentes.py`, `icono.js`, `iconos_escritorio.py`; no corrí `apk.sh` (falta el SDK de Android) |
+| Fuentes citadas en `NEGOCIO.md` y `LANZAMIENTO.md` | En parte | 3 no abrieron (calendario de Google y 2 de Epic) |
+| `tools/` | En parte | No corrí `apk.sh` (falta el SDK de Android) |
 | `android/`, `escritorio/` | En parte | Leídos; no probados en equipos |
 | `.github/`, `LICENSE`, `SECURITY.md` | Completo | |
-| `docs/`, `README.md` | En parte | `docs/versiones/` no revisado; ver H-019 |
+| `docs/`, `README.md` | Completo | Ver H-019 y H-030 |
 | `.claude/`, `.agents/`, `CLAUDE.md` | En parte | Comparé carpetas; no leí cada skill |
 | Página oficial y `/descargas/` | En parte | La web no abre desde mi entorno; revisé la copia de `gh-pages` |
 | Historial de cambios | En parte | Bitácora y ramas; no cada commit |
-| Cada botón en los 4 canales; rotar, minimizar, llamada | En parte | Probé recorridos y «atrás», no botón por botón; llamada sin probar |
-| Actualizar desde una versión vieja | Sin revisar | Faltó instalar la anterior y actualizar |
+| Botones en los 4 canales | Completo (automático) | 18–20 pantallas por canal, sin errores. Duelos y grupo los recorrí aparte |
+| Actualizar desde 1.0, 1.2, 2.0 y 2.1 | Completo | En navegador; la APK, sin probar |
 | Personas jugando, celulares, Windows, Mac | Sin revisar | No tengo acceso |
 
 Detalle: `01` primera impresión · `02` hallazgos · `03` rendimiento · `04` jugabilidad · `05` historia y arte · `06` idiomas · `07` negocio y simulación · `08` reflexión · `09` plan de arreglos.

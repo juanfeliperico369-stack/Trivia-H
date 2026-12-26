@@ -80,6 +80,13 @@ Qué pasa y a quién afecta: el autor puede gastar plata con cifras optimistas. 
 Cómo repetirlo: leer las líneas 12-33 del simulador.
 Qué haría yo: usar `docs/auditoria/simulacion.js` como punto de partida y reemplazar supuestos con datos reales.     Esfuerzo: 2 h
 
+### H-030 · Las cifras de «cuánta gente compra» del plan no tienen respaldo actual
+Gravedad: Alta     Tipo: documento
+Dónde: `docs/NEGOCIO.md`, «Qué supone» y «Fuentes»      Marca: Visto (abrí las dos fuentes el 26-dic-2026)
+Qué pasa y a quién afecta: el plan dice que las guías hablan de 1,5 % a 5 % de compradores. La fuente de [Game Developer](https://gamedeveloper.com/business/just-1-9-percent-of-mobile-players-make-a-purchase-says-new-report) da 1,9 % con datos de **febrero de 2016**. El enlace de MAF hoy redirige a [una página de Mistplay](https://business.mistplay.com/resources/app-conversion-rates) sobre cuántos **instalan** desde la tienda, no cuántos compran. El autor puede creer que su compra de 3 USD tiene un respaldo que no tiene.
+Cómo repetirlo: abrir los dos enlaces.
+Qué haría yo: quitar el rango o poner una fuente reciente sobre compra única en juegos pequeños; mientras tanto, suponer 0,15–1 %.     Esfuerzo: 1–2 h
+
 ## Media
 
 ### H-011 · La rama que GitHub muestra por defecto es la versión 1.0.0
@@ -220,4 +227,7 @@ Qué haría yo: nada por ahora.     Esfuerzo: 0 h
 - Los 16 archivos de descarga cuadran con `SHA256SUMS`; la firma de la APK es la que dice `SECURITY.md` (Medido).
 - Solo pide permiso de vibrar; política de contenido estricta (Visto).
 
-**Sin comprobar:** actualizar desde una versión instalada anterior; APK en un celular; programas en Windows y Mac; llamada entrante; lector de pantalla real.
+- Actualizar en el navegador desde 1.0.0, 1.2.0, 2.0.0 y 2.1.0 llega a 2.2.0; las estrellas (2.x) y los nombres del grupo (1.x) se conservan (Medido). Desde 1.x hace falta recargar dos veces.
+- Pulsé cada botón en los canales web, play, ios y pago: sin errores (Medido).
+
+**Sin comprobar:** APK en un celular; programas en Windows y Mac; llamada entrante; lector de pantalla real.

@@ -58,6 +58,24 @@ La compra, el pago por anuncio y la retención pesan menos en este modelo porque
 
 La mayor diferencia son las instalaciones. Un juego sin público ni publicidad no suele llegar a 900–2.800 al mes (Opinión).
 
+### Fuentes de `NEGOCIO.md` y `LANZAMIENTO.md`
+Abiertas el 26-dic-2026.
+
+| Fuente | ¿Dice lo que el proyecto dice? |
+|---|---|
+| [Game World Observer](https://gameworldobserver.com/2026/09/01/the-median-revenue-of-games-on-steam-has-been-declining-for-12-consecutive-years) | Sí: mediana de unos 1.728 USD para juegos de 2026; en rompecabezas, cerca de 1.000 o menos |
+| [Games-Stats](https://games-stats.com/blog/Steam_in_Q12026/) | Sí es más bajo: unos 290 USD (estimación propia del sitio) |
+| [Playio](https://blog.playio.co/mobile-game-ecpm-benchmarks-2026) | Da cifras de 2024. En América Latina, anuncio de pantalla completa 1,3–2,2 USD |
+| [RevenueFlex](https://revenueflex.com/blog/app-ad-revenue-benchmarks-2026) | No da cifras por región para este tipo de anuncio |
+| [Game Developer](https://gamedeveloper.com/business/just-1-9-percent-of-mobile-players-make-a-purchase-says-new-report) | Dato de 2016 (H-030) |
+| [MAF](https://maf.ad/en/blog/mobile-game-conversion-rates/) | Redirige a una página que habla de instalaciones, no de compras (H-030) |
+| [Google: anuncios que interrumpen](https://support.google.com/googleplay/android-developer/answer/12271244) | Sí: no al empezar un nivel; sí en pausas naturales |
+| [AdMob](https://support.google.com/admob/answer/6201350) | Sí recomienda entre niveles, y no después de cada toque |
+| [Amazon](https://developer.amazon.com/apps-and-games/blogs/2025/02/upcoming-changes-to-amazon-appstore-for-android-devices-and-coins-program) | Sí: cerró para celulares Android el 20-ago-2025 |
+| [Verificación de desarrolladores](https://developer.android.com/developer-verification/guides) | Sí: 30-sep-2026 en cuatro países; 2027 en adelante el resto |
+| [Prueba cerrada](https://support.google.com/googleplay/android-developer/answer/14151465) | Sí: 12 personas, 14 días, cuentas personales nuevas |
+| Calendario de Google y dos páginas de Epic | **No abrieron.** Sin comprobar |
+
 ## Reglas y tiendas
 | Tema | Qué pide | Fuente (consultada 26-dic-2026) |
 |---|---|---|

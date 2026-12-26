@@ -38,6 +38,8 @@ Variados y aptos para casi todos. Hay muchos «un concurso de…» y «un día�
 - Lugares en miniatura se vuelven manchas.
 - El logo de siete colores compite con la abuela y la tapa (H-027).
 
+- Conviven dos estilos: los personajes de tela y unos íconos de línea (`iconos.js`) que aún salen en la cadena del modo en grupo (Visto, `mesa.js`, `nodo`).
+
 **Qué haría:** dos o tres poses por personaje principal y una expresión para ganar y otra para perder. Vale más que más objetos.
 
 **Contraste y tipografía:** títulos muy legibles. El texto de carta (~13 px) es pequeño (H-009).
