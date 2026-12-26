@@ -72,4 +72,4 @@ Arreglar el reloj, las dos pestañas y la APK (un día de trabajo). Luego, **10 
 | Actualizar desde 1.0, 1.2, 2.0 y 2.1 | Completo | En navegador; la APK, sin probar |
 | Personas jugando, celulares, Windows, Mac | Sin revisar | No tengo acceso |
 
-Detalle: `01` primera impresión · `02` hallazgos · `03` rendimiento · `04` jugabilidad · `05` historia y arte · `06` idiomas · `07` negocio y simulación · `08` reflexión · `09` plan de arreglos.
+Detalle: `01` primera impresión · `02` hallazgos · `03` rendimiento · `04` jugabilidad · `05` historia y arte · `06` idiomas · `07` negocio y simulación · `08` reflexión · `09` plan de arreglos · `10` investigación de mercado (nueva: propone cobrar en el modo grupo).
