@@ -74,7 +74,8 @@ Abiertas el 26-dic-2026.
 | [Amazon](https://developer.amazon.com/apps-and-games/blogs/2025/02/upcoming-changes-to-amazon-appstore-for-android-devices-and-coins-program) | Sí: cerró para celulares Android el 20-ago-2025 |
 | [Verificación de desarrolladores](https://developer.android.com/developer-verification/guides) | Sí: 30-sep-2026 en cuatro países; 2027 en adelante el resto |
 | [Prueba cerrada](https://support.google.com/googleplay/android-developer/answer/14151465) | Sí: 12 personas, 14 días, cuentas personales nuevas |
-| Calendario de Google y dos páginas de Epic | **No abrieron.** Sin comprobar |
+| Calendario de Google | La página no abrió; el [blog de Android](https://developer.android.com/blog/posts/android-developer-verification-building-a-safer-ecosystem-together) confirma las fechas |
+| Epic (dos enlaces) | Los enlaces no abrieron; otras páginas de Epic confirman [0 % hasta 1 millón](https://store.epicgames.com/about) y [100 USD por juego, recuperables](https://store.epicgames.com/en-US/publish) |
 
 ## Reglas y tiendas
 | Tema | Qué pide | Fuente (consultada 26-dic-2026) |

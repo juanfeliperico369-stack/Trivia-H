@@ -175,6 +175,13 @@ Dónde: `tools/bot.js`, `tools/textos.js`, `.github/workflows/pruebas.yml`      
 Qué pasa y a quién afecta: el robot usa el solucionador (no juega como persona), corre sin relojes, no abre avisos, no prueba guardado dañado, horizontal ni texto grande. La revisión en GitHub ni siquiera lo corre. `textos.js` solo cuenta líneas y marcas `{n}`. Por eso H-003, H-009 y H-013 pasaron en verde.
 Qué haría yo: sumar 4 pruebas: aviso con reloj, dos pestañas, texto grande, horizontal; correr el robot en los PR.     Esfuerzo: 6 h
 
+### H-031 · El lector de pantalla no se entera de lo que pasó al coser
+Gravedad: Media     Tipo: error
+Dónde: pantalla de nivel      Marca: Medido (región anunciada vacía antes y después de coser); con un lector real: Sin comprobar
+Qué pasa y a quién afecta: quien no ve toca una carta y no oye si pegó, cuántos puntos sumó ni si cumplió la meta.
+Cómo repetirlo: activar un lector de pantalla y coser una carta.
+Qué haría yo: escribir una frase corta en la región `aria-live` que ya existe.     Esfuerzo: 2 h
+
 ## Baja
 
 ### H-025 · El nombre «Hilvana» ya lo usan varios negocios
@@ -229,5 +236,10 @@ Qué haría yo: nada por ahora.     Esfuerzo: 0 h
 
 - Actualizar en el navegador desde 1.0.0, 1.2.0, 2.0.0 y 2.1.0 llega a 2.2.0; las estrellas (2.x) y los nombres del grupo (1.x) se conservan (Medido). Desde 1.x hace falta recargar dos veces.
 - Pulsé cada botón en los canales web, play, ios y pago: sin errores (Medido).
+
+- Al ocultar la pantalla en un duelo (como en una llamada) el reloj se detiene 20 s y sigue al volver (Medido, simulado en navegador).
+- Lector de pantalla, lo básico: todos los controles de 7 pantallas tienen nombre; el aviso es un diálogo y recibe el foco (Medido).
+- Historial completo (73 commits, todas las ramas): no hallé archivos de llaves ni patrones de claves conocidas (Medido; búsqueda por patrones, no lo garantiza todo).
+- Sin enlaces internos rotos en los `.md` (Medido).
 
 **Sin comprobar:** APK en un celular; programas en Windows y Mac; llamada entrante; lector de pantalla real.

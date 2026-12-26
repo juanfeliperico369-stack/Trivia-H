@@ -47,7 +47,7 @@ Arreglar el reloj, las dos pestañas y la APK (un día de trabajo). Luego, **10 
 | Japonés | 7 | Natural |
 | Chino | 7 | Puntuación |
 | Hindi | 6 | Dos palabras mal elegidas |
-| Accesibilidad | 3 | Texto grande y foco fallan; el tipo depende del color |
+| Accesibilidad | 4 | Controles con nombre; fallan texto grande, foco y el anuncio de jugadas |
 | Seguridad | 8 | No hallé huecos; revisión limitada |
 | Documentos | 5 | Claros, pero viejos y repetidos |
 | Potencial comercial | 3 | Sin público ni cobro; pierde plata en la mayoría de casos |
@@ -58,16 +58,16 @@ Arreglar el reloj, las dos pestañas y la APK (un día de trabajo). Luego, **10 
 |---|---|---|
 | `juego/` módulos | Completo | Las líneas muy largas de `escenas.js` y `estilo.css` las leí recortadas |
 | Idiomas | Completo | Sin hablante nativo |
-| Girar y minimizar; llamada | En parte | Girar en un duelo conserva la partida; llamada sin probar |
+| Girar, minimizar, llamada | Completo en navegador | Sin celular real |
 | Letras, iconos, privacidad | En parte | Iconos solo a la vista |
-| Fuentes citadas en `NEGOCIO.md` y `LANZAMIENTO.md` | En parte | 3 no abrieron (calendario de Google y 2 de Epic) |
+| Fuentes citadas en `NEGOCIO.md` y `LANZAMIENTO.md` | En parte | 3 enlaces no abrieron; su contenido lo confirmé en otras páginas oficiales |
 | `tools/` | En parte | No corrí `apk.sh` (falta el SDK de Android) |
 | `android/`, `escritorio/` | En parte | Leídos; no probados en equipos |
 | `.github/`, `LICENSE`, `SECURITY.md` | Completo | |
 | `docs/`, `README.md` | Completo | Ver H-019 y H-030 |
-| `.claude/`, `.agents/`, `CLAUDE.md` | En parte | Comparé carpetas; no leí cada skill |
+| `.claude/`, `.agents/`, `CLAUDE.md` | En parte | Leí la skill propia; las ajenas solo comparadas (H-020) |
 | Página oficial y `/descargas/` | En parte | La web no abre desde mi entorno; revisé la copia de `gh-pages` |
-| Historial de cambios | En parte | Bitácora y ramas; no cada commit |
+| Historial de cambios | En parte | 73 commits: fechas, mensajes y búsqueda de llaves; no cada diferencia |
 | Botones en los 4 canales | Completo (automático) | 18–20 pantallas por canal, sin errores. Duelos y grupo los recorrí aparte |
 | Actualizar desde 1.0, 1.2, 2.0 y 2.1 | Completo | En navegador; la APK, sin probar |
 | Personas jugando, celulares, Windows, Mac | Sin revisar | No tengo acceso |
