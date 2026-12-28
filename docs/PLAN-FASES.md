@@ -21,7 +21,7 @@ atrás a pulir cuando haga falta.
 | AAB para Google Play (`tools/aab.sh`), ficha en 10 idiomas, capturas (`tools/capturas.js`) y política de privacidad | ✅ |
 | App de iPhone | ⏳ Necesita la cuenta de Apple y un Mac |
 | Programa de computador en su propia ventana | ✅ Usa el Edge o Chrome del equipo. 💡 Meterle un navegador propio para Steam: unos 100 MB más |
-| **2.2.1:** créditos «Creado por OneZero», dos nombres cambiados, 12 cartas y 12 propósitos propios «Del barrio» y seis puntadas secretas | ✅ ⏳ 👤 Permiso para unirla a `main` y publicarla |
+| **2.2.1:** créditos «Creado por OneZero», dos nombres cambiados, 12 cartas y 12 propósitos propios «Del barrio» y seis puntadas secretas | ✅ Publicada en la página y unida a `main` el 28‑dic, con permiso del autor |
 | **2.2.0:** que no parezca hecho por IA: tela y tinta, tipografías nuevas, personajes detallados, 17 objetos redibujados, nombre e ícono | ✅ Publicada en la página el 25‑dic, con permiso del autor |
 | **Auditoría externa** por otra IA: el prompt está en `docs/PROMPT-AUDITORIA.md` y sus notas irán en `docs/auditoria/` | ⏳ 👤 Dárselo a la otra IA |
 | **Repositorio privado,** con la página pública en la misma dirección: `docs/MUDANZA.md` | ⏳ 👤 Empieza el titular |

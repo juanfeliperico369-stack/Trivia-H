@@ -1,6 +1,6 @@
 # Relevo y prompt de HILVANA (nombre provisional) · Cartas para Historias
 
-> **Estado (28‑dic‑2026): versión 2.2.1, completa y firmada,** en la rama `claude/confident-turing-nh28px`. ⏳ Unirla a `main` y publicarla espera el permiso del autor; la página oficial y `main` tienen la 2.2.0.
+> **Estado (28‑dic‑2026): versión 2.2.1, completa y firmada,** publicada en la página oficial con su APK y unida a `main` (28‑dic), con permiso del autor.
 > **Lo nuevo (2.2.1):** el mazo «Del barrio» (cartas 50 a 61 y propósitos 100 a 111 de `contenido.js`, solo en «Con tu gente») y seis puntadas secretas (`juego/secretos.js`). La campaña usa solo las cartas 0 a 49: no cambies su orden. Detalle: `docs/REPORTE-ESTADO.md`.
 > **Lo que sigue, en orden:** 1) la auditoría de otra IA (`docs/PROMPT-AUDITORIA.md`), que evalúa todo, y corregir lo que halle; 2) la mudanza a un repositorio privado (`docs/MUDANZA.md`), antes o después; 3) lo que el autor corrija después de probar la APK firmada; 4) la llave nueva en los secretos de GitHub (👤) y, si se quiere, la etiqueta; 5) anuncios, compras y app de iPhone cuando existan las cuentas; 6) decidir si el programa de Steam lleva navegador propio.
 > **Arte (2.2.0):** todo sale de `juego/escenas.js`: `mano()` tuerce el trazo, `retazo()` hace la tela de los lugares y `tinta()` los personajes y objetos. Las reglas para no caer en lo genérico están en `docs/DISENO.md`. El ícono sale de `tools/icono.js`.
