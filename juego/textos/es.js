@@ -37,7 +37,7 @@ Casa en la montaña
 Tren nocturno
 Isla desierta
 Castillo en ruinas
-Tienda de barrio
+Miscelánea de la esquina
 Volcán dormido
 Colegio abandonado
 Nave espacial
@@ -49,6 +49,18 @@ Bus intermunicipal
 Estadio vacío
 Biblioteca secreta
 Azotea de la ciudad
+Silletero con afán
+Señora del tinto
+Taxista filósofo
+Vecino del parlante
+Paraguas prestado
+Olla del sancocho
+Ruana remendada
+Cometa rebelde
+Cabina del cable
+Mirador con neblina
+Patio de las velitas
+Escalera de mil pasos
 La Polilla
 Misterio
 Risa
@@ -65,6 +77,29 @@ Lugar
 Volver
 Texto copiado
 No se pudo copiar
+La carta que faltaba
+Siete puntadas sobre el nombre del juego.
+La Polilla entró al mazo de «Con tu gente».
+Cosquillas
+Tu retrato de la portada no aguanta cinco toques.
+Más vale hilo en mano que ciento volando.
+Medianoche
+Hay historias que solo abren a las doce.
+A esta hora las historias se cuentan solas.
+Fecha bordada
+Vuelve una noche de velitas, de brujas o de inocentes.
+Hoy el pueblo de Retazo está de fiesta.
+Invitada de honor
+Invita a la Polilla a jugar con tu gente.
+La Polilla no cuenta historias: se las come.
+La respuesta
+Cose cuarenta y dos cartas en el Hilo infinito.
+Cuarenta y dos. Ahora falta la pregunta.
+Noche de velitas: prende una historia.
+Noche de brujas: que tenga lógica y que asuste.
+Día de inocentes: una de estas historias es mentira.
+Puntada secreta: {0}
+Puntadas secretas
 Inventa rápido. Que tenga lógica.
 Campaña
 Nivel {0} · {1}
@@ -151,7 +186,7 @@ Donar
 Invitar a alguien
 Inventa historias con cartas. Es gratis y no pide internet:
 Fin
-Una idea original de OneZero. Hecho por Infinite Tree.
+Creado por OneZero. Hecho por Infinite Tree.
 Gracias por terminar lo que empezaste.
 Cinco noches después del final, con la voz del final que elegiste. Aquí no hay anuncios.
 Leer el cuento completo
@@ -248,6 +283,9 @@ De qué trata la historia
 Tiempo por turno
 Gana quien llegue a
 Cartas especiales
+Mazo extra
+Del barrio
+12 cartas y 12 propósitos con sabor a barrio de montaña.
 Jugadores
 Quitar
 Agregar jugador
@@ -323,7 +361,6 @@ Musgo
 Lila
 Coral
 Menta
-Medianoche
 Hueso
 Rosa chicle
 Plata
@@ -623,7 +660,7 @@ Un robo perfecto que salió mal
 Una receta de cocina muy extraña
 Un día normal que se volvió épico
 Una venganza muy educada
-Un viaje en el tiempo
+Un día que se repite
 Un juicio en un tribunal
 Una fábula con moraleja
 Una entrevista de trabajo
@@ -708,4 +745,16 @@ Un mapa que dibuja el futuro
 Un concurso de mentiras
 Una despedida feliz
 La historia que nadie se atrevía a contar
-Un héroe que llega tarde a todo`;
+Un héroe que llega tarde a todo
+Un sancocho que se salió de control
+La noche en que la Llorona perdió la voz
+Un aguacero que duró cuatro años
+Un sombrero que no era un sombrero
+El gigante resultó ser un molino
+Alguien amanece convertido en bicho
+Un hilo para salir del laberinto
+La vuelta al barrio en ochenta minutos
+Una casa que camina con patas de gallina
+Un zapato que solo le sirve a una persona
+La trasnochada número mil y uno
+Todos en la cuadra saben el final, menos la víctima`;

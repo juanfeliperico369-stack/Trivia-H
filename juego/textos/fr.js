@@ -37,7 +37,7 @@ Maison dans la montagne
 Train de nuit
 Île déserte
 Château en ruine
-Épicerie du quartier
+Bazar du coin
 Volcan endormi
 École abandonnée
 Vaisseau spatial
@@ -49,6 +49,18 @@ Autocar de campagne
 Stade vide
 Bibliothèque secrète
 Toit de la ville
+Porteur de fleurs pressé
+Dame au petit café
+Taxi philosophe
+Voisin à l'enceinte
+Parapluie prêté
+Marmite de quartier
+Poncho rapiécé
+Cerf-volant rebelle
+Cabine du téléphérique
+Belvédère brumeux
+Cour aux bougies
+Escalier aux mille marches
 La Mite
 Mystère
 Rire
@@ -65,6 +77,29 @@ Lieu
 Retour
 Texte copié
 Copie impossible
+La carte manquante
+Sept points sur le nom du jeu.
+La Mite a rejoint le paquet « Avec ta bande ».
+Chatouilles
+Ton portrait de la couverture ne supporte pas cinq touches.
+Un fil vaut mieux que deux tu l'auras.
+Minuit
+Certaines histoires n'ouvrent qu'à minuit.
+À cette heure, les histoires se racontent seules.
+Date brodée
+Reviens le 7 décembre, à Halloween ou le 28 décembre.
+Aujourd'hui, le village de Retazo est en fête.
+Invitée d'honneur
+Invite la Mite à jouer avec ta bande.
+La Mite ne raconte pas les histoires : elle les mange.
+La réponse
+Couds quarante-deux cartes dans le Fil infini.
+Quarante-deux. Il manque encore la question.
+Nuit des petites bougies : allume une histoire.
+Halloween : que ça se tienne et que ça fasse peur.
+Jour des farces : une de ces histoires est fausse.
+Point secret : {0}
+Points secrets
 Invente vite. Reste logique.
 Campagne
 Niveau {0} · {1}
@@ -151,7 +186,7 @@ Faire un don
 Inviter quelqu'un
 Invente des histoires avec des cartes. C'est gratuit et sans internet :
 Fin
-Une idée originale de OneZero. Fait par Infinite Tree.
+Créé par OneZero. Fait par Infinite Tree.
 Merci d'avoir fini ce que tu avais commencé.
 Cinq nuits après la fin, avec la voix de la fin que tu as choisie. Ici, pas de publicité.
 Lire le conte en entier
@@ -248,6 +283,9 @@ De quoi parle l'histoire
 Temps par tour
 Gagne qui arrive à
 Cartes spéciales
+Paquet en plus
+Du quartier
+12 cartes et 12 intentions au goût de quartier de montagne.
 Joueurs
 Enlever
 Ajouter un joueur
@@ -323,7 +361,6 @@ Mousse
 Lilas
 Corail
 Menthe
-Minuit
 Os
 Rose bonbon
 Argent
@@ -623,7 +660,7 @@ Un casse parfait qui a mal tourné
 Une recette de cuisine très étrange
 Un jour normal devenu épique
 Une vengeance très polie
-Un voyage dans le temps
+Un jour qui se répète
 Un procès au tribunal
 Une fable avec une morale
 Un entretien d'embauche
@@ -708,4 +745,16 @@ Une carte qui dessine l'avenir
 Un concours de mensonges
 Un adieu joyeux
 L'histoire que personne n'osait raconter
-Un héros en retard partout`;
+Un héros en retard partout
+Une soupe de quartier qui a dégénéré
+La nuit où la Llorona a perdu sa voix
+Une averse qui a duré quatre ans
+Un chapeau qui n'était pas un chapeau
+Le géant était en fait un moulin
+Quelqu'un se réveille changé en insecte
+Un fil pour sortir du labyrinthe
+Le tour du quartier en quatre-vingts minutes
+Une maison qui marche sur des pattes de poule
+Une chaussure qui ne va qu'à une personne
+La mille et unième nuit blanche
+Toute la rue connaît la fin, sauf la victime`;

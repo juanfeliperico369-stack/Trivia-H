@@ -37,7 +37,7 @@ Casa in montagna
 Treno notturno
 Isola deserta
 Castello in rovina
-Bottega di quartiere
+Emporio all'angolo
 Vulcano addormentato
 Scuola abbandonata
 Astronave
@@ -49,6 +49,18 @@ Corriera di paese
 Stadio vuoto
 Biblioteca segreta
 Tetto della città
+Portatore di fiori di fretta
+Signora del caffè
+Tassista filosofo
+Vicino con la cassa
+Ombrello in prestito
+Pentolone di zuppa
+Poncho rattoppato
+Aquilone ribelle
+Cabina della funivia
+Belvedere nella nebbia
+Cortile delle candele
+Scala dei mille gradini
 La Falena
 Mistero
 Risata
@@ -65,6 +77,29 @@ Luogo
 Indietro
 Testo copiato
 Impossibile copiare
+La carta mancante
+Sette punti sul nome del gioco.
+La Falena è entrata nel mazzo di «Con la tua gente».
+Solletico
+Il tuo ritratto in copertina non regge cinque tocchi.
+Meglio un filo oggi che un gomitolo domani.
+Mezzanotte
+Certe storie aprono solo a mezzanotte.
+A quest'ora le storie si raccontano da sole.
+Data ricamata
+Torna il 7 dicembre, ad Halloween o il 28 dicembre.
+Oggi il paese di Retazo è in festa.
+Ospite d'onore
+Invita la Falena a giocare con la tua gente.
+La Falena non racconta storie: le mangia.
+La risposta
+Cuci quarantadue carte nel Filo infinito.
+Quarantadue. Ora manca la domanda.
+Notte delle candeline: accendi una storia.
+Halloween: che abbia logica e faccia paura.
+Giorno degli scherzi: una di queste storie è falsa.
+Punto segreto: {0}
+Punti segreti
 Inventa in fretta. Che abbia senso.
 Campagna
 Livello {0} · {1}
@@ -151,7 +186,7 @@ Dona
 Invita qualcuno
 Inventa storie con le carte. È gratis e non serve internet:
 Fine
-Un'idea originale di OneZero. Fatto da Infinite Tree.
+Creato da OneZero. Fatto da Infinite Tree.
 Grazie per aver finito quello che hai iniziato.
 Cinque notti dopo il finale, con la voce del finale che hai scelto. Qui non c'è pubblicità.
 Leggi il racconto intero
@@ -248,6 +283,9 @@ Di cosa parla la storia
 Tempo per turno
 Vince chi arriva a
 Carte speciali
+Mazzo extra
+Dal quartiere
+12 carte e 12 propositi dal sapore di quartiere di montagna.
 Giocatori
 Togli
 Aggiungi giocatore
@@ -323,7 +361,6 @@ Muschio
 Lilla
 Corallo
 Menta
-Mezzanotte
 Osso
 Rosa gomma
 Argento
@@ -623,7 +660,7 @@ Un colpo perfetto andato male
 Una ricetta di cucina molto strana
 Un giorno normale diventato epico
 Una vendetta molto educata
-Un viaggio nel tempo
+Un giorno che si ripete
 Un processo in tribunale
 Una favola con la morale
 Un colloquio di lavoro
@@ -708,4 +745,16 @@ Una mappa che disegna il futuro
 Una gara di bugie
 Un addio felice
 La storia che nessuno osava raccontare
-Un eroe che arriva tardi a tutto`;
+Un eroe che arriva tardi a tutto
+Una zuppa di quartiere sfuggita di mano
+La notte in cui la Llorona perse la voce
+Un acquazzone durato quattro anni
+Un cappello che non era un cappello
+Il gigante era in realtà un mulino
+Qualcuno si sveglia trasformato in insetto
+Un filo per uscire dal labirinto
+Il giro del quartiere in ottanta minuti
+Una casa che cammina su zampe di gallina
+Una scarpa che va bene a una sola persona
+La milleunesima notte in bianco
+Tutti nell'isolato sanno il finale, tranne la vittima`;

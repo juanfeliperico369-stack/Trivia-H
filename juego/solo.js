@@ -2,19 +2,19 @@
  * Las cuentas están en hilos.js, la historia en historia.js y lo que se gana en coleccion.js. */
 (function () {
   'use strict';
-  const { T, C, S, K, H, CA, ACC, $, esc, ver, capa, quitarCapa, aviso, cuenta, nombre, carta, EST, barra, btn } = window.HV, HI = window.HILVANA_HISTORIA;
+  const { T, C, S, K, H, CA, ACC, $, esc, ver, capa, quitarCapa, aviso, cuenta, nombre, carta, EST, barra, btn } = window.HV, HI = window.HILVANA_HISTORIA, SEC = window.Secretos;
   const P = () => C.P, tomoDe = n => Math.floor((n - 1) / 10), tomoHoy = () => { const n = C.siguiente(); return n ? tomoDe(n) : 9; };
   const clase = (c, t) => c + ' tomo-' + t;
 
   // ---------- portada ----------
   function inicio() {
-    const n = C.siguiente(), t = tomoHoy(), hoy = fecha(), hecho = P().dia === hoy, tm = HI.tomos[t];
-    ver('<div class="pag portada"><div class="tapa">' + K.vineta(tm.guarda, tm.lugar, t + 5, 360, 300, .74) + K.LOGO + '<p class="lema">' + esc(T('Inventa rápido. Que tenga lógica.')) + '</p></div>' +
+    const n = C.siguiente(), t = tomoHoy(), hoy = fecha(), hecho = P().dia === hoy, tm = HI.tomos[t], lem = SEC.lema(); if (lem) SEC.halla(lem[0], true);
+    ver('<div class="pag portada"><div class="tapa">' + K.vineta(tm.guarda, tm.lugar, t + 5, 360, 300, .74) + K.LOGO.replace('<svg ', '<svg data-a="sLogo" ') + '<p class="lema">' + esc(lem ? T(lem[1]) : T('Inventa rápido. Que tenga lógica.')) + '</p></div>' +
       '<div class="menu">' + btn('campana', '<b>' + esc(T('Campaña')) + '</b><small>' + esc(n ? T('Nivel {0} · {1}', n, T(tm.t)) : P().final >= 0 && P().noches < 5 ? T('Tomo {0}', 11) + ' · ' + T(HI.noches.t) : T('Terminada')) + ' · ★\u00a0' + C.estrellas() + '/300</small>', 'hilo gr') +
       btn('mesa', '<b>' + esc(T('Con tu gente')) + '</b><small>' + esc(T('De 2 a 10 personas, un solo celular')) + '</small>', 'ocre gr') +
       '<div class="dos">' + btn('dia', '<b>' + esc(T('Hilo del día')) + '</b><small>' + esc(hecho ? T('Hecho') + ' · ' + P().diaPts : T('Una mano igual para todos')) + '</small>', 'gr') + btn('infinito', '<b>' + esc(T('Hilo infinito')) + '</b><small>' + esc(P().record ? T('Récord: {0}', P().record) : T('¿Cuánto aguanta?')) + '</small>', 'gr') + '</div>' +
       '<nav class="cuatro">' + [['coleccion', 'Colección', 25], ['libro', 'Mi libro', 48], ['tienda', 'Tienda', 38], ['ajustes', 'Ajustes', 30]].map(x => '<button data-a="' + x[0] + '">' + K.cabeza(x[2]) + '<span>' + esc(T(x[1])) + '</span></button>').join('') + '</nav>' +
-      '<p class="ficha">' + K.retrato(C.puesto('retrato')) + '<span><b>' + esc(T(C.NOMBRES.titulo[C.puesto('titulo')])) + '</b><small>' + esc(T('Rango {0}', P().rango + 1)) + ' · ' + carretes() + '</small></span></p>' +
+      '<p class="ficha">' + K.retrato(C.puesto('retrato')).replace('<span ', '<span data-a="sCara" ') + '<span><b>' + esc(T(C.NOMBRES.titulo[C.puesto('titulo')])) + '</b><small>' + esc(T('Rango {0}', P().rango + 1)) + ' · ' + carretes() + '</small></span></p>' + SEC.boton() +
       '<p class="creditos">' + esc(T('Un juego de OneZero por Infinite Tree')) + ' · v' + window.HV.VERSION + '</p></div></div>', clase('casa', t));
     S.musica(t);
   }
@@ -158,7 +158,7 @@
     ACC.decide = b => { const k = +b.dataset.v; P().final = k; C.guardar(); S.fx('logro'); const q = HI.finales[k], dec = [2, 5, 8].filter(t => P().dec[t] != null).map(t => HI.tomos[t].elige[1][P().dec[t]][2]); leer([['Pf', HI.noches.lugar[k], q[1], 1], ['', 21, q[2]], q[3]].concat(dec, [['', 38, HI.epilogo]]), () => creditos(f), 9, k); };
   }
   ACC.elFinal = () => elFinal(mapa);
-  function creditos(f) { ACC.sigueA = f; ver('<div class="pag centro">' + K.LOGO + '<h2>' + esc(T('Fin')) + '</h2><p>' + esc(T('Una idea original de OneZero. Hecho por Infinite Tree.')) + '</p><p>' + esc(T('Gracias por terminar lo que empezaste.')) + '</p><p>★ ' + C.estrellas() + '/300</p>' + btn('sigueA', esc(T('Seguir')), 'hilo') + '</div>', clase('', 9), f); }
+  function creditos(f) { ACC.sigueA = f; ver('<div class="pag centro">' + K.LOGO + '<h2>' + esc(T('Fin')) + '</h2><p>' + esc(T('Creado por OneZero. Hecho por Infinite Tree.')) + '</p><p>' + esc(T('Gracias por terminar lo que empezaste.')) + '</p><p>★ ' + C.estrellas() + '/300</p>' + btn('sigueA', esc(T('Seguir')), 'hilo') + '</div>', clase('', 9), f); }
 
   // ---------- tomo 11: cinco noches ----------
   function noches() {
@@ -208,7 +208,7 @@
   function pega(c) { const p = H.puntada(D.run, D.cad[D.cad.length - 1], c, D.corte); if (!p) return null; D.cad.push(c); D.run = p; D.cont++; if (D.corte && D.cont % 6 === 0) { D.corte = morder(); aviso(T('La Polilla se comió otro hilo: {0}', T(H.HILOS[D.corte].n))); } return p; }
   ACC.poneD = b => {
     if (!D || !D.yo) return; const c = +b.dataset.v, p = pega(c); if (!p) { D.reloj.suma(-2); return rebota(b, D.corte && H.comunes(D.cad[D.cad.length - 1], c).length ? 'Ese hilo está mordido' : 'No comparten hilo'); }
-    D.pts += p.pts; sonar(p); D.mano.splice(D.mano.indexOf(c), 1);
+    D.pts += p.pts; sonar(p); if (D.inf && D.cont === 42) SEC.halla('respuesta', true); D.mano.splice(D.mano.indexOf(c), 1);
     if (D.inf) { D.reloj.suma(Math.max(.8, 3.2 - D.cont * .04)); if (D.cont === 20) D.corte = morder(); D.mano = H.manoViva(D.cad, D.mano, D.pool, 5, Math.random, D.corte); return refD(true); }
     D.reloj.parar(); D.yo = false; refD(true); turnoRival();
   };

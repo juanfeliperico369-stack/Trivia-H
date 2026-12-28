@@ -1,7 +1,7 @@
 /* HILVANA · Núcleo (2.0): lo que comparten todas las pantallas. Ajustes, idioma, avisos, ventanas, cartas y acciones de los botones. */
 (function () {
   'use strict';
-  const VERSION = '2.2.0', ID = window.Idiomas, T = ID.T, C = window.Coleccion, S = window.Sonido, K = window.Comic, H = window.Hilos, CA = window.HISTORIAS.cartas;
+  const VERSION = '2.2.1', ID = window.Idiomas, T = ID.T, C = window.Coleccion, S = window.Sonido, K = window.Comic, H = window.Hilos, CA = window.HISTORIAS.cartas;
   const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const limpiar = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 16);
   const leer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, escribir = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -39,9 +39,10 @@
   const TIPO = { personaje: 'Personaje', objeto: 'Objeto', lugar: 'Lugar' };
   const nombre = i => i === 'P' || i === 'Pf' ? T('La Polilla') : T(CA[i][2]);
   const nudos = i => '<span class="nudos">' + H.DE[i].split('').map(K.simbolo).join('') + '</span>';
+  const POLILLA = ['personaje', '', 'La Polilla']; // la carta secreta
   // o: { n: número de orden, hilos: mostrar los hilos, extra: clases }
   function carta(i, o) {
-    o = o || {}; const c = CA[i]; return '<div class="carta ' + c[0] + ' ' + (o.extra || '') + '" role="img" aria-label="' + esc(T(TIPO[c[0]]) + ': ' + nombre(i) + (o.hilos ? '. ' + H.DE[i].split('').map(h => T(H.HILOS[h].n)).join(', ') : '')) + '">' + (o.n ? '<span class="num">' + o.n + '</span>' : '') + '<span class="tipo">' + esc(T(TIPO[c[0]])) + '</span><span class="ilu">' + (C.puesto('trazo') === 'linea' ? K.cabeza(i) : K.svg(i)) + '</span><b>' + esc(nombre(i)) + '</b>' + (o.hilos ? nudos(i) : '') + '</div>';
+    o = o || {}; const c = CA[i] || POLILLA; return '<div class="carta ' + c[0] + ' ' + (o.extra || '') + '" role="img" aria-label="' + esc(T(TIPO[c[0]]) + ': ' + nombre(i) + (o.hilos ? '. ' + H.DE[i].split('').map(h => T(H.HILOS[h].n)).join(', ') : '')) + '">' + (o.n ? '<span class="num">' + o.n + '</span>' : '') + '<span class="tipo">' + esc(T(TIPO[c[0]])) + '</span><span class="ilu">' + (C.puesto('trazo') === 'linea' ? K.cabeza(i) : K.svg(i)) + '</span><b>' + esc(nombre(i)) + '</b>' + (o.hilos ? nudos(i) : '') + '</div>';
   }
   const EST = (n, tot) => '<span class="strs" role="img" aria-label="' + esc(T('{0} de {1} estrellas', n, tot || 3)) + '">' + [1, 2, 3].map(k => '<i class="' + (k <= n ? 'si' : '') + '">★</i>').join('') + '</span>';
   const barra = (tit, der, a) => '<header class="barra"><button class="vuelve" data-a="' + (a || 'inicio') + '" aria-label="' + esc(T('Volver')) + '">‹</button><h2>' + esc(tit) + '</h2><span class="der">' + (der || '') + '</span></header>';

@@ -37,7 +37,7 @@ Haus auf dem Berg
 Nachtzug
 Einsame Insel
 Burgruine
-Laden an der Ecke
+Krämerladen im Viertel
 Schlafender Vulkan
 Verlassene Schule
 Raumschiff
@@ -49,6 +49,18 @@ Flüsternder Wald
 Leeres Stadion
 Geheime Bibliothek
 Dach der Stadt
+Blumenträger in Eile
+Kaffeefrau mit Kanne
+Taxi-Philosoph
+Nachbar mit der Box
+Geliehener Schirm
+Großer Suppentopf
+Geflickter Poncho
+Rebellischer Drachen
+Seilbahnkabine
+Aussicht im Nebel
+Kerzenhof
+Treppe mit tausend Stufen
 Die Motte
 Rätsel
 Lachen
@@ -65,6 +77,29 @@ Ort
 Zurück
 Text kopiert
 Kopieren nicht möglich
+Die fehlende Karte
+Sieben Stiche auf den Namen des Spiels.
+Die Motte ist jetzt im Stapel „Mit deinen Leuten“.
+Kitzeln
+Dein Bild auf dem Titel hält keine fünf Tipper aus.
+Lieber der Faden in der Hand als das Knäuel auf dem Dach.
+Mitternacht
+Manche Geschichten öffnen erst um Mitternacht.
+Um diese Zeit erzählen sich Geschichten von selbst.
+Gesticktes Datum
+Komm am 7. Dezember, an Halloween oder am 28. Dezember wieder.
+Heute feiert das Dorf Retazo.
+Ehrengast
+Lade die Motte zum Spielen mit deinen Leuten ein.
+Die Motte erzählt keine Geschichten: Sie frisst sie.
+Die Antwort
+Nähe zweiundvierzig Karten im Endlosen Faden.
+Zweiundvierzig. Jetzt fehlt nur noch die Frage.
+Nacht der Lichter: Zünde eine Geschichte an.
+Halloween: Es soll logisch sein und gruseln.
+Tag der Streiche: Eine dieser Geschichten ist gelogen.
+Geheimer Stich: {0}
+Geheime Stiche
 Erfinde schnell. Aber mit Logik.
 Kampagne
 Level {0} · {1}
@@ -151,7 +186,7 @@ Spenden
 Jemanden einladen
 Erfinde Geschichten mit Karten. Kostenlos und ohne Internet:
 Ende
-Eine eigene Idee von OneZero. Gemacht von Infinite Tree.
+Erdacht von OneZero. Gemacht von Infinite Tree.
 Danke, dass du beendet hast, was du begonnen hast.
 Fünf Nächte nach dem Ende, mit der Stimme des Endes, das du gewählt hast. Hier gibt es keine Werbung.
 Das ganze Märchen lesen
@@ -248,6 +283,9 @@ Worum es geht
 Zeit pro Runde
 Es gewinnt, wer erreicht
 Spezialkarten
+Extra-Stapel
+Aus dem Viertel
+12 Karten und 12 Vorgaben mit dem Flair eines Bergviertels.
 Spieler
 Entfernen
 Spieler hinzufügen
@@ -323,7 +361,6 @@ Moos
 Flieder
 Koralle
 Minze
-Mitternacht
 Knochen
 Kaugummirosa
 Silber
@@ -623,7 +660,7 @@ Ein perfekter Raub, der schiefging
 Ein sehr seltsames Kochrezept
 Ein normaler Tag, der episch wurde
 Eine sehr höfliche Rache
-Eine Zeitreise
+Ein Tag, der sich wiederholt
 Ein Prozess vor Gericht
 Eine Fabel mit Moral
 Ein Vorstellungsgespräch
@@ -708,4 +745,16 @@ Eine Karte, die die Zukunft zeichnet
 Ein Lügenwettbewerb
 Ein fröhlicher Abschied
 Die Geschichte, die niemand zu erzählen wagte
-Ein Held, der überall zu spät kommt`;
+Ein Held, der überall zu spät kommt
+Ein Nachbarschaftseintopf, der außer Kontrolle geriet
+Die Nacht, in der La Llorona ihre Stimme verlor
+Ein Wolkenbruch, der vier Jahre dauerte
+Ein Hut, der kein Hut war
+Der Riese war in Wahrheit eine Windmühle
+Jemand wacht als Käfer auf
+Ein Faden, um aus dem Labyrinth zu finden
+In achtzig Minuten um das Viertel
+Ein Haus, das auf Hühnerbeinen läuft
+Ein Schuh, der nur einer Person passt
+Die tausendundeinste schlaflose Nacht
+Alle im Block kennen das Ende, nur das Opfer nicht`;

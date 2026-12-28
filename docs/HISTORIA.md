@@ -1,6 +1,6 @@
 # Retazo · La historia de HILVANA
 
-*Versión 2.2.0. Se arma sola desde `juego/historia.js` con `node tools/documentos.js`: si cambias la historia, corrígela allá. La versión ilustrada está en `docs/HISTORIA.html`.*
+*Versión 2.2.1. Se arma sola desde `juego/historia.js` con `node tools/documentos.js`: si cambias la historia, corrígela allá. La versión ilustrada está en `docs/HISTORIA.html`.*
 
 ## De qué trata
 
@@ -8,7 +8,7 @@ Retazo es un pueblo cosido con historias. Una noche nadie puede terminar la suya
 
 ## Tomo 1 · La tienda que olvidó sus cuentos
 
-*Tienda de barrio · Niveles 1 a 10 · Cuida el lugar: Abuela detective*
+*Miscelánea de la esquina · Niveles 1 a 10 · Cuida el lugar: Abuela detective*
 
 **Al llegar**
 

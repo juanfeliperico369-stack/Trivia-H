@@ -37,7 +37,7 @@ House on the mountain
 Night train
 Desert island
 Ruined castle
-Corner shop
+Corner odds-and-ends shop
 Sleeping volcano
 Abandoned school
 Spaceship
@@ -49,6 +49,18 @@ Long-distance bus
 Empty stadium
 Secret library
 City rooftop
+Flower man in a hurry
+Coffee cart lady
+Philosopher taxi driver
+Neighbor with the speaker
+Borrowed umbrella
+Big stew pot
+Patched poncho
+Rebel kite
+Cable car cabin
+Foggy lookout
+Candlelit courtyard
+Thousand-step stairway
 The Moth
 Mystery
 Laughter
@@ -65,6 +77,29 @@ Place
 Back
 Text copied
 Couldn't copy
+The missing card
+Seven stitches on the name of the game.
+The Moth has joined the “With your people” deck.
+Tickles
+Your portrait on the cover can't take five taps.
+A thread in the hand is worth two in the bush.
+Midnight
+Some stories only open at midnight.
+At this hour stories tell themselves.
+Embroidered date
+Come back on December 7, Halloween or December 28.
+Today the town of Retazo is celebrating.
+Guest of honor
+Invite the Moth to play with your people.
+The Moth doesn't tell stories: she eats them.
+The answer
+Sew forty-two cards in Endless thread.
+Forty-two. Now we just need the question.
+Night of the little candles: light a story.
+Halloween: make it logical, and make it scary.
+Fools' day: one of these stories is a lie.
+Secret stitch: {0}
+Secret stitches
 Make it up fast. Make it make sense.
 Campaign
 Level {0} · {1}
@@ -151,7 +186,7 @@ Donate
 Invite someone
 Make up stories with cards. It's free and needs no internet:
 The End
-An original idea by OneZero. Made by Infinite Tree.
+Created by OneZero. Made by Infinite Tree.
 Thank you for finishing what you started.
 Five nights after the ending, in the voice of the ending you chose. No ads here.
 Read the whole tale
@@ -248,6 +283,9 @@ What the story is about
 Time per turn
 First to reach
 Special cards
+Extra deck
+From the barrio
+12 cards and 12 purposes with the flavor of a hillside barrio.
 Players
 Remove
 Add player
@@ -323,7 +361,6 @@ Moss
 Lilac
 Coral
 Mint
-Midnight
 Bone
 Bubblegum pink
 Silver
@@ -623,7 +660,7 @@ A perfect heist gone wrong
 A very strange recipe
 An ordinary day that turned epic
 A very polite revenge
-A trip through time
+A day that keeps repeating
 A trial in court
 A fable with a moral
 A job interview
@@ -708,4 +745,16 @@ A map that draws the future
 A lying contest
 A happy goodbye
 The story nobody dared to tell
-A hero who's late for everything`;
+A hero who's late for everything
+A neighborhood stew that got out of hand
+The night La Llorona lost her voice
+A downpour that lasted four years
+A hat that was not a hat
+The giant turned out to be a windmill
+Someone wakes up turned into a bug
+A thread to find the way out of the maze
+Around the neighborhood in eighty minutes
+A house that walks on chicken legs
+A shoe that fits only one person
+The one thousand and first sleepless night
+Everyone on the block knows the ending, except the victim`;

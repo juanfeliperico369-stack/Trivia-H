@@ -1,5 +1,5 @@
 // HILVANA · bot de partidas, en Chromium y con los botones de verdad:
-//   node tools/bot.js [campana|gente|idiomas] [partidas=6]   (sin nombre corre las tres; por separado se pueden correr a la vez)
+//   node tools/bot.js [campana|gente|secretos|idiomas] [partidas=6]   (sin nombre corre las cuatro; por separado se pueden correr a la vez)
 // 1. La campaña entera desde cero, como en las tiendas: 100 niveles, duelos, historia, objetos, anuncios (100 como máximo) y guardado.
 // 2. Los modos en grupo: N partidas de cada uno, con y sin cartas especiales.
 // 3. Los 10 idiomas en celular chico, celular, celular acostado y computador: nada se desborda y los botones miden 44 px o más.
@@ -78,6 +78,23 @@ let mal = 0; const dice = (ok, t) => { if (!ok) mal++; console.log((ok ? '✅ ' 
   }, N);
   dice(!r.ancho, 'con tu gente: ' + Object.entries(r.out).map(x => x[0] + ' ' + x[1].join('/')).join(', ') + ' turnos por partida (sin/con especiales)'); await p.context().close();
   }
+  // Las puntadas secretas, con los botones de verdad, y el mazo del barrio encendido y apagado
+  if (va('secretos')) {
+  p = await abrir('play', 360, 640);
+  const s = await p.evaluate(async () => {
+    const q = x => document.querySelector(x), A = HV.ACC, S = Secretos, out = {}, b = o => ({ dataset: o, classList: { add() {}, remove() {} }, closest: () => null }), nombres = HISTORIAS.cartas.map(c => c[2]);
+    const reparte = () => { const v = new Set(), pr = new Set(); for (let k = 0; k < 400; k++) { if (k % 12 === 0) { A.mesa(); A.mEmpezar(); } pr.add(Historias.S.prop); A.mVer(); Historias.S.mias.forEach(c => v.add(c[2])); if (Historias.S.mias.some(c => c[2] === 'La Polilla')) out.pinta = !!q('.carta svg'); A.mTermine(); A.mVoto(b({ v: 'no' })); } return [nombres.slice(50).filter(n => v.has(n)).length, v.has('La Polilla'), v.size, HISTORIAS.propositos.slice(100).filter(x => pr.has(x)).length]; };
+    out.cero = S.tiene('polilla') || !!q('.secreto') && S.total === 0; out.con = reparte(); A.mesa(); A.mBarrio(b({})); out.sin = reparte(); A.mesa(); A.mBarrio(b({}));
+    Solo.inicio(); for (let k = 0; k < 7; k++) q('.tapa .logo').dispatchEvent(new MouseEvent('click', { bubbles: true })); out.polilla = S.tiene('polilla'); out.luego = reparte();
+    Solo.inicio(); for (let k = 0; k < 5; k++) q('.ficha .retrato').dispatchEvent(new MouseEvent('click', { bubbles: true })); out.cosquillas = S.tiene('cosquillas');
+    out.noche = S.lema(new Date(2027, 2, 3, 0, 20))[0]; out.dia = S.lema(new Date(2027, 2, 3, 15)); out.fechas = [[11, 7], [9, 31], [11, 28]].map(f => S.lema(new Date(2027, f[0], f[1], 15))[0]).join();
+    A.mesa(); Historias.CFG.jugadores[0] = 'La Polilla'; A.mEmpezar(); out.invitada = S.tiene('invitada');
+    A.infinito(); for (let k = 0; k < 42; k++) { const D = Solo.D, u = D.cad[D.cad.length - 1], c = D.mano.find(x => Hilos.puntada(D.run, u, x, D.corte)); q('[data-a=poneD][data-v="' + c + '"]').click(); } out.respuesta = S.tiene('respuesta'); return out;
+  });
+  dice(!s.cero && s.con[0] === 12 && !s.con[1] && s.con[3] === 12, 'mazo del barrio: salen sus ' + s.con[0] + ' cartas y sus ' + s.con[3] + ' propósitos'); dice(s.sin[0] === 0 && s.sin[2] === 50 && s.sin[3] === 0, 'apagado: solo las 50 de siempre');
+  dice(s.polilla && s.luego[1] && s.pinta, 'siete toques: la Polilla entra al mazo y se dibuja'); dice(s.cosquillas && s.invitada && s.respuesta && s.noche === 'medianoche' && !s.dia && s.fechas === 'fecha,fecha,fecha', 'las demás puntadas secretas se encuentran');
+  await p.reload(); dice(await p.evaluate(() => Secretos.tiene('respuesta') && !!document.querySelector('.secreto') && Historias.CFG.barrio), 'los secretos siguen ahí al volver a abrir'); await p.context().close();
+  }
   // 3. Idiomas y tamaños
   if (va('idiomas')) {
   const fallas = new Set();
@@ -91,13 +108,13 @@ let mal = 0; const dice = (ok, t) => { if (!ok) mal++; console.log((ok ? '✅ ' 
         document.querySelectorAll('h1,h2,h3,.carta b,.pedido b,.cinta').forEach(e => { if (e.scrollWidth > e.clientWidth + 2) out.push(l + ' ' + n + ': título cortado «' + e.textContent.slice(0, 40) + '»'); });
       };
       let vistas = 0; for (const [l] of Idiomas.LISTA) {
-        HV.ajustar('idioma', l); const V = [['portada', () => Solo.inicio()], ['mapa', () => A.campana()], ['nivel', () => document.querySelector('.niv').click()], ['coser', () => Solo.empezar(68)], ['duelo', () => Solo.empezar(70)], ['decisión', () => { A.fuera(); Solo.decision(5, () => {}); }], ['noches', () => { Coleccion.P.final = 1; Coleccion.P.noches = 2; A.noches(); }], ['noche', () => A.noche(b({ v: 1 }))], ['infinito', () => { A.fuera(); A.infinito(); }], ['tienda', () => { A.fuera(); A.tienda(); }], ['ajustes', () => A.ajustes()], ['gente', () => A.mesa()], ['cómo', () => A.mComo()], ['turno', () => { A.mModo(b({ v: 'orden' })); A.mEmpezar(); if (document.querySelector('#ctx')) return; }], ['cartas', () => A.mVer()], ['reloj', () => A.mContar()], ['voto', () => A.mTermine()], ...tabs.map(t => ['colección ' + t, () => { if (t === tabs[0]) { A.mesa(); Solo.inicio(); } A.tab(b({ v: t })); }])];
+        HV.ajustar('idioma', l); const V = [['portada', () => Solo.inicio()], ['mapa', () => A.campana()], ['nivel', () => document.querySelector('.niv').click()], ['coser', () => Solo.empezar(68)], ['duelo', () => Solo.empezar(70)], ['decisión', () => { A.fuera(); Solo.decision(5, () => {}); }], ['noches', () => { Coleccion.P.final = 1; Coleccion.P.noches = 2; A.noches(); }], ['noche', () => A.noche(b({ v: 1 }))], ['infinito', () => { A.fuera(); A.infinito(); }], ['tienda', () => { A.fuera(); A.tienda(); }], ['ajustes', () => A.ajustes()], ['gente', () => A.mesa()], ['cómo', () => A.mComo()], ['barrio', () => { document.querySelector('#app').innerHTML = [0, 3, 6, 9].map(k => '<div class="pag"><div class="cartas">' + [50, 51, 52].map(i => HV.carta(i + k)).join('') + '</div><div class="cartas peq">' + [50, 51, 52].map(i => HV.carta(i + k)).join('') + '</div></div>').join(''); }], ['secretos', () => { Object.keys(Secretos.L).forEach(k => Secretos.halla(k, true)); Solo.inicio(); A.secretos(); }], ['otra vez gente', () => A.mesa()], ['turno', () => { A.mModo(b({ v: 'orden' })); A.mEmpezar(); if (document.querySelector('#ctx')) return; }], ['cartas', () => A.mVer()], ['reloj', () => A.mContar()], ['voto', () => A.mTermine()], ...tabs.map(t => ['colección ' + t, () => { if (t === tabs[0]) { A.mesa(); Solo.inicio(); } A.tab(b({ v: t })); }])];
         for (const [n, f] of V) { f(); mira(l, n); vistas++; }
       }
-      if (Idiomas.FALTAN && Object.keys(Idiomas.FALTAN).length) out.push('faltan textos: ' + JSON.stringify(Idiomas.FALTAN).slice(0, 300)); if (vistas !== 250) out.push('solo se revisaron ' + vistas + ' pantallas'); return out;
+      if (Idiomas.FALTAN && Object.keys(Idiomas.FALTAN).length) out.push('faltan textos: ' + JSON.stringify(Idiomas.FALTAN).slice(0, 300)); if (vistas !== 280) out.push('solo se revisaron ' + vistas + ' pantallas'); return out;
     })) fallas.add(w + '×' + h + ' ' + f);
   }));
-  dice(!fallas.size, '10 idiomas × 4 tamaños × 25 pantallas' + (fallas.size ? ':\n   ' + [...fallas].slice(0, 45).join('\n   ') + '\n   total ' + fallas.size : ' sin desbordes ni botones chicos'));
+  dice(!fallas.size, '10 idiomas × 4 tamaños × 28 pantallas' + (fallas.size ? ':\n   ' + [...fallas].slice(0, 45).join('\n   ') + '\n   total ' + fallas.size : ' sin desbordes ni botones chicos'));
   }
   dice(!errores.length, 'errores de consola: ' + errores.length + (errores.length ? '\n   ' + [...new Set(errores)].slice(0, 6).join('\n   ') : ''));
   await nav.close(); process.exit(mal ? 1 : 0);

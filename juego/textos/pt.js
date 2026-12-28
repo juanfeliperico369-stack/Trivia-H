@@ -37,7 +37,7 @@ Casa na montanha
 Trem noturno
 Ilha deserta
 Castelo em ruínas
-Vendinha do bairro
+Bazar da esquina
 Vulcão adormecido
 Colégio abandonado
 Nave espacial
@@ -49,6 +49,18 @@ Bosque que sussurra
 Estádio vazio
 Biblioteca secreta
 Terraço da cidade
+Florista apressado
+Senhora do cafezinho
+Taxista filósofo
+Vizinho da caixa de som
+Guarda-chuva emprestado
+Panelão de sopa
+Poncho remendado
+Pipa rebelde
+Cabine do teleférico
+Mirante com neblina
+Pátio das velinhas
+Escada de mil degraus
 A Mariposa
 Mistério
 Riso
@@ -65,6 +77,29 @@ Lugar
 Voltar
 Texto copiado
 Não foi possível copiar
+A carta que faltava
+Sete pontos sobre o nome do jogo.
+A Mariposa entrou no baralho de «Com a sua turma».
+Cócegas
+Seu retrato na capa não aguenta cinco toques.
+Mais vale um fio na mão do que cem voando.
+Meia-noite
+Há histórias que só abrem à meia-noite.
+A esta hora as histórias se contam sozinhas.
+Data bordada
+Volte em 7 de dezembro, no Halloween ou em 28 de dezembro.
+Hoje o povoado de Retazo está em festa.
+Convidada de honra
+Convide a Mariposa para jogar com a sua turma.
+A Mariposa não conta histórias: ela as come.
+A resposta
+Costure quarenta e duas cartas no Fio infinito.
+Quarenta e dois. Agora falta a pergunta.
+Noite das velinhas: acenda uma história.
+Halloween: que tenha lógica e que assuste.
+Dia da mentira: uma destas histórias é falsa.
+Ponto secreto: {0}
+Pontos secretos
 Invente rápido. Com lógica.
 Campanha
 Nível {0} · {1}
@@ -151,7 +186,7 @@ Doar
 Convidar alguém
 Invente histórias com cartas. É grátis e não pede internet:
 Fim
-Uma ideia original de OneZero. Feito por Infinite Tree.
+Criado por OneZero. Feito por Infinite Tree.
 Obrigado por terminar o que você começou.
 Cinco noites depois do final, com a voz do final que você escolheu. Aqui não há anúncios.
 Ler o conto completo
@@ -248,6 +283,9 @@ Sobre o que é a história
 Tempo por turno
 Ganha quem chegar a
 Cartas especiais
+Baralho extra
+Do bairro
+12 cartas e 12 propósitos com sabor de bairro de montanha.
 Jogadores
 Tirar
 Adicionar jogador
@@ -323,7 +361,6 @@ Musgo
 Lilás
 Coral
 Menta
-Meia-noite
 Osso
 Rosa chiclete
 Prata
@@ -623,7 +660,7 @@ Um roubo perfeito que deu errado
 Uma receita de cozinha muito estranha
 Um dia normal que virou épico
 Uma vingança muito educada
-Uma viagem no tempo
+Um dia que se repete
 Um julgamento no tribunal
 Uma fábula com moral
 Uma entrevista de emprego
@@ -708,4 +745,16 @@ Um mapa que desenha o futuro
 Um concurso de mentiras
 Uma despedida feliz
 A história que ninguém ousava contar
-Um herói que chega tarde a tudo`;
+Um herói que chega tarde a tudo
+Uma sopa de bairro que saiu do controle
+A noite em que a Chorona perdeu a voz
+Um aguaceiro que durou quatro anos
+Um chapéu que não era um chapéu
+O gigante era, na verdade, um moinho
+Alguém acorda transformado em inseto
+Um fio para sair do labirinto
+A volta ao bairro em oitenta minutos
+Uma casa que anda com pés de galinha
+Um sapato que só serve em uma pessoa
+A milésima primeira noite em claro
+Todos na quadra sabem o final, menos a vítima`;

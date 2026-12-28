@@ -13,14 +13,15 @@ atrás a pulir cuando haga falta.
 | Página gratis con todo abierto, donar, descargas y dónde comprar | ✅ Publicada el 25‑dic, con permiso del autor. ⏳ 👤 Los enlaces de `juego/config.js` |
 | Estética de cómic ruda y cambiante | ✅ Reemplazada en la 2.2.0 |
 | Gráficos vectoriales en 2D: 16 escenarios, 18 personajes y color en las cartas (`juego/escenas.js`) | ✅ |
-| 10 idiomas, 710 textos cada uno (`node tools/textos.js`) | ✅ ⏳ 👤 Revisión de personas nativas |
+| 10 idiomas, 759 textos cada uno (`node tools/textos.js`) | ✅ ⏳ 👤 Revisión de personas nativas |
 | Optimizar | ✅ Con el procesador 6 veces más lento abre en 0,5 s y va a 60 cuadros |
 | Programas de Windows, Mac y Linux, y la edición de pago | ✅ armados. ⏳ 👤 Probarlos en un Windows y un Mac de verdad |
-| APK y AAB 2.2.0 firmados con la llave nueva | ✅ ⏳ 👤 Probar la APK en celulares |
+| APK y AAB 2.2.1 firmados con la llave nueva | ✅ ⏳ 👤 Probar la APK en celulares |
 | Negocio, lanzamiento, comunidad, historia y diseños | ✅ |
 | AAB para Google Play (`tools/aab.sh`), ficha en 10 idiomas, capturas (`tools/capturas.js`) y política de privacidad | ✅ |
 | App de iPhone | ⏳ Necesita la cuenta de Apple y un Mac |
 | Programa de computador en su propia ventana | ✅ Usa el Edge o Chrome del equipo. 💡 Meterle un navegador propio para Steam: unos 100 MB más |
+| **2.2.1:** créditos «Creado por OneZero», dos nombres cambiados, 12 cartas y 12 propósitos propios «Del barrio» y seis puntadas secretas | ✅ Publicada en la página y unida a `main` el 28‑dic, con permiso del autor |
 | **2.2.0:** que no parezca hecho por IA: tela y tinta, tipografías nuevas, personajes detallados, 17 objetos redibujados, nombre e ícono | ✅ Publicada en la página el 25‑dic, con permiso del autor |
 | **Auditoría externa** por otra IA: el prompt está en `docs/PROMPT-AUDITORIA.md` y sus notas irán en `docs/auditoria/` | ⏳ 👤 Dárselo a la otra IA |
 | **Repositorio privado,** con la página pública en la misma dirección: `docs/MUDANZA.md` | ⏳ 👤 Empieza el titular |

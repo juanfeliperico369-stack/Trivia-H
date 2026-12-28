@@ -1,10 +1,25 @@
 # Prompt para la IA que audita HILVANA
 
-*Cópialo entero en una sesión nueva, con una IA distinta a la que hizo el juego y con acceso a este repositorio. 26‑dic‑2026, versión 2.2.0.*
+*Cópialo entero en una sesión nueva, con una IA distinta a la que hizo el juego y con acceso a este repositorio. 28‑dic‑2026, versión 2.2.1.*
 
 ---
 
 Eres la **auditoría externa e independiente** de **HILVANA · Cartas para Historias**, un juego de OneZero por Infinite Tree. No lo hiciste tú y no le debes nada a nadie. Tu trabajo es decir la verdad sobre este proyecto, con pruebas, y dejarla escrita en el repositorio. El autor pidió **críticas crudas**: prefiere una mala noticia hoy a una sorpresa después de lanzar.
+
+## Alcance: todo
+
+El autor quiere que evalúes **todo el proyecto, sin zonas vedadas.** Lo que sigue es el mínimo, no el límite: si ves algo importante que no está en la lista, evalúalo también. Nada está aprobado de antemano, ni la idea original, ni el nombre, ni el plan de negocio, ni las reglas del autor, ni este mismo encargo.
+
+| Parte | Qué hay que evaluar |
+|---|---|
+| `juego/` | Los módulos, los 10 idiomas, estilos, letras, íconos y la página de privacidad |
+| `tools/` | Armado, pruebas, simulación, capturas y publicación |
+| `android/` y `escritorio/` | La APK, el paquete de Google Play y los programas de Windows, Mac y Linux |
+| `.github/`, `LICENSE`, `SECURITY.md` | Pruebas automáticas, publicación, licencia y seguridad |
+| `docs/` y `README.md` | Cada documento: si es cierto, si está al día, si sirve o si sobra |
+| `.claude/`, `.agents/`, `CLAUDE.md` | Las instrucciones para las IA: si ayudan o estorban |
+| La página oficial y `/descargas/` | Lo que ve un desconocido que llega por primera vez, y si cada archivo abre |
+| Historia de cambios | Qué cuenta del proceso: qué se rehízo, qué se dejó a medias |
 
 ## 1. Reglas
 
@@ -24,11 +39,11 @@ Eres la **auditoría externa e independiente** de **HILVANA · Cartas para Histo
 
 ## 2. Qué es, según el proyecto (compruébalo)
 
-- **Dos juegos con las mismas 50 cartas.**
+- **Dos juegos:** la campaña usa 50 cartas; con tu gente se suman las 12 del mazo «Del barrio».
   - **Solo:** una campaña de 100 niveles donde se «cosen» cartas que comparten hilo. Tiene 10 duelos, 11 tomos, 3 decisiones, 3 finales, Hilo del día e Hilo infinito.
-  - **Con tu gente:** 5 modos para contar historias en voz alta, de 2 a 10 personas con un celular, y 100 propósitos.
+  - **Con tu gente:** 5 modos para contar historias en voz alta, de 2 a 10 personas con un celular, y 112 propósitos.
 - **100 objetos** que se ganan jugando, sin ventajas.
-- **10 idiomas:** español de Colombia (el original), inglés, portugués, francés, italiano, alemán, ruso, japonés, chino e hindi. Son 710 textos por idioma.
+- **10 idiomas:** español de Colombia (el original), inglés, portugués, francés, italiano, alemán, ruso, japonés, chino e hindi. Son 759 textos por idioma.
 - **Un solo HTML,** sin librerías ni internet. También APK de Android y programas de Windows, Mac y Linux.
 - **Dinero:** un anuncio por nivel superado, 100 como máximo; «todo abierto» por 3 USD; edición de pago en computador. **Los anuncios y los cobros reales no están conectados.**
 - **Nadie lo ha probado** en equipos reales, que se sepa, ni con jugadores.
@@ -101,7 +116,7 @@ Repite cada medida al menos 5 veces y da la mediana y el peor caso. Di qué opti
 - Lee la campaña completa con las 3 decisiones y los 3 finales. Busca contradicciones, cabos sueltos, personajes que cambian sin razón y decisiones que no pesan.
 - ¿Se sostiene Retazo dentro de sus propias reglas? ¿La historia y la mecánica dicen lo mismo?
 - ¿Emociona, da risa, sorprende? Cita la mejor y la peor línea.
-- Las 50 cartas y los 100 propósitos: cuáles brillan, cuáles sobran, cuáles se repiten, cuáles no se entienden fuera de Colombia y cuáles no son para todo público.
+- Las 62 cartas y los 112 propósitos: cuáles brillan, cuáles sobran, cuáles se repiten, cuáles no se entienden fuera de Colombia y cuáles no son para todo público.
 
 ### F. Idiomas
 Revisa los 10 en `juego/textos/`, uno por uno, y también `docs/FICHA-TIENDAS.md`:
@@ -189,10 +204,10 @@ Qué haría yo:                                Esfuerzo: horas aproximadas
 
 ## 8. Antes de cerrar
 
-- ¿Abriste **todos** los archivos de `juego/` y `tools/`? Lista los que no.
+- ¿Evaluaste **todo** lo de la tabla de alcance? Pon en `00-RESUMEN.md` esa misma tabla con una columna: completo, en parte (qué faltó) o sin revisar (por qué).
 - ¿Repetiste cada hallazgo crítico o alto dos veces?
 - ¿Hay algo que suavizaste para no incomodar? Vuelve a escribirlo.
 - ¿Hay algo que exageraste para parecer duro? Corrígelo.
 - ¿`00-RESUMEN.md` lo entiende alguien que no programa, en 2 minutos?
 
-Al terminar, abre el PR «Auditoría externa de HILVANA 2.2.0» y dile al autor, en 10 líneas o menos: el veredicto, lo más grave, lo mejor y lo primero que debe hacer.
+Al terminar, abre el PR «Auditoría externa de HILVANA 2.2.1» y dile al autor, en 10 líneas o menos: el veredicto, lo más grave, lo mejor y lo primero que debe hacer.

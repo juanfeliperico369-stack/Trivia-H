@@ -151,3 +151,5 @@ body.contraste{--trama:transparent;--gris:var(--tinta);--papel2:var(--papel)}bod
 @media (max-height:700px) and (max-width:799px){.tira{min-height:134px;padding:4px}.carta.med{min-height:114px}.tapa .vin{height:236px}.tapa .lema{bottom:14px;max-width:92%;font-size:.86rem;padding:7px 12px}}
 @media (max-height:520px) and (orientation:landscape){.juego{min-height:auto}.mano{grid-template-columns:repeat(6,1fr)}.tapa .vin{height:84vh}}
 @media (min-width:800px) and (min-height:700px){.carta.med{min-height:210px}.carta.med b{font-size:1.3rem}.carta.mini{width:104px;height:150px}.tira{min-height:178px}}
+/* puntadas secretas (2.2.1) */
+.secreto{display:block;margin:10px auto 0;padding:6px 16px}.secretas{text-align:left}.secretas li{opacity:.72}.secretas .si{opacity:1}
