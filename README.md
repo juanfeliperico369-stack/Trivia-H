@@ -5,7 +5,7 @@
 - **Solo:** una campaña de 100 niveles en un cómic que cambia de color con cada tomo. Coses una carta con otra, armas combos y decides el final. También hay Hilo del día e Hilo infinito.
 - **Con tu gente:** cinco modos para contar historias en voz alta contra el reloj, de 2 a 10 personas y con un solo celular.
 
-50 cartas, 100 propósitos, 100 objetos que se ganan jugando y 10 idiomas. Sin internet, sin cuenta y sin recoger datos.
+62 cartas, 112 propósitos, 100 objetos que se ganan jugando y 10 idiomas. Sin internet, sin cuenta y sin recoger datos.
 
 Es un juego de **OneZero** por **Infinite Tree**, hermano de [Nexus Caos](https://github.com/juanfeliperico369-stack/unonexus).
 

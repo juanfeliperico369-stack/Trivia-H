@@ -1,6 +1,6 @@
 # HILVANA · Estado del proyecto
 
-*Versión 2.2.0 · 25 de diciembre de 2026.*
+*Versión 2.2.1 · 28 de diciembre de 2026.*
 
 ## Lo esencial
 
@@ -18,11 +18,13 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 | Hilo del día, Hilo infinito y Mi libro | ✅ |
 | 5 modos en grupo, cartas especiales y retos | ✅ |
 | 16 escenarios, 18 personajes, 50 cartas y 100 objetos | ✅ |
+| Mazo «Del barrio»: 12 cartas con dibujo propio y 12 propósitos con guiños a cuentos y leyendas (2.2.1) | ✅ |
+| Seis puntadas secretas, con premio y pistas (2.2.1) | ✅ |
 | Diseño propio de tela y tinta, dos letras nuevas, nombre e ícono (2.2.0) | ✅ |
 | 10 idiomas | ✅ Falta que los revisen personas nativas |
 | Gratis, un anuncio por nivel, 3 USD por todo, donación | ✅ en el juego. El cobro real espera tus cuentas |
-| Página y programas de Windows, Mac y Linux | ✅ La página oficial tiene la 2.2.0, con las descargas |
-| APK definitiva 2.2.0 | ✅ Firmada con tu llave nueva (26‑dic). Para instalarla hay que quitar la 1.0.0 |
+| Página y programas de Windows, Mac y Linux | ✅ Armados en la 2.2.1. ⏳ La página oficial tiene la 2.2.0: publicar la nueva espera tu permiso |
+| APK definitiva 2.2.1 | ✅ Firmada con tu llave nueva; se instala encima de la 2.2.0. Para instalarla hay que quitar la 1.0.0 |
 | Google Play: paquete AAB, ficha en 10 idiomas, capturas y política de privacidad | ✅ El AAB está firmado |
 | Anuncios y cobro reales; app de iPhone | ⏳ Necesitan tus cuentas |
 | Steam | 🔄 El programa ya abre en su propia ventana, pero usa el Edge o Chrome del equipo. Falta decidir si se le mete uno propio (pesaría unos 100 MB más) |
@@ -31,10 +33,11 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 
 - Un robot terminó la campaña desde cero: 300 de 300 estrellas y los 100 objetos, sin pagar.
 - Salieron 100 anuncios, uno por nivel. Repetir un nivel no muestra otro. La edición de pago no muestra ninguno.
-- Los 5 modos en grupo terminan bien.
-- 10 idiomas en 4 tamaños de pantalla y 25 pantallas: nada se sale ni queda muy chico.
+- Los 5 modos en grupo terminan bien. Las 12 cartas del barrio salen, y al apagar el mazo quedan solo las 50 de siempre.
+- Las seis puntadas secretas se encuentran y siguen ahí al volver a abrir.
+- 10 idiomas en 4 tamaños de pantalla y 28 pantallas: nada se sale ni queda muy chico.
 - Con el procesador 6 veces más lento, abre en 0,5 segundos y va a 60 cuadros.
-- El programa de Linux arranca y carga la 2.2.0.
+- El programa de Linux arranca y carga la 2.2.1.
 - El AAB pasa la revisión de la herramienta oficial de Google (bundletool).
 
 **Sin comprobar:** la APK en un celular de verdad, los programas en Windows y Mac, y si a la gente le divierte. Eso último solo lo dicen personas jugando.
@@ -51,7 +54,7 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 
 ## Qué más se puede hacer
 
-1. **Mazo «Colombia»:** 50 cartas y 100 propósitos nuevos. Con 50 cartas, los grupos que juegan seguido empiezan a repetir.
+1. **Más mazos:** el «Del barrio» ya abre el camino. Un mazo grande, de 50 cartas, puede ser lo primero que se venda aparte.
 2. **La mejor historia de la noche:** el grupo vota y la app la guarda para compartir.
 3. **Kit para docentes**, con una actividad de clase lista.
 4. **La caja física.**

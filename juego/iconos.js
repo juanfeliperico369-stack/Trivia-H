@@ -46,7 +46,7 @@ window.HILVANA_ICONOS = (function () {
     'Tren nocturno': '<rect x="8" y="22" width="40" height="22" rx="3"/>' + p('M48 30h6v14h-6') + p('M14 28h8v6h-8zM28 28h8v6h-8z') + c(16, 48, 4) + c(40, 48, 4) + p('M4 54h56') + p('M50 10a6 6 0 1 0 6 8 5 5 0 0 1-6-8z'),
     'Isla desierta': p('M8 48q24-12 48 0') + p('M4 56q8-4 14 0t14 0t14 0t14 0') + p('M30 42c0-10 2-18 6-24') + p('M36 18c-6-4-14-2-16 2 6-1 10 0 16-2zM36 18c4-6 12-6 16-2-6 0-10 0-16 2zM36 18c2 6 0 12-4 14') + c(50, 10, 4),
     'Castillo en ruinas': p('M10 54V24h6v4h4v-4h6v8M38 54V30l4 2v-6h6v4h4v-4h4v30') + p('M26 32h12v22H26z') + p('M30 54v-8a2 2 0 0 1 4 0v8') + p('M4 54h56') + p('M20 18l4-6M14 14l2-4'),
-    'Tienda de barrio': '<rect x="10" y="26" width="44" height="28"/>' + p('M8 26l4-12h40l4 12') + p('M8 26q6 6 12 0t12 0t12 0t12 0') + '<rect x="16" y="34" width="12" height="20"/><rect x="34" y="34" width="14" height="10"/>' + p('M26 44h0'),
+    'Miscelánea de la esquina': '<rect x="10" y="26" width="44" height="28"/>' + p('M8 26l4-12h40l4 12') + p('M8 26q6 6 12 0t12 0t12 0t12 0') + '<rect x="16" y="34" width="12" height="20"/><rect x="34" y="34" width="14" height="10"/>' + p('M26 44h0'),
     'Volcán dormido': p('M4 56l20-30h16l20 30z') + p('M24 26q8 6 16 0') + p('M28 18q2-4 4 0t4 0M30 10q2-4 4 0') + p('M24 40l4 4 4-4 4 4') + p('M48 12h4l-4 4h4'),
     'Colegio abandonado': p('M10 54V28l22-14 22 14v26') + '<rect x="28" y="40" width="8" height="14"/>' + p('M16 32h8v6h-8zM40 32h8v6h-8z') + p('M32 14V6h8v4h-8') + p('M16 32l8 6M48 32l-8 6') + p('M6 54h52'),
     'Nave espacial': p('M32 4c8 8 10 20 8 34H24c-2-14 0-26 8-34z') + c(32, 22, 4) + p('M24 32l-8 10v6l8-6M40 32l8 10v6l-8-6') + p('M28 42l-2 10M32 42v14M36 42l2 10') + p('M10 12h2M54 20h2M50 8h2'),
@@ -57,6 +57,19 @@ window.HILVANA_ICONOS = (function () {
     'Bus intermunicipal': '<rect x="6" y="18" width="52" height="28" rx="5"/>' + p('M6 30h52M12 22h8v8M24 22h8v8M36 22h8v8M48 22h6v8') + c(16, 48, 4) + c(46, 48, 4) + p('M2 54h60') + p('M10 38h4'),
     'Estadio vacío': '<ellipse cx="32" cy="38" rx="26" ry="12"/>' + '<ellipse cx="32" cy="38" rx="16" ry="6"/>' + p('M6 38V26M58 38V26M6 26q26-14 52 0') + p('M14 10v12M50 10v12M12 10h4M48 10h4'),
     'Biblioteca secreta': p('M8 54h48M10 54V14h44v40') + p('M14 20v12M18 20v12M22 22v10M28 20v12M34 18v14M40 20v12M46 22v10') + p('M14 38v12M20 38v12M26 40v10M38 38v12M44 38v12') + p('M30 38l4 0v12h-4z') + c(32, 44, 1),
-    'Azotea de la ciudad': p('M4 54V34h10v20M14 54V26h12v28M26 54V36h10v18M36 54V20h14v34M50 54V30h10v24') + p('M2 54h60') + p('M40 26h6M40 32h6M18 32h4M18 38h4') + p('M24 12q4-4 8 0M44 8a5 5 0 1 0 5 7 4 4 0 0 1-5-7z')
+    'Azotea de la ciudad': p('M4 54V34h10v20M14 54V26h12v28M26 54V36h10v18M36 54V20h14v34M50 54V30h10v24') + p('M2 54h60') + p('M40 26h6M40 32h6M18 32h4M18 38h4') + p('M24 12q4-4 8 0M44 8a5 5 0 1 0 5 7 4 4 0 0 1-5-7z'),
+    // ---------- del barrio ----------
+    'Silletero con afán': c(32, 24, 19) + c(18, 16, 4) + c(27, 9, 4) + c(39, 10, 4) + c(47, 18, 4) + c(32, 31, 7) + p('M20 28q12-6 24 0M26 26q0-7 6-7t6 7') + p('M20 56l4-16h16l4 16') + p('M27 40v16M37 40v16') + ojo(29, 32) + ojo(35, 32) + p('M8 44h6M6 50h6'),
+    'Señora del tinto': c(28, 24, 9) + p('M18 22q2-13 10-13t10 13q-10-6-20 0z') + p('M14 56c0-14 6-20 14-20s14 6 14 20') + '<rect x="46" y="32" width="10" height="24" rx="2"/>' + p('M47 32v-5h8v5') + ojo(25, 25) + ojo(31, 25) + p('M25 29q3 3 6 0') + p('M49 22q-3-4 0-7t0-6'),
+    'Taxista filósofo': c(30, 24, 9) + p('M18 20q2-12 14-11 12 1 12 9-12-4-26 2z') + p('M12 54q0-18 18-18t18 18') + c(30, 52, 9) + p('M21 52h18M30 52v9') + ojo(27, 24) + ojo(33, 24) + p('M27 32q3 6 6 0') + c(52, 14, 6) + p('M50 12q2-3 4 0t-2 4') + c(45, 24, 1.5),
+    'Vecino del parlante': '<rect x="40" y="10" width="18" height="40" rx="2"/>' + c(49, 20, 5) + c(49, 37, 7) + c(24, 26, 9) + p('M15 24q0-12 9-12t9 12') + p('M16 25h7v4h-6zM25 25h7l-1 4h-6z') + p('M10 56c0-14 6-19 14-19s14 5 14 19') + p('M20 32q4 3 8 0') + p('M8 12v8M4 14v4'),
+    'Paraguas prestado': p('M8 32c2-14 12-20 24-20s22 6 24 20q-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0z') + p('M32 12V8M32 32v18q0 6 6 6t5-6') + p('M12 46v4M20 42v4M50 40v5') + '<rect x="44" y="50" width="10" height="7"/>',
+    'Olla del sancocho': p('M12 28h40l-4 26H16z') + p('M10 28q22-8 44 0') + p('M12 34H6v8h7M52 34h6v8h-7') + p('M30 21v-3h4v3') + p('M22 14q-3-3 0-6M42 14q-3-3 0-6') + p('M22 40q5-4 10 0t10 0') + p('M20 58l4-3M32 59v-3M44 58l-4-3'),
+    'Ruana remendada': p('M32 10L58 40 32 56 6 40z') + p('M27 20l5 6 5-6') + p('M12 46v5M19 50v5M26 54v5M38 54v5M45 50v5M52 46v5') + '<rect x="17" y="34" width="9" height="8"/><rect x="38" y="30" width="8" height="9"/>' + p('M32 32v20'),
+    'Cometa rebelde': p('M36 6L52 24 34 42 20 22z') + p('M36 6l-2 36M20 22l32 2') + p('M34 42q-8 4-4 9t-6 7') + p('M27 46l6 3M26 53l5 3') + ojo(31, 20) + ojo(40, 21) + p('M8 12q4-4 8 0M50 48q4-4 8 0'),
+    'Cabina del cable': p('M4 10l56 8') + p('M32 14v8') + '<rect x="16" y="22" width="32" height="24" rx="5"/>' + p('M16 36h32M27 22v14M38 22v14') + p('M4 56l10-6 8 4 12-6 10 6 8-4 8 6') + c(32, 14, 2),
+    'Mirador con neblina': p('M6 42h52M6 50h52M12 42v14M24 42v14M40 42v14M52 42v14') + p('M8 14q6-5 12 0t12 0 12 0 12 0M14 24q6-5 12 0t12 0 12 0') + p('M28 42v-5h8v5M24 30h16v7H24z') + c(28, 33, 1) + c(36, 33, 1),
+    'Patio de las velitas': p('M6 30h52M10 30V12h44v18') + p('M26 30V20a6 6 0 0 1 12 0v10') + p('M12 44v10M22 42v12M32 44v10M42 42v12M52 44v10') + p('M12 40q-3-3 0-6 3 3 0 6zM22 38q-3-3 0-6 3 3 0 6zM32 40q-3-3 0-6 3 3 0 6zM42 38q-3-3 0-6 3 3 0 6zM52 40q-3-3 0-6 3 3 0 6z') + p('M6 56h52'),
+    'Escalera de mil pasos': p('M8 56h10v-7h9v-7h9v-7h9v-7h9v-7h6') + p('M8 40V26l8-6 8 6v10') + p('M42 56V46h14v10') + p('M13 28h5v5h-5zM46 49h5v4h-5z') + p('M30 18q4-4 8 0M20 10q4-4 8 0')
   };
 })();

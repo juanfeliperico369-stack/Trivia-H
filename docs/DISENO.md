@@ -1,9 +1,24 @@
-# Cartas para Historias — documento de diseño (idea original de OneZero)
+# Cartas para Historias — documento de diseño (creado por OneZero)
 *Nombre provisional: **HILVANA** (de «hilvanar» una historia; 19‑dic‑2026). Otras propuestas: "Hilo", "Cuentacartas", "Relato Rápido", "Nexo de Historias". Desde la 2.0 manda el § 0; lo demás sigue vigente para los modos en grupo.*
 
 ## 0. Cómo es la 2.0
 
-**Dos juegos con las mismas 50 cartas.** Solo: coser cartas en la campaña. Con tu gente: contar historias en voz alta.
+**Dos juegos con las mismas 50 cartas.** Solo: coser cartas en la campaña. Con tu gente: contar historias en voz alta. Desde la 2.2.1, los modos en grupo suman el mazo «Del barrio» (12 cartas y 12 propósitos), que se puede apagar.
+
+**Puntadas secretas (2.2.1, `juego/secretos.js`).** Seis sorpresas que no cambian la campaña:
+
+| Puntada | Cómo sale |
+|---|---|
+| La carta que faltaba | Siete toques al nombre del juego: la Polilla entra al mazo de «Con tu gente» |
+| Cosquillas | Cinco toques a tu retrato en la portada |
+| Medianoche | Abrir la portada entre las 12 y la 1 |
+| Fecha bordada | Abrirla el 7 u 8 de diciembre, el 28 de diciembre o el 31 de octubre |
+| Invitada de honor | Un jugador que se llame «La Polilla» |
+| La respuesta | Coser 42 cartas en el Hilo infinito |
+
+Cada una da 5 carretes. Al hallar la primera aparece la lista en la portada, con las pistas de las demás.
+
+**Reglas del mazo «Del barrio»:** escenas de barrio de montaña que se entienden afuera, sin marcas ni nombres ajenos. Los guiños de sus propósitos son a cuentos y leyendas, siempre con palabras propias.
 
 **Coser.** Cada carta lleva dos de ocho hilos: Misterio, Risa, Susto, Viaje, Magia, Corazón, Ingenio y Fiesta. Dos cartas se unen si comparten al menos uno.
 

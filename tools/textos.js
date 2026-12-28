@@ -8,7 +8,7 @@ const H = require(path.join(J, 'hilos.js')), C = require(path.join(J, 'coleccion
 const mete = s => { if (typeof s === 'string' && s && l.indexOf(s) < 0) l.push(s); };
 W.HISTORIAS.cartas.forEach(c => mete(c[2])); mete('La Polilla'); Object.values(H.HILOS).forEach(h => mete(h.n));
 // en el código: T('…'), también con condición, y las listas de textos que se traducen al pintar
-for (const f of ['nucleo.js', 'solo.js', 'tienda.js', 'mesa.js']) {
+for (const f of ['nucleo.js', 'secretos.js', 'solo.js', 'tienda.js', 'mesa.js']) {
   const s = leer(f), re = /'((?:[^'\\\n]|\\.)*)'/g; let m;
   while ((m = re.exec(s))) {
     const t = m[1], antes = s.slice(Math.max(0, m.index - 60), m.index);

@@ -2,7 +2,7 @@
  * El grupo decide si la historia fue verosímil. Sin internet y sin datos personales: los nombres se quedan en este dispositivo. */
 (function () {
   'use strict';
-  const { T, C, S: SON, K, ACC, $, esc, limpiar, aviso, ver, barra, btn, compartir, cuenta, capa, quitarCapa } = window.HV, H = window.HISTORIAS, E = window.HILVANA_ESP, U = window.Solo;
+  const { T, C, S: SON, K, ACC, $, esc, limpiar, aviso, ver, barra, btn, compartir, cuenta, capa, quitarCapa } = window.HV, H = window.HISTORIAS, E = window.HILVANA_ESP, U = window.Solo, SEC = window.Secretos;
   const MODOS = {
     clasico: { n: 'Clásico', d: 'Recibes un personaje, un objeto y un lugar. Cuenta una historia completa con los tres.', t: 60, tiempos: [30, 45, 60, 75, 90] },
     orden: { n: 'En orden', d: 'Como el clásico, pero las cartas se usan en el orden en que salieron. Más difícil, más puntos.', t: 75, tiempos: [45, 60, 75, 90] },
@@ -11,25 +11,27 @@
     clasificatoria: { n: 'Clasificatoria', d: 'La cadena con 3 vidas. Si no logras seguir la historia, pierdes una. Gana quien quede en pie.', t: 20, cadena: true, vidas: 3, tiempos: [10, 15, 20, 30] }
   };
   const CONTEXTOS = { azar: 'Propósito al azar', grupo: 'El grupo lo escribe', ambos: 'Los dos' };
-  const CLAVE = 'hilvana.v1', IX = new Map(H.cartas.map((c, i) => [c[2], i]));
-  let CFG = { modo: 'clasico', tiempo: 60, meta: 10, contexto: 'azar', jugadores: [1, 2, 3].map(n => T('Jugador {0}', n)), esp: E.validar(), guia: true };
+  const CLAVE = 'hilvana.v1', IX = new Map(H.cartas.map((c, i) => [c[2], i])), POL = ['personaje', '', 'La Polilla']; IX.set(POL[2], 'P');
+  let CFG = { modo: 'clasico', tiempo: 60, meta: 10, contexto: 'azar', jugadores: [1, 2, 3].map(n => T('Jugador {0}', n)), esp: E.validar(), guia: true, barrio: true };
   const g = window.HV.leer(CLAVE); // configuración guardada (validada)
   if (g && Object.prototype.hasOwnProperty.call(MODOS, g.modo)) {
     CFG.modo = g.modo; CFG.tiempo = MODOS[g.modo].tiempos.indexOf(+g.tiempo) >= 0 ? +g.tiempo : MODOS[g.modo].t;
     CFG.meta = [5, 10, 15].indexOf(+g.meta) >= 0 ? +g.meta : 10; CFG.contexto = Object.prototype.hasOwnProperty.call(CONTEXTOS, g.contexto) ? g.contexto : 'azar';
-    if (g.esp) CFG.esp = E.validar(g.esp); CFG.guia = g.guia !== false;
+    if (g.esp) CFG.esp = E.validar(g.esp); CFG.guia = g.guia !== false; CFG.barrio = g.barrio !== false;
     if (Array.isArray(g.jugadores) && g.jugadores.length >= 2) CFG.jugadores = g.jugadores.slice(0, 10).map(n => limpiar(n) || T('Jugador'));
   }
   const guardar = () => window.HV.escribir(CLAVE, CFG);
   let S = null, cta = null;
   const barajar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Las 50 de siempre, las 12 del barrio si están puestas y la carta secreta si ya apareció
+  const mazo = () => barajar(H.cartas.slice(0, CFG.barrio ? 62 : 50).concat(SEC.tiene('polilla') ? [POL] : [])), papeles = () => barajar(H.propositos.slice(0, CFG.barrio ? 112 : 100));
   function sacar(tipo) {
-    if (!S.mazo.length) S.mazo = barajar(H.cartas.slice());
+    if (!S.mazo.length) S.mazo = mazo();
     if (!tipo) return S.mazo.pop();
-    let i = S.mazo.findIndex(c => c[0] === tipo); if (i < 0) { S.mazo = barajar(H.cartas.slice()); i = S.mazo.findIndex(c => c[0] === tipo); }
+    let i = S.mazo.findIndex(c => c[0] === tipo); if (i < 0) { S.mazo = mazo(); i = S.mazo.findIndex(c => c[0] === tipo); }
     return S.mazo.splice(i, 1)[0];
   }
-  const proposito = () => { if (!S.props.length) S.props = barajar(H.propositos.slice()); return S.props.pop(); };
+  const proposito = () => { if (!S.props.length) S.props = papeles(); return S.props.pop(); };
   const carta = (c, n, x) => window.HV.carta(IX.get(c[2]), { n, extra: x });
   const nodo = c => '<span class="n">' + K.svg(IX.get(c[2])) + esc(T(c[2])) + '</span>', hilo = () => '<div class="hilo">' + S.hilo.map(x => nodo(x.c)).join('<span class="s">┄</span>') + '</div>';
   const campo = t => '<p class="campo">' + esc(T(t)) + '</p>', activos = () => S.jug.filter(j => !j.fuera);
@@ -54,6 +56,7 @@
     poner(barra(T('Con tu gente'), '') + campo('Modo') + chips('mModo', Object.keys(MODOS).map(k => [k, T(MODOS[k].n)]), k => CFG.modo === k) + '<p class="nota">' + esc(T(M.d)) + '</p>' +
       campo('De qué trata la historia') + chips('mContexto', Object.keys(CONTEXTOS).map(k => [k, T(CONTEXTOS[k])]), k => CFG.contexto === k) + campo('Tiempo por turno') + chips('mTiempo', M.tiempos.map(t => [t, t + ' s']), t => CFG.tiempo === t) +
       (M.vidas ? '' : campo('Gana quien llegue a') + chips('mMeta', [5, 10, 15].map(m => [m, T('{0} puntos', m)]), m => CFG.meta === m)) + (CFG.modo === 'rapido' ? '' : campo('Cartas especiales') + chips('mEsp', Object.keys(E.OPCIONES).map(k => [k, T(E.OPCIONES[k])]), k => CFG.esp.indexOf(k) >= 0)) +
+      campo('Mazo extra') + chips('mBarrio', [['si', T('Del barrio')]], () => CFG.barrio) + '<p class="nota">' + esc(T('12 cartas y 12 propósitos con sabor a barrio de montaña.')) + '</p>' +
       campo('Jugadores') + CFG.jugadores.map((n, i) => '<div class="fila"><input type="text" data-i="' + i + '" value="' + esc(n) + '" maxlength="16" aria-label="' + esc(T('Jugador {0}', i + 1)) + '" autocomplete="off"><button class="mini" data-a="mQuitar" data-i="' + i + '" aria-label="' + esc(T('Quitar')) + '"' + (CFG.jugadores.length <= 2 ? ' disabled' : '') + '>✕</button></div>').join('') +
       '<button class="btn sec" data-a="mMas"' + (CFG.jugadores.length >= 10 ? ' disabled' : '') + '>+ ' + esc(T('Agregar jugador')) + '</button>' + btn('mEmpezar', esc(T('Empezar')), 'hilo') + btn('mComo', esc(T('Cómo se juega')), 'sec'), 'config'); window.scrollTo(0, y);
   }
@@ -64,8 +67,8 @@
       '<div class="cartas peq">' + [0, 17, 34].map(i => window.HV.carta(i)).join('') + '</div>' + btn('mGuiar', esc(T('Jugar una partida guiada')), 'hilo') + '</div>', U.clase('mesa', U.tomoHoy()), inicio);
   }
   function empezar() {
-    guardar(); const M = MODOS[CFG.modo];
-    S = { guia: CFG.guia, modo: CFG.modo, M, t: CFG.tiempo, meta: CFG.meta, mazo: barajar(H.cartas.slice()), props: barajar(H.propositos.slice()), turno: 0, hilo: [], historias: [], prev: null, ctx: '', prop: '', jug: CFG.jugadores.map((n, i) => ({ nombre: limpiar(n) || T('Jugador {0}', i + 1), pts: 0, vidas: M.vidas || 0, fuera: false })) };
+    guardar(); const M = MODOS[CFG.modo], pol = [POL[2], T(POL[2])].map(x => x.toLowerCase()); if (CFG.jugadores.some(n => pol.indexOf(limpiar(n).toLowerCase()) >= 0 || /^polilla$/i.test(limpiar(n)))) SEC.halla('invitada', true);
+    S = { guia: CFG.guia, modo: CFG.modo, M, t: CFG.tiempo, meta: CFG.meta, mazo: mazo(), props: papeles(), turno: 0, hilo: [], historias: [], prev: null, ctx: '', prop: '', jug: CFG.jugadores.map((n, i) => ({ nombre: limpiar(n) || T('Jugador {0}', i + 1), pts: 0, vidas: M.vidas || 0, fuera: false })) };
     S.prop = proposito(); if (CFG.contexto === 'azar') return cubierta();
     poner('<h2>' + esc(T('El contexto del grupo')) + '</h2><p class="lema">' + esc(T('Pónganse de acuerdo: ¿dónde, cuándo o con qué tono pasa la historia?')) + '</p><input type="text" id="ctx" maxlength="90" placeholder="' + esc(T('Ej.: en un pueblo, en Navidad')) + '" aria-label="' + esc(T('El contexto del grupo')) + '" autocomplete="off">' +
       (CFG.contexto === 'ambos' ? campo('Y el propósito al azar') + papel() : '') + btn('mCtx', esc(T('Listo')), 'hilo') + btn('mesa', esc(T('Volver')), 'sec'), 'centro'); $('#ctx').focus();
@@ -120,7 +123,7 @@
   const cfg = f => b => { f(b); guardar(); SON.fx('toca'); inicio(); };
   Object.assign(ACC, {
     mesa: inicio, mComo: como, mEmpezar: empezar, mVer: verCartas, mContar: contar, mCtx: ctxListo, mDeshacer: deshacer, mSalir: salir, mCompartir: () => compartir(textoHistoria()), mFuera: () => { cuenta.pausa = false; quitarCapa(); inicio(); },
-    mModo: cfg(b => { CFG.modo = b.dataset.v; CFG.tiempo = MODOS[CFG.modo].t; }), mContexto: cfg(b => { CFG.contexto = b.dataset.v; }), mTiempo: cfg(b => { CFG.tiempo = +b.dataset.v; }), mMeta: cfg(b => { CFG.meta = +b.dataset.v; }),
+    mModo: cfg(b => { CFG.modo = b.dataset.v; CFG.tiempo = MODOS[CFG.modo].t; }), mContexto: cfg(b => { CFG.contexto = b.dataset.v; }), mTiempo: cfg(b => { CFG.tiempo = +b.dataset.v; }), mBarrio: cfg(() => { CFG.barrio = !CFG.barrio; }), mMeta: cfg(b => { CFG.meta = +b.dataset.v; }),
     mMas: cfg(() => { if (CFG.jugadores.length < 10) CFG.jugadores.push(T('Jugador {0}', CFG.jugadores.length + 1)); }), mQuitar: cfg(b => { if (CFG.jugadores.length > 2) CFG.jugadores.splice(+b.dataset.i, 1); }),
     mEsp: cfg(b => { const k = b.dataset.v, i = CFG.esp.indexOf(k); if (i >= 0) CFG.esp.splice(i, 1); else CFG.esp.push(k); }), mGuiar: () => { CFG.guia = true; empezar(); }, mSinGuia: b => { finGuia(); const x = b.closest('.guia'); if (x) x.remove(); },
     mTermine: () => votar(false), mVoto: b => voto(b.dataset.v, b.dataset.x === '1'), mCambiar: b => { const i = +b.dataset.i; if (S.cambio || !S.mias[i]) return; S.mias[i] = sacar(S.M.cadena ? null : S.mias[i][0]); S.cambio = true; SON.fx('pasa'); aviso(T('Carta cambiada')); pintarVer(); }, mProp: () => { S.prop = proposito(); cubierta(); }

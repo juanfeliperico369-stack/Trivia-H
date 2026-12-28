@@ -1,9 +1,10 @@
 # Relevo y prompt de HILVANA (nombre provisional) · Cartas para Historias
 
-> **Estado (25‑dic‑2026): versión 2.2.0, completa,** unida a `main` (PR #5). La página oficial ya tiene la 2.2.0; `main` está al día. Detalle: `docs/REPORTE-ESTADO.md`.
+> **Estado (28‑dic‑2026): versión 2.2.1, completa y firmada,** en la rama `claude/confident-turing-nh28px`. ⏳ Unirla a `main` y publicarla espera el permiso del autor; la página oficial y `main` tienen la 2.2.0.
+> **Lo nuevo (2.2.1):** el mazo «Del barrio» (cartas 50 a 61 y propósitos 100 a 111 de `contenido.js`, solo en «Con tu gente») y seis puntadas secretas (`juego/secretos.js`). La campaña usa solo las cartas 0 a 49: no cambies su orden. Detalle: `docs/REPORTE-ESTADO.md`.
 > **Lo que sigue, en orden:** 1) la auditoría de otra IA (`docs/PROMPT-AUDITORIA.md`), que evalúa todo, y corregir lo que halle; 2) la mudanza a un repositorio privado (`docs/MUDANZA.md`), antes o después; 3) lo que el autor corrija después de probar la APK firmada; 4) la llave nueva en los secretos de GitHub (👤) y, si se quiere, la etiqueta; 5) anuncios, compras y app de iPhone cuando existan las cuentas; 6) decidir si el programa de Steam lleva navegador propio.
 > **Arte (2.2.0):** todo sale de `juego/escenas.js`: `mano()` tuerce el trazo, `retazo()` hace la tela de los lugares y `tinta()` los personajes y objetos. Las reglas para no caer en lo genérico están en `docs/DISENO.md`. El ícono sale de `tools/icono.js`.
-> **Mapa del código:** la skill `hilvana-desarrollo`. **Comprobar:** `node tools/textos.js`, `node tools/semillas.js` y `node tools/bot.js campana|gente|idiomas` (se pueden correr a la vez).
+> **Mapa del código:** la skill `hilvana-desarrollo`. **Comprobar:** `node tools/textos.js`, `node tools/semillas.js` y `node tools/bot.js campana|gente|secretos|idiomas` (se pueden correr a la vez).
 > **Publicar en `gh-pages`** (cada vez con permiso del autor): `bash tools/escritorio.sh`, `node tools/build.js`, copia `dist/web/` encima sin borrar las `descargas/` viejas, y corre `node tools/descargas.js <gh-pages>/descargas`.
 > **APK:** `bash tools/apk.sh`, con `ANDROID_BT`, `ANDROID_JAR`, `HILVANA_KS` y `HILVANA_KS_PASS`; con `--prueba` usa una llave desechable y otro paquete, y se instala al lado de la publicada. La llave de verdad la tiene el titular.
 > **AAB de Google Play:** `bash tools/aab.sh`, con las mismas variables (`--prueba` lo arma sin firmar). La etiqueta `vX.Y.Z` arma y firma los dos. **Tiendas:** `docs/FICHA-TIENDAS.md` y `node tools/capturas.js <idioma>`.
@@ -18,8 +19,8 @@
 
 ## El prompt
 
-Eres la IA encargada de **HILVANA** (nombre provisional), un juego de cartas para contar historias. Es una idea
-original de **OneZero (Infinite Tree)**, el mismo autor de *Nexus Caos*. Vas a trabajar en relevo con otras IA,
+Eres la IA encargada de **HILVANA** (nombre provisional), un juego de cartas para contar historias. Es creación
+de **OneZero (Infinite Tree)**, el mismo autor de *Nexus Caos*. Vas a trabajar en relevo con otras IA,
 como si fueran una sola: lo que hagas debe quedar escrito para que otra pueda seguir sin preguntar.
 
 ### 1. La idea del autor (no la cambies sin preguntarle)
