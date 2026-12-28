@@ -2,7 +2,7 @@
  * Las cuentas están en hilos.js, la historia en historia.js y lo que se gana en coleccion.js. */
 (function () {
   'use strict';
-  const { T, C, S, K, H, CA, ACC, $, esc, ver, capa, quitarCapa, aviso, cuenta, nombre, carta, EST, barra, btn } = window.HV, HI = window.HILVANA_HISTORIA, SEC = window.Secretos;
+  const { T, C, S, K, H, CA, ACC, $, esc, ver, capa, quitarCapa, aviso, enMano, foco, di, cuenta, nombre, carta, EST, barra, btn } = window.HV, HI = window.HILVANA_HISTORIA, SEC = window.Secretos;
   const P = () => C.P, tomoDe = n => Math.floor((n - 1) / 10), tomoHoy = () => { const n = C.siguiente(); return n ? tomoDe(n) : 9; };
   const clase = (c, t) => c + ' tomo-' + t;
 
@@ -63,10 +63,13 @@
   function hoja(n) {
     const x = H.NIVELES[n - 1], tm = HI.tomos[x.t], o = C.CAMINO[n - 1], gan = P().camp[n]; S.fx('pasa');
     capa('<small class="cinta">' + esc(T('Nivel {0}', n)) + '</small><h2>' + esc(T(TITU[x.tipo])) + '</h2>' + (x.tipo === 'duelo' ? '<div class="reto">' + K.retrato(String(tm.guarda), 'gr') + '<p class="globo">' + esc(T(tm.reta)) + '</p></div>' : '') +
-      '<p>' + esc(T(LEY[x.tipo])) + '</p>' + (x.tipo === 'duelo' ? '' : '<ol class="pide">' + [0, 1, 2].map(p => '<li>' + esc(pide(H.vineta(n, p))) + '</li>').join('') + '</ol>') + EST(gan || 0) +
+      '<p>' + esc(T(LEY[x.tipo])) + '</p>' + (n === 1 && gan == null ? hilos() : '') + (x.tipo === 'duelo' ? '' : '<p class="nota">' + esc(T('Este nivel son tres viñetas:')) + '</p><ol class="pide">' + [0, 1, 2].map(p => '<li>' + esc(pide(H.vineta(n, p))) + '</li>').join('') + '</ol>') + EST(gan || 0) +
       (gan ? '' : '<p class="prem">' + muestra(o, true) + '<span>' + esc(T('Al superarlo ganas')) + '<b>' + esc(nombreObj(o)) + '</b></span></p>') +
-      btn('jugar', esc(T('Jugar')), 'hilo', n) + btn('cerrar', esc(T('Volver')), 'sec'));
+      btn('jugar', esc(T('Jugar')), 'hilo', n) + (n === 1 && gan == null ? '' : btn('hilos', esc(T('Los ocho hilos')), 'sec', n)) + btn('cerrar', esc(T('Volver')), 'sec'));
   }
+  // Los ocho hilos con su nombre: salen antes del nivel 1 y en la hoja de cada nivel
+  const hilos = () => '<p class="nota">' + esc(T('Cada carta lleva dos. Dos cartas se cosen si comparten uno.')) + '</p><p class="ocho">' + H.LETRAS.map(h => '<span>' + K.simbolo(h) + esc(T(H.HILOS[h].n)) + '</span>').join('') + '</p>';
+  ACC.hilos = b => { const n = +b.dataset.v; capa('<h2>' + esc(T('Los ocho hilos')) + '</h2>' + hilos() + btn('cerrar', esc(T('Volver')), 'hilo'), () => hoja(n)); };
   const nombreObj = o => o.tipo === 'retrato' ? nombre(o.id === 'P' ? 'P' : +o.id) : T(C.NOMBRES[o.tipo][o.id]);
   // Muestra pequeña de un objeto de la colección
   function muestra(o, solo) {
@@ -81,7 +84,7 @@
   function vineta() { J.v = J.modo === 'dia' ? H.delDia(J.dia) : J.modo === 'noche' ? H.noche(J.k) : H.vineta(J.n, J.p); J.cad = J.v.ini != null ? [J.v.ini] : []; J.senal = -1; mesa(); }
   function mesa() {
     const v = J.v, camp = J.modo === 'camp', t = camp ? J.x.t : J.modo === 'dia' ? 4 : 10;
-    ver('<div class="pag juego">' + barra(camp ? T('Nivel {0}', J.n) : J.modo === 'dia' ? T('Hilo del día') : T('Noche {0}', J.k + 1), !camp ? '' : '<span class="tres">' + [0, 1, 2].map(k => '<i class="' + (k < J.p ? 'si' : k === J.p ? 'ya' : '') + '"></i>').join('') + '</span>', 'dejar') +
+    ver('<div class="pag juego">' + barra(camp ? T('Nivel {0}', J.n) : J.modo === 'dia' ? T('Hilo del día') : T('Noche {0}', J.k + 1), !camp ? '' : '<b class="van" aria-label="' + esc(T('Viñeta {0} de {1}', J.p + 1, 3)) + '">' + (J.p + 1) + '/3</b><span class="tres">' + [0, 1, 2].map(k => '<i class="' + (k < J.p ? 'si' : k === J.p ? 'ya' : '') + '"></i>').join('') + '</span>', 'dejar') +
       '<div class="pedido"><span>' + (v.hilo ? K.simbolo(v.hilo) : v.corte ? '<span class="tach">' + K.simbolo(v.corte) + '</span>' : '') + '<b>' + esc(pide(v)) + '</b></span>' + (v.corte ? '<small>' + esc(T('{0} no cose aquí', T(H.HILOS[v.corte].n))) + '</small>' : '') + '</div>' +
       (v.seg ? '<div class="mecha" role="timer"><i id="mecha"></i><b id="seg"></b></div>' : '') + '<div id="tira" class="tira"></div><div class="cuentas"><b id="pts">0</b><span id="combo"></span></div><div id="mano" class="mano"></div>' +
       '<div class="pie">' + btn('descose', esc(T('Descoser')), 'sec') + btn('pista', esc(T('Pista')), 'sec') + '<button id="cierra" class="btn hilo" data-a="cierraV" disabled>' + esc(T('Cerrar historia')) + '</button></div></div>', clase('', t), ACC.dejar);
@@ -95,10 +98,14 @@
     if (fin != null) h += '<span class="nudo hueco"></span>' + carta(fin, { hilos: true, extra: 'mini meta' }); else h += '<span class="hueco-c"></span>'; return h;
   }
   function refresca(nueva) {
-    const v = J.v, L = H.leer(J.cad, v.corte) || { pts: 0, ps: [] }, ok = J.cad.length > 0 && H.cumple(v, J.cad), e = $('#tira');
+    const v = J.v, L = H.leer(J.cad, v.corte) || { pts: 0, ps: [] }, ok = J.cad.length > 0 && H.cumple(v, J.cad), e = $('#tira'), fo = enMano(), quedan = v.mano.filter(c => J.cad.indexOf(c) < 0);
     e.innerHTML = tira(J.cad, v.corte, v.fin, nueva); const u = e.querySelectorAll('.carta:not(.meta)'); if (u.length) e.scrollLeft = u[u.length - 1].offsetLeft - e.clientWidth / 2 + 30; else e.scrollLeft = 0;
-    $('#mano').innerHTML = v.mano.filter(c => J.cad.indexOf(c) < 0).map(c => '<button class="toma' + (J.senal === c ? ' senal' : '') + '" data-a="pone" data-v="' + c + '">' + carta(c, { hilos: true, extra: 'med' }) + '</button>').join('');
-    $('#pts').textContent = T('{0} puntos', L.pts); const m = L.ps.length ? L.ps[L.ps.length - 1].mult : 0; $('#combo').textContent = m > 1 ? T('combo') + ' ×' + m : ''; $('#cierra').disabled = !ok; $('#cierra').classList.toggle('late', ok);
+    $('#mano').innerHTML = quedan.map(c => '<button class="toma' + (J.senal === c ? ' senal' : '') + '" data-a="pone" data-v="' + c + '">' + carta(c, { hilos: true, extra: 'med' }) + '</button>').join('');
+    $('#pts').textContent = T('{0} puntos', L.pts); const m = L.ps.length ? L.ps[L.ps.length - 1].mult : 0; $('#combo').textContent = m > 1 ? T('combo') + ' ×' + m : ''; $('#cierra').disabled = !ok; $('#cierra').classList.toggle('late', ok); foco(fo);
+    if (J.cad.length) di(nombre(J.cad[J.cad.length - 1]) + '. ' + T('{0} puntos', L.pts) + (ok ? '. ' + T('Ya puedes cerrarla') : ''));
+    // Sin jugadas y sin poder cerrar: se señala la salida en vez de dejar a la persona mirando
+    clearTimeout(refresca.t); const sin = !ok && J.cad.length > (v.ini != null ? 1 : 0) && quedan.every(c => H.impide(v, J.cad, c)), des = $('[data-a=descose]'); des.classList.remove('late');
+    if (sin) { const cad = J.cad, k = cad.length; refresca.t = setTimeout(() => { if (J && J.cad === cad && cad.length === k && des.isConnected && !$('.velo')) { des.classList.add('late'); aviso(T('Por aquí no sale: descose una puntada'), 3500); } }, 1500); }
   }
   const GOLPES = ['', '', 'ZAS!', 'PUM!', 'CRAC!', 'BRAM!'];
   function sonar(p) { S.fx(p.doble ? 'doble' : 'cose', p.mult); S.vibrar(p.doble ? [15, 30, 25] : 15); if (p.mult > 1) K.golpe(GOLPES[p.mult], C.puesto('golpe'), p.pts); }
@@ -108,7 +115,7 @@
   ACC.descose = () => { if (J.cad.length > (J.v.ini != null ? 1 : 0)) { J.cad.pop(); J.senal = -1; S.fx('suelta'); refresca(); } };
   // La pista muestra la siguiente carta de la mejor historia que todavía se puede armar
   ACC.pista = () => { let q = H.resolver(J.v, J.cad).mejor; if (!q || q.cad.length <= J.cad.length) { if (H.cumple(J.v, J.cad)) return aviso(T('Ya puedes cerrarla')); return aviso(T('Por aquí no sale: descose una puntada')); } J.pista = true; J.senal = q.cad[J.cad.length]; S.fx('toca'); refresca(); };
-  ACC.dejar = () => { if (J && J.reloj) cuenta.pausa = true; capa('<h2>' + esc(T('¿Dejar la partida?')) + '</h2><p>' + esc(T('Lo de este nivel se pierde. Lo demás queda guardado.')) + '</p>' + btn('cerrar', esc(T('Seguir jugando')), 'hilo') + btn('fuera', esc(T('Salir')), 'sec'), () => { cuenta.pausa = false; }); };
+  ACC.dejar = () => { cuenta.pausa = true; capa('<h2>' + esc(T('¿Dejar la partida?')) + '</h2><p>' + esc(T('Lo de este nivel se pierde. Lo demás queda guardado.')) + '</p>' + btn('cerrar', esc(T('Seguir jugando')), 'hilo') + btn('fuera', esc(T('Salir')), 'sec'), () => { cuenta.pausa = false; }); };
   ACC.fuera = () => { cuenta.pausa = false; quitarCapa(); const camp = J && J.modo === 'camp' || D && D.n, noc = J && J.modo === 'noche'; J = null; D = null; camp ? mapa() : noc ? noches() : inicio(); };
   function seAcabo() { capa('<div class="fija"></div><h2>' + esc(T('Se acabó el tiempo')) + '</h2><p>' + esc(T('La historia quedó a medias. Eso es justo lo que ella busca.')) + '</p>' + btn('otraV', esc(T('Otra vez')), 'hilo') + (fallos.k >= 3 && !P().camp[J.n] ? btn('saltaN', esc(T('Saltar este nivel')), '') : '') + btn('fuera', esc(T('Salir')), 'sec')); }
   ACC.otraV = () => { quitarCapa(); vineta(); };
@@ -127,7 +134,7 @@
   function finNivel(e, u) {
     const n = (J || D).n, t = tomoDe(n), r = C.nivel(n, e); if (u && u.c.length > 1) { P().libro.push({ n, c: u.c.slice(-12), h: u.h.slice(-11) }); P().libro = P().libro.slice(-40); C.guardar(); }
     J = D = null; pend = { n, t, r, u, ad: r.primera && C.tocaAnuncio() }; fallos.k = 0;
-    ver('<div class="pag centro"><small class="cinta">' + esc(T('Nivel {0}', n)) + '</small><h1>' + esc(T('¡Bien hilada!')) + '</h1>' + EST(e) + (e < 3 ? '<p class="nota">' + esc(T('Tres estrellas: cose dobles y sigue el mismo hilo, sin pistas.')) + '</p>' : '') +
+    ver('<div class="pag centro"><small class="cinta">' + esc(T('Nivel {0}', n)) + '</small><h1>' + esc(T('¡Bien hilada!')) + '</h1>' + EST(e) + (e < 3 ? '<p class="nota">' + esc(T('Tres estrellas: une cartas que compartan sus dos hilos y sigue el mismo hilo, sin pistas.')) + '</p>' : '') +
       (r.item ? '<div class="gana">' + muestra(r.item) + '<p><small>' + esc(T(C.TIPOS[r.item.tipo].n)) + '</small><b>' + esc(nombreObj(r.item)) + '</b></p>' + btn('ponte', esc(T('Usar')), 'chico', r.item.clave) + '</div>' : '') + '<p class="suma">+' + r.xp + ' ' + esc(T('experiencia')) + ' · +' + r.ca + ' <span class="carr"><i></i></span>' + (r.sube ? ' · <b>' + esc(T('Rango {0}', P().rango + 1)) + '</b>' : '') + '</p>' +
       btn('sigueN', esc(n < 100 ? T('Siguiente nivel') : T('Seguir')), 'hilo') + (u && u.c.length > 1 ? historieta(u) + '<div class="dos">' + btn('cuenta', esc(T('Cuéntala en voz alta')), 'ocre') + btn('compartirU', esc(T('Compartir')), '') + '</div>' : '') + '<div class="dos">' + btn('jugar', esc(T('Otra vez')), 'sec', n) + btn('mapaS', esc(T('Mapa')), 'sec') + '</div></div>', clase('', t), () => ACC.mapaS());
     S.fx('logro'); S.vibrar([40, 40, 80]); contando = u ? Object.assign({ n }, u) : null;
@@ -197,11 +204,12 @@
     S.musica(D.t); refD();
   }
   function refD(nueva) {
-    const vis = D.cad.slice(-7), e = $('#tira'); e.innerHTML = tira(vis, null, null, nueva); e.scrollLeft = e.scrollWidth;
+    const vis = D.cad.slice(-7), e = $('#tira'), fo = enMano(); if (fo >= 0) D.foco = fo; e.innerHTML = tira(vis, null, null, nueva); e.scrollLeft = e.scrollWidth;
     if (!D.inf) { $('#vy').textContent = '♥'.repeat(D.vy) + '♡'.repeat(3 - D.vy); $('#vr').textContent = '♥'.repeat(D.vr) + '♡'.repeat(3 - D.vr); }
     $('#pd').innerHTML = D.corte ? '<span><span class="tach">' + K.simbolo(D.corte) + '</span><b>' + esc(T('{0} no cose aquí', T(H.HILOS[D.corte].n))) + '</b></span>' : '<span><b>' + esc(D.inf ? T('Cada puntada da tiempo') : D.yo ? T('Te toca') : T('Turno de {0}', nombre(D.rival))) + '</b></span>';
     $('#mano').innerHTML = D.mano.map(c => '<button class="toma" data-a="poneD" data-v="' + c + '"' + (D.yo ? '' : ' disabled') + '>' + carta(c, { hilos: true, extra: 'med' }) + '</button>').join('');
     $('#pts').textContent = T('{0} puntos', D.pts); $('#combo').textContent = D.run.mult > 1 ? T('combo') + ' ×' + D.run.mult : ''; const q = $('#ptsD'); if (q) q.textContent = D.cont;
+    if (D.yo && D.foco >= 0) { foco(D.foco); D.foco = -1; } if (nueva) di(nombre(D.cad[D.cad.length - 1]) + '. ' + T('{0} puntos', D.pts));
   }
   const mecha = (s, q) => { const m = $('#mecha'); if (m) { m.style.transform = 'scaleX(' + q.toFixed(3) + ')'; $('#seg').textContent = s; m.parentNode.classList.toggle('urge', s <= 4); } };
   function turnoYo() { D.yo = true; D.mano = H.manoViva(D.cad, D.mano, D.pool, 5, Math.random, D.corte); refD(); const d = D; D.reloj = cuenta(D.seg, mecha, () => { if (D === d) pierdeVida(true); }); }

@@ -1,6 +1,6 @@
 # Prompt para la IA que audita HILVANA
 
-*Cópialo entero en una sesión nueva, con una IA distinta a la que hizo el juego y con acceso a este repositorio. 28‑dic‑2026, versión 2.2.1.*
+*Cópialo entero en una sesión nueva, con una IA distinta a la que hizo el juego y con acceso a este repositorio. 28‑dic‑2026, versión 2.2.2.*
 
 ---
 
@@ -210,4 +210,4 @@ Qué haría yo:                                Esfuerzo: horas aproximadas
 - ¿Hay algo que exageraste para parecer duro? Corrígelo.
 - ¿`00-RESUMEN.md` lo entiende alguien que no programa, en 2 minutos?
 
-Al terminar, abre el PR «Auditoría externa de HILVANA 2.2.1» y dile al autor, en 10 líneas o menos: el veredicto, lo más grave, lo mejor y lo primero que debe hacer.
+Al terminar, abre el PR «Auditoría externa de HILVANA 2.2.2» y dile al autor, en 10 líneas o menos: el veredicto, lo más grave, lo mejor y lo primero que debe hacer.

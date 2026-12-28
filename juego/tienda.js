@@ -27,7 +27,7 @@
   function tienda() {
     const web = G.canal === 'web', pago = C.esPago(), lista = Object.entries(G.tiendas);
     ver('<div class="pag tienda-p">' + barra(T('Tienda'), U.carretes()) + K.vineta(1, 38, 6, 360, 180) +
-      (web ? '<section class="marco of"><h3>' + esc(T('Aquí todo está abierto')) + '</h3><p>' + esc(T('En la página oficial y en las descargas para computador el juego es gratis y completo. Los cien objetos ya son tuyos.')) + '</p>' + btn('abrir', esc(T('Descargar para Windows, Mac o Linux')), 'hilo', G.descargas) + '</section>' :
+      (web ? '<section class="marco of"><h3>' + esc(T('Aquí todo está abierto')) + '</h3><p>' + esc(T('En la página oficial y en sus descargas el juego es gratis y completo. Los cien objetos ya son tuyos.')) + '</p>' + btn('abrir', esc(T('Descargar para Windows, Mac o Linux')), 'hilo', G.descargas) + '</section>' :
         pago || C.P.completo ? '<section class="marco of"><h3>' + esc(T('Tienes el juego completo')) + '</h3><p>' + esc(T('Todo abierto, sin anuncios, para siempre. Gracias.')) + '</p></section>' :
           '<section class="marco of"><h3>' + esc(T('Todo abierto')) + ' · ' + esc(G.precio) + '</h3><p>' + esc(T('Los cien objetos, los diez tomos y sin anuncios. Se paga una sola vez.')) + '</p>' + btn('compra', esc(T('Abrir todo')) + ' · ' + esc(G.precio), 'hilo', 'completo') + btn('restaura', esc(T('Ya lo compré')), 'sec') + '</section><section class="marco of"><h3>' + esc(T('O gánalo jugando')) + '</h3><p>' + esc(T('Cada nivel de la campaña da un objeto. Al terminarla lo tienes todo sin pagar nada.')) + '</p>' + btn('coleccion', esc(T('Ver la colección')), '') + '</section>') +
       (pago ? '' : G.canal !== 'web' ? '<section class="marco of"><h3>' + esc(T('Donar')) + '</h3><p>' + esc(T('Es opcional y no cambia el juego.')) + '</p><div class="cuatro-b">' + [1, 3, 5, 10].map(n => btn('compra', n + ' USD', 'chico', 'donar_' + n)).join('') + '</div></section>' :
@@ -51,7 +51,7 @@
     let x = null; try { const s = $('#copia').value.trim(); if (s.indexOf('HILVANA2:') === 0 && s.length < 60000) x = JSON.parse(atob(s.slice(9))); } catch (e) {} if (!x) return aviso(T('Ese texto no es una partida'));
     x.completo = ''; const o = C.sanear(x), antes = C.P; o.completo = antes.completo; o.donante = antes.donante; poner(o); aviso(T('Partida cargada')); U.inicio();
   };
-  const poner = o => { C.cargar(o, P => window.HV.escribir('hilvana.progreso', P)); C.guardar(); window.HV.vestir(); };
+  const poner = o => { C.cargar(o, window.HV.guardarP); C.guardar(); window.HV.vestir(); };
   ACC.borra = () => capa('<h2>' + esc(T('¿Borrar tu partida?')) + '</h2><p>' + esc(T('Se pierden los niveles, los objetos y el libro. Lo comprado se recupera en la tienda.')) + '</p>' + btn('cerrar', esc(T('No borrar')), 'hilo') + btn('borraSi', esc(T('Borrar todo')), 'sec'));
   ACC.borraSi = () => { poner({ completo: C.P.completo }); aviso(T('Partida borrada')); U.inicio(); };
 })();

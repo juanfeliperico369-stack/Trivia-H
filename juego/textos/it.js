@@ -70,6 +70,7 @@ Magia
 Cuore
 Ingegno
 Festa
+Non è stato possibile salvare: il dispositivo è pieno o non lo permette. Fai una copia nelle impostazioni.
 Personaggio
 Oggetto
 Luogo
@@ -145,23 +146,27 @@ Cucito fine
 Contro il tempo
 Filo morso
 Duello
-{0} punti di cucito {1}
+{0} punti di cucito: {1}
 {0} carte o più fino alla fine
 {0} carte in ordine
 {0} punti
 {0} carte cucite
+Questo livello ha tre vignette:
 Se lo superi vinci
 Gioca
+Gli otto fili
+Ogni carta ne ha due. Due carte si cuciono se ne condividono uno.
 Notte {0}
+Vignetta {0} di {1}
 {0} non cuce qui
 Scuci
 Aiuto
 Chiudi la storia
 combo
-Non condividono fili
-In ordine: personaggio, oggetto, luogo
 Ora puoi chiuderla
 Di qui non si esce: scuci un punto
+Non condividono fili
+In ordine: personaggio, oggetto, luogo
 Lasciare la partita?
 Perdi i progressi di questo livello. Il resto è salvato.
 Continua a giocare
@@ -171,7 +176,7 @@ La storia è rimasta a metà. È proprio quello che lei cerca.
 Ancora
 Salta questo livello
 Ben cucita!
-Tre stelle: cuci doppio e segui lo stesso filo, senza aiuti.
+Tre stelle: unisci carte che condividono entrambi i fili e segui lo stesso filo, senza aiuti.
 Usa
 esperienza
 Livello successivo
@@ -219,7 +224,7 @@ Impossibile aprire l'acquisto
 Cerco i tuoi acquisti
 Grazie. Davvero.
 Qui è tutto aperto
-Sul sito ufficiale e nelle versioni per computer il gioco è gratis e completo. I cento oggetti sono già tuoi.
+Sul sito ufficiale e nei suoi download il gioco è gratis e completo. I cento oggetti sono già tuoi.
 Scarica per Windows, Mac o Linux
 Hai il gioco completo
 Tutto aperto, senza pubblicità, per sempre. Grazie.
@@ -300,7 +305,7 @@ Il tempo corre. La tua storia deve usare le tue carte e avere senso con il tema 
 Speciali.
 A volte esce una carta speciale (svolta, flashback, bugia o jolly) o una sfida. Se ci riesci, +1 in più.
 Il gruppo decide.
-Era credibile e usava le carte? Sì vale, a metà vale poco, no toglie.
+Era credibile e usava le carte? «Sì» vale, «A metà» vale poco e «No» toglie un punto.
 Regola d'oro:
 se non ha senso, non vale. Niente idee a caso solo per finire.
 Gioca una partita guidata
@@ -347,7 +352,7 @@ Un'altra partita
 Carta cambiata
 Fili
 Dorsi
-Carte da sfondo
+Sfondi
 Ritratti
 Tratti
 Vignette

@@ -70,6 +70,7 @@ Magia
 Corazón
 Ingenio
 Fiesta
+No se pudo guardar: este dispositivo está lleno o no lo permite. Saca una copia en Ajustes.
 Personaje
 Objeto
 Lugar
@@ -150,18 +151,22 @@ Duelo
 {0} cartas en orden
 {0} puntos
 {0} cartas cosidas
+Este nivel son tres viñetas:
 Al superarlo ganas
 Jugar
+Los ocho hilos
+Cada carta lleva dos. Dos cartas se cosen si comparten uno.
 Noche {0}
+Viñeta {0} de {1}
 {0} no cose aquí
 Descoser
 Pista
 Cerrar historia
 combo
-No comparten hilo
-Va en orden: personaje, objeto, lugar
 Ya puedes cerrarla
 Por aquí no sale: descose una puntada
+No comparten hilo
+Va en orden: personaje, objeto, lugar
 ¿Dejar la partida?
 Lo de este nivel se pierde. Lo demás queda guardado.
 Seguir jugando
@@ -171,7 +176,7 @@ La historia quedó a medias. Eso es justo lo que ella busca.
 Otra vez
 Saltar este nivel
 ¡Bien hilada!
-Tres estrellas: cose dobles y sigue el mismo hilo, sin pistas.
+Tres estrellas: une cartas que compartan sus dos hilos y sigue el mismo hilo, sin pistas.
 Usar
 experiencia
 Siguiente nivel
@@ -219,7 +224,7 @@ No se pudo abrir la compra
 Buscando tus compras
 Gracias. De verdad.
 Aquí todo está abierto
-En la página oficial y en las descargas para computador el juego es gratis y completo. Los cien objetos ya son tuyos.
+En la página oficial y en sus descargas el juego es gratis y completo. Los cien objetos ya son tuyos.
 Descargar para Windows, Mac o Linux
 Tienes el juego completo
 Todo abierto, sin anuncios, para siempre. Gracias.
@@ -300,7 +305,7 @@ Corre el reloj. Tu historia debe usar tus cartas y tener lógica con el propósi
 Especiales.
 A veces sale una carta especial (giro, flashback, mentira o comodín) o un reto. Si lo cumples, +1 extra.
 El grupo decide.
-¿Fue verosímil y usó las cartas? Sí suma, a medias suma poco, no resta.
+¿Fue verosímil y usó las cartas? «Sí» suma, «A medias» suma poco y «No» quita un punto.
 Regla de oro:
 si no tiene lógica, no vale. Nada de ideas al azar solo por completar.
 Jugar una partida guiada

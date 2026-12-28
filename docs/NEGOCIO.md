@@ -4,6 +4,8 @@
 
 ## Lo esencial
 
+> **Ojo (28‑dic‑2026): estas cifras son optimistas.** La auditoría (`docs/auditoria/07-NEGOCIO.md`) repitió la cuenta con menos instalaciones, impuestos y horas de trabajo. Su caso realista **pierde unos 1.700 USD** si se gasta en marca y publicidad, y deja unos 390 USD en 3 años si casi no se gasta. La marca en tres clases cuesta entre 573 y 796 USD, no 300, y las cifras de compradores citadas abajo no tienen fuente reciente. Ninguna de las dos simulaciones usa datos reales de jugadores.
+
 - **En el caso base deja unos 520 USD netos en 24 meses** (unos 2 millones de pesos), y en 27 de cada 100 simulaciones pierde plata.
 - **Si un video pega, unos 40.000 USD** (159 millones de pesos).
 - **Si nadie lo promueve, pierde unos 570 USD.** Casi todo es la marca, las cuentas de las tiendas y el dominio.
@@ -19,7 +21,7 @@
 | Edición completa | Steam, Epic Games, Microsoft Store | 3 USD, sin anuncios ni compras |
 | Donaciones | Página oficial y dentro de la app | Opcionales. No cambian el juego |
 
-**La página oficial es gratis y no gana por anuncios.** Después de cada nivel muestra una pausa del propio juego. Una red de anuncios web pediría cookies, permiso e internet, y rompería la promesa de no recoger datos.
+**La página oficial es gratis y no gana por anuncios.** Una red de anuncios web pediría cookies, permiso e internet, y rompería la promesa de no recoger datos.
 
 **Falta conectar el cobro real.** El juego ya sabe pedir el anuncio y la compra. Para que entren pesos hacen falta tus cuentas de AdMob, Google Play y Apple.
 

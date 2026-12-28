@@ -1,6 +1,6 @@
 # HILVANA · Plan de lanzamiento por etapas
 
-*Versión 2.2.1 · 28 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
+*Versión 2.2.2 · 28 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
 
 ## Lo esencial
 
@@ -46,7 +46,7 @@
 | Cuenta de desarrollador (25 USD, una vez) y verificación de identidad | 👤 |
 | Prueba cerrada: 12 personas inscritas durante 14 días seguidos, si la cuenta es personal | 👤 |
 | Cuenta de AdMob y de pagos, y crear los productos de la tabla de abajo | 👤 |
-| Paquete AAB (`bash tools/aab.sh`) | ✅ listo y firmado |
+| Paquete AAB (`bash tools/aab.sh`) | ✅ firmado y para Android 36 (2.2.2); falta probarlo en un celular |
 | Conectar anuncios y compras | 🤖 cuando existan las cuentas |
 | Ficha en 10 idiomas (`docs/FICHA-TIENDAS.md`), capturas (`node tools/capturas.js`) y política de privacidad | ✅ listas, 👤 sube |
 | Video corto | 🤖 cuando el autor diga |

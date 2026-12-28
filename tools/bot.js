@@ -1,8 +1,9 @@
 // HILVANA · bot de partidas, en Chromium y con los botones de verdad:
-//   node tools/bot.js [campana|gente|secretos|idiomas] [partidas=6]   (sin nombre corre las cuatro; por separado se pueden correr a la vez)
+//   node tools/bot.js [campana|gente|secretos|arreglos|idiomas] [partidas=6]   (sin nombre corre las cinco; por separado se pueden correr a la vez)
 // 1. La campaña entera desde cero, como en las tiendas: 100 niveles, duelos, historia, objetos, anuncios (100 como máximo) y guardado.
 // 2. Los modos en grupo: N partidas de cada uno, con y sin cartas especiales.
-// 3. Los 10 idiomas en celular chico, celular, celular acostado y computador: nada se desborda y los botones miden 44 px o más.
+// 3. Los 10 idiomas en celular chico, celular, celular acostado y computador, y con letra grande: nada se desborda y los botones miden 44 px o más.
+// 4. Los arreglos de la auditoría: reloj en pausa, dos pestañas, dispositivo lleno, letra grande, celular acostado, teclado y versión de la página.
 'use strict';
 const path = require('path'), { chromium } = require('playwright');
 const QUE = process.argv.slice(2).find(a => /^[a-z]/.test(a)), va = q => !QUE || QUE === q, N = +process.argv.slice(2).find(a => +a) || 6, URL = 'file://' + path.join(__dirname, '..', 'juego', 'index.html');
@@ -95,11 +96,39 @@ let mal = 0; const dice = (ok, t) => { if (!ok) mal++; console.log((ok ? '✅ ' 
   dice(s.polilla && s.luego[1] && s.pinta, 'siete toques: la Polilla entra al mazo y se dibuja'); dice(s.cosquillas && s.invitada && s.respuesta && s.noche === 'medianoche' && !s.dia && s.fechas === 'fecha,fecha,fecha', 'las demás puntadas secretas se encuentran');
   await p.reload(); dice(await p.evaluate(() => Secretos.tiene('respuesta') && !!document.querySelector('.secreto') && Historias.CFG.barrio), 'los secretos siguen ahí al volver a abrir'); await p.context().close();
   }
+  // 4. Lo que halló la auditoría de la 2.2.0
+  if (va('arreglos')) {
+  const espera = ms => new Promise(f => setTimeout(f, ms)), seg = q => q.evaluate(() => +document.querySelector('#seg').textContent), F = '[data-a=fuera]', hay = (q, s) => q.evaluate(x => !!document.querySelector(x), s);
+  p = await abrir('web', 360, 740);
+  for (const [n, f] of [['duelo', () => Solo.empezar(10)], ['Hilo infinito', () => HV.ACC.infinito()], ['nivel con reloj', () => Solo.empezar(6)]]) {
+    await p.evaluate(f); await p.click('.vuelve'); const a = await seg(p); await espera(2500); const b = await seg(p); await p.click('.velo [data-a=cerrar]'); await espera(2300); const c = await seg(p);
+    dice(a === b && c < b, n + ': con «¿Dejar la partida?» el reloj se detiene (' + a + '→' + b + ') y luego sigue (' + c + ')'); await p.click('.vuelve'); await p.click(F);
+  }
+  await p.evaluate(() => { Coleccion.nivel(1, 3); }); dice(await p.evaluate(() => !Coleccion.tocaAnuncio()), 'página y APK de la página: sin pausas entre niveles');
+  const p2 = await p.context().newPage(); await p2.addInitScript(() => { window.HILVANA_CANAL = 'web'; }); await p2.goto(URL); // B se abre con el nivel 1; A gana el 2; B guarda después
+  await p.evaluate(() => { Coleccion.nivel(2, 3); }); await espera(300); await p2.evaluate(() => { Coleccion.sumar(0, 1); }); await p.reload();
+  dice(await p.evaluate(() => Coleccion.P.camp[1] === 3 && Coleccion.P.camp[2] === 3), 'dos pestañas: ninguna borra el avance de la otra'); await p2.close();
+  // Sin salida: se cose a ciegas hasta trabarse y el juego tiene que avisar solo
+  const traba = await p.evaluate(async () => {
+    for (let n = 1; n <= 40; n++) { if (Hilos.NIVELES[n - 1].tipo !== 'largo') continue; const v = Hilos.vineta(n, 0); let mala = null; (function anda(c) { if (mala) return; const s = v.mano.filter(x => c.indexOf(x) < 0 && !Hilos.impide(v, c, x)); if (!s.length) { if (!Hilos.cumple(v, c)) mala = c; return; } s.forEach(x => anda(c.concat(x))); })([]);
+      if (mala) { Solo.empezar(n); mala.forEach(x => document.querySelector('[data-a=pone][data-v="' + x + '"]').click()); await new Promise(f => setTimeout(f, 1800)); return document.querySelector('[data-a=descose]').classList.contains('late') && document.querySelector('#aviso').classList.contains('on'); } } return false;
+  }); dice(traba, 'sin jugadas: el juego señala «Descoser»');
+  await p.evaluate(() => Solo.empezar(1)); const buena = await p.evaluate(() => Hilos.resolver(Solo.J.v, []).mejor.cad); await p.focus('[data-a=pone][data-v="' + buena[0] + '"]'); await p.keyboard.press('Enter'); await p.focus('[data-a=pone][data-v="' + buena[1] + '"]'); await p.keyboard.press('Enter');
+  dice(await p.evaluate(() => document.activeElement.dataset.a === 'pone' && /\d/.test(document.querySelector('#voz').textContent)), 'teclado y lector: el foco sigue en la mano y se anuncia la jugada');
+  dice(await p.evaluate(() => [...document.querySelectorAll('#mano .tipo')].every(e => e.textContent && parseFloat(getComputedStyle(e).fontSize) >= 11)), 'el tipo de cada carta está escrito');
+  dice(await p.evaluate(() => { const t = () => [...document.querySelectorAll('#app *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).map(e => parseFloat(getComputedStyle(e).fontSize)), a = t(); HV.ajustar('grande', true); const b = t(); HV.ajustar('grande', false); return a.length > 9 && a.every((x, k) => b[k] > x * 1.1); }), 'letra grande: crecen todos los textos del nivel');
+  await p.evaluate(() => { const o = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new Error('lleno'); }; Coleccion.sumar(0, 1); setTimeout(() => { Storage.prototype.setItem = o; }, 300); }); await espera(100);
+  dice(await p.evaluate(() => document.querySelector('#aviso').classList.contains('on') && /No se pudo guardar/.test(document.querySelector('#aviso').textContent)), 'dispositivo lleno: se avisa que no guardó'); await p.context().close();
+  p = await abrir('web', 740, 360); const aco = [];
+  for (const n of [1, 21, 70, 95]) { await p.evaluate(n => { if (Solo.J || Solo.D) HV.ACC.fuera(); Solo.empezar(n); }, n); aco.push(await p.evaluate(() => { const pie = document.querySelector('.juego .pie'), c = [...document.querySelectorAll('#mano .toma')].slice(0, 4); return scrollY === 0 && c.every(e => { const q = e.getBoundingClientRect(); return q.bottom <= innerHeight && (!pie || q.left >= pie.getBoundingClientRect().right - 1); }); })); }
+  dice(aco.every(Boolean), 'celular acostado: la mano se ve y los botones no la tapan'); await p.context().close();
+  }
   // 3. Idiomas y tamaños
   if (va('idiomas')) {
   const fallas = new Set();
-  await Promise.all([[360, 640], [412, 860], [740, 360], [1280, 800]].map(async ([w, h]) => {
+  await Promise.all([[360, 640], [412, 860], [740, 360], [1280, 800], [360, 740, 1]].map(async ([w, h, g]) => {
     const p = await abrir('play', w, h);
+    if (g) await p.evaluate(() => HV.ajustar('grande', true));
     for (const f of await p.evaluate(() => {
       const A = HV.ACC, b = o => ({ dataset: o, classList: { add() {}, remove() {} }, closest: () => null }), out = [], tabs = Object.keys(Coleccion.TIPOS);
       const mira = (l, n) => {
@@ -112,9 +141,9 @@ let mal = 0; const dice = (ok, t) => { if (!ok) mal++; console.log((ok ? '✅ ' 
         for (const [n, f] of V) { f(); mira(l, n); vistas++; }
       }
       if (Idiomas.FALTAN && Object.keys(Idiomas.FALTAN).length) out.push('faltan textos: ' + JSON.stringify(Idiomas.FALTAN).slice(0, 300)); if (vistas !== 280) out.push('solo se revisaron ' + vistas + ' pantallas'); return out;
-    })) fallas.add(w + '×' + h + ' ' + f);
+    })) fallas.add(w + '×' + h + (g ? ' letra grande ' : ' ') + f);
   }));
-  dice(!fallas.size, '10 idiomas × 4 tamaños × 28 pantallas' + (fallas.size ? ':\n   ' + [...fallas].slice(0, 45).join('\n   ') + '\n   total ' + fallas.size : ' sin desbordes ni botones chicos'));
+  dice(!fallas.size, '10 idiomas × 4 tamaños y letra grande × 28 pantallas' + (fallas.size ? ':\n   ' + [...fallas].slice(0, 45).join('\n   ') + '\n   total ' + fallas.size : ' sin desbordes ni botones chicos'));
   }
   dice(!errores.length, 'errores de consola: ' + errores.length + (errores.length ? '\n   ' + [...new Set(errores)].slice(0, 6).join('\n   ') : ''));
   await nav.close(); process.exit(mal ? 1 : 0);

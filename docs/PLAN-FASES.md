@@ -16,14 +16,16 @@ atrás a pulir cuando haga falta.
 | 10 idiomas, 759 textos cada uno (`node tools/textos.js`) | ✅ ⏳ 👤 Revisión de personas nativas |
 | Optimizar | ✅ Con el procesador 6 veces más lento abre en 0,5 s y va a 60 cuadros |
 | Programas de Windows, Mac y Linux, y la edición de pago | ✅ armados. ⏳ 👤 Probarlos en un Windows y un Mac de verdad |
-| APK y AAB 2.2.1 firmados con la llave nueva | ✅ ⏳ 👤 Probar la APK en celulares |
+| APK y AAB 2.2.2 firmados con la llave nueva | ✅ ⏳ 👤 Probar la APK en celulares |
 | Negocio, lanzamiento, comunidad, historia y diseños | ✅ |
 | AAB para Google Play (`tools/aab.sh`), ficha en 10 idiomas, capturas (`tools/capturas.js`) y política de privacidad | ✅ |
 | App de iPhone | ⏳ Necesita la cuenta de Apple y un Mac |
 | Programa de computador en su propia ventana | ✅ Usa el Edge o Chrome del equipo. 💡 Meterle un navegador propio para Steam: unos 100 MB más |
 | **2.2.1:** créditos «Creado por OneZero», dos nombres cambiados, 12 cartas y 12 propósitos propios «Del barrio» y seis puntadas secretas | ✅ Publicada en la página y unida a `main` el 28‑dic, con permiso del autor |
+| **2.2.2:** corrige lo que halló la auditoría externa (reloj, dos pestañas, APK abierta, Android 36, letra grande, tipos e hilos a la vista, celular acostado, teclado, idiomas) | ✅ Lista y firmada; ⏳ 👤 permiso para publicarla |
+| **2.3.0, que rete:** duelos que se puedan perder, dificultad que suba, premios que valgan y más peso para «Con tu gente» | ⏳ Después de probar con personas y con visto bueno del autor |
 | **2.2.0:** que no parezca hecho por IA: tela y tinta, tipografías nuevas, personajes detallados, 17 objetos redibujados, nombre e ícono | ✅ Publicada en la página el 25‑dic, con permiso del autor |
-| **Auditoría externa** por otra IA: el prompt está en `docs/PROMPT-AUDITORIA.md` y sus notas irán en `docs/auditoria/` | ⏳ 👤 Dárselo a la otra IA |
+| **Auditoría externa** por otra IA: el prompt está en `docs/PROMPT-AUDITORIA.md` y sus notas irán en `docs/auditoria/` | ✅ Hecha sobre la 2.2.0 y corregida en la 2.2.2. 💡 Una segunda opinión de otra familia de IA |
 | **Repositorio privado,** con la página pública en la misma dirección: `docs/MUDANZA.md` | ⏳ 👤 Empieza el titular |
 | **2.1.0:** los cinco ajustes de la historia: la caja se abre en los tres finales, el perdón del mago, voz para el gato y el granjero, tres decisiones y el tomo 11 | ✅ Publicada en la página el 25‑dic |
 

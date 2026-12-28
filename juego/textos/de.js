@@ -70,6 +70,7 @@ Magie
 Herz
 Köpfchen
 Fest
+Speichern nicht möglich: Das Gerät ist voll oder erlaubt es nicht. Mach eine Kopie in den Einstellungen.
 Figur
 Ding
 Ort
@@ -150,18 +151,22 @@ Duell
 {0} Karten der Reihe nach
 {0} Punkte
 {0} Karten genäht
+Dieses Level hat drei Bilder:
 Dein Gewinn
 Spielen
+Die acht Fäden
+Jede Karte hat zwei. Zwei Karten lassen sich vernähen, wenn sie einen teilen.
 Nacht {0}
+Bild {0} von {1}
 {0} passt hier nicht
 Auftrennen
 Tipp
 Geschichte schließen
 Combo
-Kein gemeinsamer Faden
-Der Reihe nach: Figur, Ding, Ort
 Du kannst sie schon schließen
 Hier geht es nicht weiter: Trenn einen Stich auf
+Kein gemeinsamer Faden
+Der Reihe nach: Figur, Ding, Ort
 Spiel verlassen?
 Dieses Level geht verloren. Alles andere bleibt gespeichert.
 Weiterspielen
@@ -171,13 +176,13 @@ Die Geschichte blieb halb erzählt. Genau das sucht sie.
 Noch einmal
 Dieses Level überspringen
 Gut genäht!
-Drei Sterne: Nähe doppelt und bleib beim selben Faden, ohne Tipps.
+Drei Sterne: Verbinde Karten, die beide Fäden teilen, und bleib beim selben Faden, ohne Tipps.
 Benutzen
 Erfahrung
 Nächstes Level
 Erzähl sie laut
 Teilen
-Karte
+Landkarte
 In Gebrauch
 Pause
 HILVANA ist kostenlos
@@ -219,7 +224,7 @@ Der Kauf ließ sich nicht öffnen
 Deine Käufe werden gesucht
 Danke. Wirklich.
 Hier ist alles offen
-Auf der offiziellen Seite und in den Computer-Versionen ist das Spiel kostenlos und vollständig. Die hundert Dinge gehören dir schon.
+Auf der offiziellen Seite und in ihren Downloads ist das Spiel kostenlos und vollständig. Die hundert Dinge gehören dir schon.
 Für Windows, Mac oder Linux laden
 Du hast das ganze Spiel
 Alles offen, ohne Werbung, für immer. Danke.
@@ -300,7 +305,7 @@ Die Uhr läuft. Deine Geschichte muss deine Karten nutzen und zum Thema und zum 
 Spezialkarten.
 Manchmal kommt eine Spezialkarte (Wendung, Rückblende, Lüge oder Joker) oder eine Aufgabe. Geschafft gibt +1 extra.
 Die Gruppe entscheidet.
-War es glaubwürdig und mit den Karten? Ja zählt, halb zählt wenig, nein zieht ab.
+War es glaubwürdig und mit den Karten? „Ja“ zählt, „Halb“ zählt wenig und „Nein“ kostet einen Punkt.
 Goldene Regel:
 Ohne Logik zählt es nicht. Keine Zufallsideen, nur um fertig zu werden.
 Geführtes Spiel starten
@@ -546,7 +551,7 @@ Die Kamera aus der Zukunft macht ein Foto: das Dorf ganz weiß und mittendrin ei
 Laut meinen Daten verdaut sie die Enden nicht. Sie probiert sie an, und keines passt.
 Der Traktor bekam Flügel und das Leck eine Dachrinne. Eins von beiden hat funktioniert, und es war nicht die Dachrinne.
 Jemand hat einen Spielzeugplaneten ans Fenster gestellt. Darauf gibt es ein Land namens Retazo.
-Schlussfolgerung: Man muss sie nicht aufhalten. Man muss sie zu Ende erzählen. Das ist schön.
+Schlussfolgerung: Man muss sie nicht aufhalten. Man muss sie zu Ende bringen. Klingt hart, ist aber schön.
 Duell beginnt. Warnung: Ich könnte vor Rührung rosten.
 Das Stadion ohne Tore
 Vierzigtausend leere Sitze und ein Papagei, der ein Spiel kommentiert, das es nicht gibt.

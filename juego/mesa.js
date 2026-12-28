@@ -39,8 +39,8 @@
   const poner = (h, cl) => { if (cta) { cta.parar(); cta = null; } ver('<div class="pag ' + (cl || '') + '">' + h + '</div>', U.clase('mesa', S ? S.turno % 10 : U.tomoHoy()), S ? salir : U.inicio); };
   // La carta especial o el reto del turno (especiales.js)
   const espDe = () => S.esp ? E.CARTAS[S.esp] : null, bonus = () => (espDe() || S.reto) ? 1 : 0;
-  function especial() {
-    const c = espDe(), l = (ico, t, d, cl) => '<div class="esp ' + cl + '"><svg viewBox="0 0 64 64" aria-hidden="true">' + ico + '</svg><div><b>' + esc(t) + ' · +1</b>' + esc(d) + '</div></div>';
+  function especial(fin) { // fin: ya se está contando o votando, y la ayuda del comodín sobra
+    const c = espDe(); if (fin && c && c.comodin) return ''; const l = (ico, t, d, cl) => '<div class="esp ' + cl + '"><svg viewBox="0 0 64 64" aria-hidden="true">' + ico + '</svg><div><b>' + esc(t) + ' · +1</b>' + esc(d) + '</div></div>';
     return c ? l(c.ico, T(c.n), T(S.M.cadena ? c.dc : c.d), '') : S.reto ? l(E.ICO_RETO, T('Reto'), T(S.reto), 'reto') : '';
   }
   // Partida guiada: la primera ronda explica cada paso y se apaga sola
@@ -62,7 +62,7 @@
   }
   function como() {
     const P = [['El propósito.', 'Un papelito dice de qué trata la historia: un misterio, un comercial, una leyenda… El grupo también puede poner su propio contexto.'], ['Tus cartas.', 'Te salen personajes, objetos y lugares. Mira las tuyas sin que los demás vean.'], ['¡A contar!', 'Corre el reloj. Tu historia debe usar tus cartas y tener lógica con el propósito y con lo que ya se contó.'],
-      ['Especiales.', 'A veces sale una carta especial (giro, flashback, mentira o comodín) o un reto. Si lo cumples, +1 extra.'], ['El grupo decide.', '¿Fue verosímil y usó las cartas? Sí suma, a medias suma poco, no resta.']];
+      ['Especiales.', 'A veces sale una carta especial (giro, flashback, mentira o comodín) o un reto. Si lo cumples, +1 extra.'], ['El grupo decide.', '¿Fue verosímil y usó las cartas? «Sí» suma, «A medias» suma poco y «No» quita un punto.']];
     ver('<div class="pag">' + barra(T('Cómo se juega'), '', 'mesa') + '<ol class="pasos">' + P.map(x => '<li><b>' + esc(T(x[0])) + '</b> ' + esc(T(x[1])) + '</li>').join('') + '</ol><p class="nota"><b>' + esc(T('Regla de oro:')) + '</b> ' + esc(T('si no tiene lógica, no vale. Nada de ideas al azar solo por completar.')) + '</p>' +
       '<div class="cartas peq">' + [0, 17, 34].map(i => window.HV.carta(i)).join('') + '</div>' + btn('mGuiar', esc(T('Jugar una partida guiada')), 'hilo') + '</div>', U.clase('mesa', U.tomoHoy()), inicio);
   }
@@ -90,13 +90,13 @@
       '<p class="nota">' + esc(S.M.cadena ? S.hilo.length ? T('Continúa la historia con tu carta. Que tenga lógica con lo que ya se contó.') : T('Empieza la historia con tu carta y el propósito.') : S.modo === 'orden' ? T('Usa las 3 cartas en este orden: 1, 2 y 3.') : T('Usa las 3 cartas en una historia verosímil.')) + '</p>' + papel() + guia('ver') + btn('mContar', esc(T('¡A contar!')) + ' · ' + S.t + ' s', 'hilo'), 'centro');
   }
   function contar() {
-    poner('<div class="cartas peq">' + S.mias.map((c, i) => carta(c, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div><div id="reloj" class="reloj" role="timer" aria-live="off"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle id="aro" cx="50" cy="50" r="44" pathLength="100"/></svg><span></span></div><p class="sr" aria-live="assertive" id="sr"></p>' + especial() + papel() + guia('contar') + btn('mTermine', esc(T('Terminé')), 'musgo'), 'centro');
+    poner('<div class="cartas peq">' + S.mias.map((c, i) => carta(c, S.modo === 'orden' ? i + 1 : 0)).join('') + '</div><div id="reloj" class="reloj" role="timer" aria-live="off"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle id="aro" cx="50" cy="50" r="44" pathLength="100"/></svg><span></span></div><p class="sr" aria-live="assertive" id="sr"></p>' + especial(true) + papel() + guia('contar') + btn('mTermine', esc(T('Terminé')), 'musgo'), 'centro');
     SON.fx('listo'); cta = cuenta(S.t, (s, q) => { const r = $('#reloj'); if (!r) return; r.querySelector('span').textContent = s; $('#aro').style.strokeDashoffset = (100 - q * 100).toFixed(1); r.classList.toggle('urge', s <= 3); if (s === 3) $('#sr').textContent = T('Quedan 3 segundos'); }, () => { SON.fx('fin'); SON.vibrar([200, 80, 200]); votar(true); });
   }
   const puntosSi = () => S.M.cadena ? 1 : S.modo === 'orden' ? 3 : 2;
   function votar(agotado) {
     const j = S.jug[S.turno], b = (t, v, x, cl) => '<button class="btn ' + cl + '" data-a="mVoto" data-v="' + v + '"' + (x ? ' data-x="1"' : '') + '>' + t + '</button>';
-    poner('<h2>' + esc(agotado ? T('¡Tiempo!') : T('{0} terminó', j.nombre)) + '</h2><p class="lema">' + esc(T('El grupo decide: ¿fue verosímil y usó sus cartas?')) + '</p><div class="cartas peq">' + S.mias.map(c => carta(c)).join('') + '</div>' + especial() + guia('votar') +
+    poner('<h2>' + esc(agotado ? T('¡Tiempo!') : T('{0} terminó', j.nombre)) + '</h2><p class="lema">' + esc(T('El grupo decide: ¿fue verosímil y usó sus cartas?')) + '</p><div class="cartas peq">' + S.mias.map(c => carta(c)).join('') + '</div>' + especial(true) + guia('votar') +
       (espDe() && espDe().mentira ? b(esc(T('Sí, y nadie halló la mentira')) + ' · +' + (puntosSi() + 1), 'si', 1, 'musgo') + b(esc(T('Sí, pero la descubrieron')) + ' · +' + puntosSi(), 'si', 0, 'musgo') : b(esc(T('Sí, ¡bien hilada!')) + ' · +' + (puntosSi() + bonus()), 'si', bonus(), 'musgo')) +
       (S.M.cadena ? '' : b(esc(T('A medias')) + ' · +1', 'medio', 0, 'ocre')) + b(esc(agotado ? T('No alcanzó a decir nada') : T('No, sin lógica')) + ' · −1' + (S.M.vidas ? ' ♥' : ''), 'no', 0, 'hilo'), 'centro');
   }

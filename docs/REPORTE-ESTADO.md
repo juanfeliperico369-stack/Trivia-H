@@ -1,10 +1,10 @@
 # HILVANA · Estado del proyecto
 
-*Versión 2.2.1 · 28 de diciembre de 2026.*
+*Versión 2.2.2 · 28 de diciembre de 2026.*
 
 ## Lo esencial
 
-**El juego está terminado: no le falta ninguna parte y se puede jugar de principio a fin.** Lo que falta para venderlo no es juego: probarlo en equipos de verdad, tus cuentas en las tiendas y, con ellas, conectar los anuncios y el cobro.
+**El juego está completo y se puede jugar de principio a fin.** La auditoría externa (`docs/auditoria/`) halló errores, ya corregidos en la 2.2.2, y dos problemas de diseño que siguen abiertos: los duelos casi no se pueden perder y la campaña es demasiado fácil. Antes de cambiarlos conviene verlo jugar con personas.
 
 ## De qué trata
 
@@ -23,9 +23,9 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 | Diseño propio de tela y tinta, dos letras nuevas, nombre e ícono (2.2.0) | ✅ |
 | 10 idiomas | ✅ Falta que los revisen personas nativas |
 | Gratis, un anuncio por nivel, 3 USD por todo, donación | ✅ en el juego. El cobro real espera tus cuentas |
-| Página y programas de Windows, Mac y Linux | ✅ La página oficial tiene la 2.2.1, con las descargas |
-| APK definitiva 2.2.1 | ✅ Firmada con tu llave nueva; se instala encima de la 2.2.0. Para instalarla hay que quitar la 1.0.0 |
-| Google Play: paquete AAB, ficha en 10 idiomas, capturas y política de privacidad | ✅ El AAB está firmado |
+| Página y programas de Windows, Mac y Linux | ✅ La 2.2.2 está lista. La página oficial tiene la 2.2.1 |
+| APK 2.2.2 | ✅ Firmada con tu llave; gratis, con todo abierto. Se instala encima de la 2.2.1 y la 2.2.0. Para instalarla hay que quitar la 1.0.0 |
+| Google Play: paquete AAB, ficha en 10 idiomas, capturas y política de privacidad | ✅ El AAB está firmado y apunta a Android 36, la versión que pide Play |
 | Anuncios y cobro reales; app de iPhone | ⏳ Necesitan tus cuentas |
 | Steam | 🔄 El programa ya abre en su propia ventana, pero usa el Edge o Chrome del equipo. Falta decidir si se le mete uno propio (pesaría unos 100 MB más) |
 
@@ -35,9 +35,10 @@ Retazo es un pueblo cosido con historias y algo se está comiendo los finales. C
 - Salieron 100 anuncios, uno por nivel. Repetir un nivel no muestra otro. La edición de pago no muestra ninguno.
 - Los 5 modos en grupo terminan bien. Las 12 cartas del barrio salen, y al apagar el mazo quedan solo las 50 de siempre.
 - Las seis puntadas secretas se encuentran y siguen ahí al volver a abrir.
-- 10 idiomas en 4 tamaños de pantalla y 28 pantallas: nada se sale ni queda muy chico.
+- 10 idiomas en 4 tamaños de pantalla, también con letra grande, y 28 pantallas: nada se sale ni queda muy chico.
 - Con el procesador 6 veces más lento, abre en 0,5 segundos y va a 60 cuadros.
-- El programa de Linux arranca y carga la 2.2.1.
+- El reloj se detiene con el aviso de salir, dos pestañas no se borran, se avisa si no se puede guardar y la letra grande agranda todo.
+- El programa de Linux arranca y carga la 2.2.1 (el de la 2.2.2 se arma igual y no se volvió a abrir).
 - El AAB pasa la revisión de la herramienta oficial de Google (bundletool).
 
 **Sin comprobar:** la APK en un celular de verdad, los programas en Windows y Mac, y si a la gente le divierte. Eso último solo lo dicen personas jugando.

@@ -28,7 +28,7 @@ description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivi
 | `node tools/build.js` | `dist/web` y `dist/HILVANA-<v>.html`, con CSP por hash |
 | `node tools/textos.js [--escribir]` | Revisa las traducciones, o rehace `es.js` |
 | `node tools/semillas.js` | Comprueba que los 100 niveles se pueden ganar |
-| `node tools/bot.js [campana\|gente\|secretos\|idiomas]` | Juega todo en Chromium. Abre `juego/index.html` |
+| `node tools/bot.js [campana\|gente\|secretos\|arreglos\|idiomas]` | Juega todo en Chromium. Abre `juego/index.html` |
 | `node tools/documentos.js` | Rehace `docs/HISTORIA.md`, `docs/HISTORIA.html` y `docs/DISENOS.html` |
 | `bash tools/apk.sh [--prueba]`, `bash tools/escritorio.sh [pago]` | APK y programas de computador |
 | `node tools/simular-lanzamiento.js` | La simulación de `docs/NEGOCIO.md` |

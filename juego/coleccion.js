@@ -79,8 +79,8 @@
     if (sku === 'completo') P.completo = 'compra'; else if ((q = /^item_(\d{1,3})$/.exec(sku)) && CAMINO[+q[1] - 1]) dar(CAMINO[+q[1] - 1].clave); else if ((q = /^donar_(1|3|5|10)$/.exec(sku))) P.donante += +q[1]; else return false;
     graba(); if (raiz.HilvanaTienda.alEntregar) raiz.HilvanaTienda.alEntregar(sku); return true;
   }
-  // Un anuncio la primera vez que se supera cada nivel: como mucho 100 por persona en toda la vida del juego
-  const tocaAnuncio = () => !esPago() && P.completo !== 'compra' && P.anuncios < 100;
+  // Solo en las tiendas. Un anuncio la primera vez que se supera cada nivel: como mucho 100 por persona en toda la vida del juego
+  const tocaAnuncio = () => !esPago() && cfg().canal !== 'web' && P.completo !== 'compra' && P.anuncios < 100;
   const API = { TIPOS, NOMBRES: N, CAMINO, POR, RANGO_MAX, cuesta, sanear, get P() { return P; }, cargar(x, f) { P = sanear(x); graba = () => f(P); }, guardar: () => graba(), sumar, nivel, siguiente, abierto, estrellas, tiene, puesto,
     equipar(t, id) { if (!tiene(t, id)) return false; P.equipo[t] = id; graba(); return true; }, cambiar, todo, esPago, cobra, puente, entregar, tocaAnuncio, anuncioVisto() { P.anuncios = Math.min(100, P.anuncios + 1); graba(); } };
   raiz.Coleccion = API; raiz.HilvanaTienda = Object.assign(raiz.HilvanaTienda || {}, { entregar });

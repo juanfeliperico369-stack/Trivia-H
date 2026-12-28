@@ -5,7 +5,7 @@ Crying robot
 Retired wizard
 Lost astronaut
 Lying parrot
-Chef with no smell
+Chef who can't smell
 Shy ghost
 Prince with no kingdom
 Clumsy spy
@@ -17,7 +17,7 @@ Powerless superhero
 Millionaire cat
 Inventor farmer
 Rusty key
-Self-talking radio
+Radio that talks to itself
 Unfinished map
 Broken hourglass
 Box that won't open
@@ -70,6 +70,7 @@ Magic
 Heart
 Wit
 Party
+Couldn't save: this device is full or doesn't allow it. Make a copy in Settings.
 Character
 Object
 Place
@@ -150,18 +151,22 @@ Duel
 {0} cards in order
 {0} points
 {0} cards stitched
+This level has three panels:
 Beat it to win
 Play
+The eight threads
+Each card carries two. Two cards sew together if they share one.
 Night {0}
+Panel {0} of {1}
 {0} won't stitch here
 Unpick
 Hint
 Close the story
 combo
-They share no thread
-In order: character, object, place
 You can close it now
 No way out from here: unpick a stitch
+They share no thread
+In order: character, object, place
 Leave the game?
 You'll lose this level's progress. Everything else is saved.
 Keep playing
@@ -171,7 +176,7 @@ The story was left half told. That's exactly what she's looking for.
 Again
 Skip this level
 Well stitched!
-For three stars: sew doubles and stay on one thread, no hints.
+For three stars: join cards that share both threads and stay on one thread, no hints.
 Use
 experience
 Next level
@@ -219,7 +224,7 @@ Couldn't open the purchase
 Looking for your purchases
 Thank you. Truly.
 Everything is open here
-On the official site and in the computer downloads the game is free and complete. All one hundred items are already yours.
+On the official site and in its downloads the game is free and complete. All one hundred items are already yours.
 Download for Windows, Mac or Linux
 You have the full game
 Everything open, no ads, forever. Thank you.
@@ -300,7 +305,7 @@ The clock runs. Your story must use your cards and make sense with the purpose a
 Specials.
 Sometimes a special card shows up (twist, flashback, lie or wild) or a challenge. Pull it off for +1 extra.
 The group decides.
-Was it believable and did it use the cards? Yes scores, halfway scores a little, no takes away.
+Was it believable and did it use the cards? “Yes” scores, “Halfway” scores a little and “No” takes a point away.
 Golden rule:
 if it makes no sense, it doesn't count. No random ideas just to fill in.
 Play a guided game

@@ -70,6 +70,7 @@ Magia
 Coração
 Engenho
 Festa
+Não deu para salvar: este aparelho está cheio ou não permite. Faça uma cópia em Ajustes.
 Personagem
 Objeto
 Lugar
@@ -145,23 +146,27 @@ Costura fina
 Contra o relógio
 Fio mordido
 Duelo
-{0} pontos de costura de {1}
+{0} pontos de costura: {1}
 {0} cartas ou mais até o final
 {0} cartas em ordem
 {0} pontos
 {0} cartas costuradas
+Este nível tem três quadrinhos:
 Ao vencer você ganha
 Jogar
+Os oito fios
+Cada carta leva dois. Duas cartas se costuram se tiverem um em comum.
 Noite {0}
+Quadrinho {0} de {1}
 {0} não costura aqui
 Descosturar
 Dica
 Fechar a história
 combo
-Não têm fio em comum
-É em ordem: personagem, objeto, lugar
 Já dá para fechar
 Por aqui não sai: desfaça um ponto
+Não têm fio em comum
+É em ordem: personagem, objeto, lugar
 Sair da partida?
 O deste nível se perde. O resto fica salvo.
 Continuar jogando
@@ -171,7 +176,7 @@ A história ficou pela metade. É justo o que ela procura.
 Outra vez
 Pular este nível
 Bem alinhavada!
-Três estrelas: costure duplos e siga o mesmo fio, sem dicas.
+Três estrelas: una cartas que tenham os dois fios em comum e siga o mesmo fio, sem dicas.
 Usar
 experiência
 Próximo nível
@@ -219,7 +224,7 @@ Não foi possível abrir a compra
 Procurando suas compras
 Obrigado. De verdade.
 Aqui tudo está aberto
-Na página oficial e nos downloads para computador o jogo é grátis e completo. Os cem objetos já são seus.
+Na página oficial e nos downloads dela o jogo é grátis e completo. Os cem objetos já são seus.
 Baixar para Windows, Mac ou Linux
 Você tem o jogo completo
 Tudo aberto, sem anúncios, para sempre. Obrigado.
@@ -300,7 +305,7 @@ O relógio corre. Sua história deve usar suas cartas e ter lógica com o propó
 Especiais.
 Às vezes sai uma carta especial (virada, flashback, mentira ou curinga) ou um desafio. Se cumprir, +1 extra.
 O grupo decide.
-Foi verossímil e usou as cartas? Sim soma, mais ou menos soma pouco, não tira.
+Foi verossímil e usou as cartas? “Sim” soma, “Mais ou menos” soma pouco e “Não” tira um ponto.
 Regra de ouro:
 se não tem lógica, não vale. Nada de ideias soltas só para completar.
 Jogar uma partida guiada
@@ -512,7 +517,7 @@ O trem noturno está há três dias saindo da mesma estação.
 O mapa está mordido. Dá para navegar sem terra, mas não sem destino.
 No último vagão há areia, uma mala aberta e mais pó cinza.
 Vi a cidade lá de cima. Tem um rasgo enorme no meio.
-Encontrei e perdi ela no mesmo minuto. Sou um profissional muito completo.
+Encontrei-a e perdi-a no mesmo minuto. Sou um profissional muito completo.
 Codinome: a Mariposa. Ela não rouba por maldade. Está procurando algo entre os contos.
 Vou interrogar você. Não sei como se faz. Comece você.
 O bosque das frases cortadas

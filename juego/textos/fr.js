@@ -70,6 +70,7 @@ Magie
 Cœur
 Astuce
 Fête
+Impossible d'enregistrer : l'appareil est plein ou ne le permet pas. Fais une copie dans les réglages.
 Personnage
 Objet
 Lieu
@@ -145,23 +146,27 @@ Couture fine
 Contre la montre
 Fil mordu
 Duel
-{0} points de couture {1}
+{0} points de couture : {1}
 {0} cartes ou plus jusqu'à la fin
 {0} cartes dans l'ordre
 {0} points
 {0} cartes cousues
+Ce niveau a trois cases :
 En le passant, tu gagnes
 Jouer
+Les huit fils
+Chaque carte en porte deux. Deux cartes se cousent si elles en partagent un.
 Nuit {0}
+Case {0} sur {1}
 {0} ne coud pas ici
 Découdre
 Indice
 Finir l'histoire
 combo
-Aucun fil en commun
-Dans l'ordre : personnage, objet, lieu
 Tu peux déjà la finir
 Sans issue par ici : découds un point
+Aucun fil en commun
+Dans l'ordre : personnage, objet, lieu
 Quitter la partie ?
 Ce niveau sera perdu. Le reste est enregistré.
 Continuer à jouer
@@ -171,14 +176,14 @@ L'histoire est restée à moitié. C'est justement ce qu'elle cherche.
 Encore une fois
 Passer ce niveau
 Bien cousu !
-Trois étoiles : couds en double et suis le même fil, sans indice.
+Trois étoiles : relie des cartes qui partagent leurs deux fils et suis le même fil, sans indice.
 Utiliser
 expérience
 Niveau suivant
 Raconte-la à voix haute
 Partager
-Carte
-Utilisé
+Plan
+Équipé
 Pause
 HILVANA est gratuit
 Il vit de ce que les gens veulent bien donner. S'il te plaît, parles-en à quelqu'un.
@@ -219,7 +224,7 @@ Impossible d'ouvrir l'achat
 Recherche de tes achats
 Merci. Vraiment.
 Ici, tout est ouvert
-Sur le site officiel et dans les versions pour ordinateur, le jeu est gratuit et complet. Les cent objets sont déjà à toi.
+Sur le site officiel et dans ses téléchargements, le jeu est gratuit et complet. Les cent objets sont déjà à toi.
 Télécharger pour Windows, Mac ou Linux
 Tu as le jeu complet
 Tout ouvert, sans publicité, pour toujours. Merci.
@@ -300,7 +305,7 @@ Le temps file. Ton histoire doit utiliser tes cartes et rester logique avec le t
 Les spéciales.
 Parfois sort une carte spéciale (retournement, flashback, mensonge ou joker) ou un défi. Si tu réussis, +1 en plus.
 Le groupe décide.
-C'était crédible et avec les cartes ? Oui rapporte, à moitié un peu, non retire.
+C'était crédible et avec les cartes ? « Oui » rapporte, « À moitié » rapporte un peu et « Non » retire un point.
 Règle d'or :
 si ce n'est pas logique, ça ne compte pas. Pas d'idées au hasard juste pour finir.
 Jouer une partie guidée
