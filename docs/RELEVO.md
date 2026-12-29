@@ -1,9 +1,9 @@
 # Relevo de HILVANA (nombre provisional) · Cartas para Historias
 
-> **Estado (29‑dic‑2026): versión 3.0.0, la definitiva, completa y firmada.** Suma la capa de luz y aplica lo que quedaba de la auditoría. En la página oficial está la 2.2.1 hasta que el autor dé permiso de publicar.
+> **Estado (29‑dic‑2026): versión 3.0.0, la definitiva, completa y firmada.** Suma la capa de luz y aplica lo que quedaba de la auditoría. Publicada en la página oficial (`gh-pages` `04fbdec`) y unida a `main` el 29‑dic, con permiso del autor.
 > **Lo nuevo (3.0.0):** `juego/luz.js` (la luz, en WebGL2 propio; si falta o se apaga, queda el dibujo de siempre), reglas de la casa y puntaje mínimo por tomo (`hilos.js`), duelos con las cartas del rival a la vista, el modo «Juntos», «Abrir todo gratis» en la página y una melodía por tomo.
 > **No muevas:** las cartas 0 a 49 de `contenido.js` (la campaña sale de ellas); las del mazo «Del barrio» van de la 50 en adelante. Si tocas `hilos.js`, corre `semillas.js` y `medir.js`.
-> **Lo que sigue, en orden:** 1) 👤 permiso para unir a `main` y publicar la 3.0.0; 2) 👤 probar la APK en 3 o 4 celulares, uno modesto y uno con Android 16, y jugar con 10 grupos; 3) ajustar la dificultad con lo que se vea; 4) la llave en los secretos de GitHub (👤); 5) la mudanza a un repositorio privado (`docs/MUDANZA.md`); 6) anuncios y compras cuando existan las cuentas.
+> **Lo que sigue, en orden:** 1) 👤 probar la APK en 3 o 4 celulares, uno modesto y uno con Android 16, y jugar con 10 grupos; 2) ajustar la dificultad con lo que se vea; 3) la llave en los secretos de GitHub (👤); 4) la mudanza a un repositorio privado (`docs/MUDANZA.md`); 5) anuncios y compras cuando existan las cuentas.
 > **Canales:** la APK de la página se arma con el canal `web` (se gana jugando o se abre todo gratis con un botón, sin anuncios); el AAB de Google Play, con `play`.
 > **Android 36:** el gesto atrás llega por `OnBackInvokedCallback`; `onBackPressed` queda para Android 12 y anteriores.
 > **Arte (2.2.0):** todo sale de `juego/escenas.js`: `mano()` tuerce el trazo, `retazo()` hace la tela de los lugares y `tinta()` los personajes y objetos. Las reglas para no caer en lo genérico están en `docs/DISENO.md`. El ícono sale de `tools/icono.js`.
