@@ -1,6 +1,6 @@
 # Retazo · La historia de HILVANA
 
-*Versión 2.2.1. Se arma sola desde `juego/historia.js` con `node tools/documentos.js`: si cambias la historia, corrígela allá. La versión ilustrada está en `docs/HISTORIA.html`.*
+*Versión 3.0.0. Se arma sola desde `juego/historia.js` con `node tools/documentos.js`: si cambias la historia, corrígela allá. La versión ilustrada está en `docs/HISTORIA.html`.*
 
 ## De qué trata
 
@@ -28,6 +28,8 @@ En el mostrador queda un polvo gris. Huele a final de cuento.
 
 — **Abuela detective:** Antes de dejarte salir, demuéstrame que no coses por coser.
 
+*Si te gana:* Te falta calle. Pero se aprende. *Si le ganas:* Eso sí fue una puntada.
+
 **Al vencer**
 
 — **Abuela detective:** Buena puntada. La que se comió los finales va para el circo. Siempre le gustaron los aplausos.
@@ -53,6 +55,8 @@ La radio habla sola desde la carpa: «No me sigan. Tengo hambre, y no es de pan.
 **El duelo**
 
 — **Perro bailarín:** Sígueme el paso. Si te tropiezas, que sea con gracia.
+
+*Si te gana:* ¡Me toca bailar a mí! *Si le ganas:* ¡Uy! Me pisaste la cola con elegancia.
 
 **Al vencer**
 
@@ -85,6 +89,8 @@ Suena un celular sin batería. Al otro lado, un aleteo.
 
 — **Fantasma tímido:** Voy a tratar de asustarte. Si no me sale, finge un poquito.
 
+*Si te gana:* ¿Bu? ¿Funcionó? ¡Funcionó! *Si le ganas:* Qué susto. Y se supone que lo doy yo.
+
 **Al vencer**
 
 — **Fantasma tímido:** Así terminaba: alguien apaga la luz y dice buenas noches. Gracias. Buenas noches.
@@ -111,6 +117,8 @@ En el último vagón hay arena, una maleta abierta y más polvo gris.
 
 — **Espía torpe:** Te voy a interrogar. No sé cómo se hace. Empieza tú.
 
+*Si te gana:* Lo anoté todo. Menos cómo lo hice. *Si le ganas:* Me descubriste. Era yo todo el tiempo.
+
 **Al vencer**
 
 — **Espía torpe:** Nombre en clave: la Polilla. No roba por maldad. Está buscando algo entre los cuentos.
@@ -136,6 +144,8 @@ Fue la primera vez que le viste los ojos. No eran de ladrona.
 **El duelo**
 
 — **Mago jubilado:** Un truco viejo: la magia es una historia que nadie interrumpió.
+
+*Si te gana:* Nada por aquí, y por allá un nudo. *Si le ganas:* Ese truco no lo conocía. Enséñamelo.
 
 **Al vencer**
 
@@ -170,6 +180,8 @@ El espejo que miente dice que todo está bien. Por primera vez, alguien se lo ag
 
 — **Príncipe sin reino:** Pelearé con cortesía. Perder ya sé.
 
+*Si te gana:* Perdón. Hace años que no ganaba nada. *Si le ganas:* Bien peleado. Yo barro los hilos.
+
 **Al vencer**
 
 — **Príncipe sin reino:** El final era sencillo: la gente se fue, pero se fue junta. Cose eso. Lo demás es piedra.
@@ -198,6 +210,8 @@ Alguien dejó un planeta de juguete en la ventana. Tiene un país que se llama R
 
 — **Robot que llora:** Iniciando duelo. Advertencia: me puedo oxidar de la emoción.
 
+*Si te gana:* Victoria detectada. Sonrisa no encontrada. *Si le ganas:* Error 404: no encontré con qué coser.
+
 **Al vencer**
 
 — **Robot que llora:** Conclusión: no hay que detenerla. Hay que terminarla. Suena feo, pero es bonito.
@@ -223,6 +237,8 @@ El huevo dorado se abre en la cancha. Adentro hay una hoja: «Había una vez una
 **El duelo**
 
 — **Loro que miente:** Te digo una verdad: vas a ganar. Ay, ya no sé si era mentira.
+
+*Si te gana:* ¡Gooool! Este sí es verdad. *Si le ganas:* Me dejé ganar. Bueno, no. Ay.
 
 **Al vencer**
 
@@ -255,6 +271,8 @@ El reloj de arena está roto. Aun así, algo se está acabando.
 
 — **Dragón miedoso:** Voy a tener valor durante tres minutos. Cuéntalos tú.
 
+*Si te gana:* ¿Gané? ¿Yo? ¡Qué miedo! *Si le ganas:* Calma. Perder me asusta menos.
+
 **Al vencer**
 
 — **Dragón miedoso:** Llévate los finales que quieras. Ella te espera arriba, donde se ve todo.
@@ -282,6 +300,8 @@ Desde la azotea se ve Retazo entero: la mitad cosida, la mitad en blanco.
 **El duelo**
 
 — **La Polilla:** Cose, entonces. Voy a soltar cada puntada que no me crea.
+
+*Si te gana:* Otra historia que se queda a medias. *Si le ganas:* Esa no la vi venir. Ni con cuatro ojos.
 
 **Al vencer**
 

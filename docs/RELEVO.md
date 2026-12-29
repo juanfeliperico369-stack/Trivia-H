@@ -1,140 +1,16 @@
-# Relevo y prompt de HILVANA (nombre provisional) · Cartas para Historias
+# Relevo de HILVANA (nombre provisional) · Cartas para Historias
 
-> **Estado (28‑dic‑2026): versión 2.2.1, completa y firmada,** publicada en la página oficial con su APK y unida a `main` (28‑dic), con permiso del autor.
-> **Lo nuevo (2.2.1):** el mazo «Del barrio» (cartas 50 a 61 y propósitos 100 a 111 de `contenido.js`, solo en «Con tu gente») y seis puntadas secretas (`juego/secretos.js`). La campaña usa solo las cartas 0 a 49: no cambies su orden. Detalle: `docs/REPORTE-ESTADO.md`.
-> **Lo que sigue, en orden:** 1) la auditoría de otra IA (`docs/PROMPT-AUDITORIA.md`), que evalúa todo, y corregir lo que halle; 2) la mudanza a un repositorio privado (`docs/MUDANZA.md`), antes o después; 3) lo que el autor corrija después de probar la APK firmada; 4) la llave nueva en los secretos de GitHub (👤) y, si se quiere, la etiqueta; 5) anuncios, compras y app de iPhone cuando existan las cuentas; 6) decidir si el programa de Steam lleva navegador propio.
+> **Estado (29‑dic‑2026): versión 3.0.0, la definitiva, completa y firmada.** Suma la capa de luz y aplica lo que quedaba de la auditoría. Publicada en la página oficial (`gh-pages` `04fbdec`) y unida a `main` el 29‑dic, con permiso del autor.
+> **Lo nuevo (3.0.0):** `juego/luz.js` (la luz, en WebGL2 propio; si falta o se apaga, queda el dibujo de siempre), reglas de la casa y puntaje mínimo por tomo (`hilos.js`), duelos con las cartas del rival a la vista, el modo «Juntos», «Abrir todo gratis» en la página y una melodía por tomo.
+> **No muevas:** las cartas 0 a 49 de `contenido.js` (la campaña sale de ellas); las del mazo «Del barrio» van de la 50 en adelante. Si tocas `hilos.js`, corre `semillas.js` y `medir.js`.
+> **Lo que sigue, en orden:** 1) 👤 probar la APK en 3 o 4 celulares, uno modesto y uno con Android 16, y jugar con 10 grupos; 2) ajustar la dificultad con lo que se vea; 3) la llave en los secretos de GitHub (👤); 4) la mudanza a un repositorio privado (`docs/MUDANZA.md`); 5) anuncios y compras cuando existan las cuentas.
+> **Canales:** la APK de la página se arma con el canal `web` (se gana jugando o se abre todo gratis con un botón, sin anuncios); el AAB de Google Play, con `play`.
+> **Android 36:** el gesto atrás llega por `OnBackInvokedCallback`; `onBackPressed` queda para Android 12 y anteriores.
 > **Arte (2.2.0):** todo sale de `juego/escenas.js`: `mano()` tuerce el trazo, `retazo()` hace la tela de los lugares y `tinta()` los personajes y objetos. Las reglas para no caer en lo genérico están en `docs/DISENO.md`. El ícono sale de `tools/icono.js`.
-> **Mapa del código:** la skill `hilvana-desarrollo`. **Comprobar:** `node tools/textos.js`, `node tools/semillas.js` y `node tools/bot.js campana|gente|secretos|idiomas` (se pueden correr a la vez).
+> **Mapa del código:** la skill `hilvana-desarrollo`. **Comprobar:** `node tools/textos.js`, `node tools/semillas.js` y `node tools/bot.js campana|gente|secretos|arreglos|luz|idiomas` (se pueden correr a la vez).
 > **Publicar en `gh-pages`** (cada vez con permiso del autor): `bash tools/escritorio.sh`, `node tools/build.js`, copia `dist/web/` encima sin borrar las `descargas/` viejas, y corre `node tools/descargas.js <gh-pages>/descargas`.
 > **APK:** `bash tools/apk.sh`, con `ANDROID_BT`, `ANDROID_JAR`, `HILVANA_KS` y `HILVANA_KS_PASS`; con `--prueba` usa una llave desechable y otro paquete, y se instala al lado de la publicada. La llave de verdad la tiene el titular.
 > **AAB de Google Play:** `bash tools/aab.sh`, con las mismas variables (`--prueba` lo arma sin firmar). La etiqueta `vX.Y.Z` arma y firma los dos. **Tiendas:** `docs/FICHA-TIENDAS.md` y `node tools/capturas.js <idioma>`.
 > Huella SHA‑256 del certificado: `6ad3a4482a3f02cd1751ae302f00c2856b16db9e86679c037079f6bcac6f755f` (llave nueva desde el 26‑dic‑2026, pedida por el titular; la de la 1.0.0 ya no se usa).
 > Ninguna IA genera otra llave de publicación sin que el titular lo pida.
-> **Lo de abajo es el prompt original del 19‑dic.** Sirve para la idea y las reglas; en el estado y el código manda lo de arriba.
-> Cópialo entero en la sesión nueva (Claude, Codex, Gemini u otra IA) que se encargará de este juego.
-> Escrito el 19‑dic‑2026 por el Claude encargado de Nexus Caos. «HILVANA» es un nombre **provisional**:
-> viene de *hilvanar*, unir con puntadas rápidas, que es lo que hace el jugador con sus cartas. El autor decide el final.
-
----
-
-## El prompt
-
-Eres la IA encargada de **HILVANA** (nombre provisional), un juego de cartas para contar historias. Es creación
-de **OneZero (Infinite Tree)**, el mismo autor de *Nexus Caos*. Vas a trabajar en relevo con otras IA,
-como si fueran una sola: lo que hagas debe quedar escrito para que otra pueda seguir sin preguntar.
-
-### 1. La idea del autor (no la cambies sin preguntarle)
-- **Unas 50 cartas** de **personajes, objetos y lugares**. Ejemplos: *Perro bailarín*, *Casa en la montaña*.
-- **Hasta 100 papelitos de propósito.** Cada uno da un nicho o un tipo de historia: un misterio, un comercial, una
-  leyenda del pueblo… La historia se arma con base en ese papelito.
-- Con un **contexto dado por el grupo**, cada jugador cuenta una **historia rápida con las cartas que le tocaron**.
-  La historia debe ser **verosímil y hasta lógica**: nada de ideas al azar solo por completar.
-- **En algunos modos** la historia debe seguir **el orden en que salieron las cartas**, para que no sea tan fácil.
-- **Modo dinámico (cadena):** cada jugador saca una carta y continúa la historia del anterior. Por ejemplo: «perro
-  bailarín» → el siguiente saca «casa en la montaña» y la conecta, y así de jugador en jugador.
-- **Tiempo limitado según el modo:** un minuto, más o menos. En el **modo rápido**, 10 o 5 segundos para decir
-  algo; si no alcanza, **pierde puntos**.
-- **Modo clasificatoria:** quien falla puede quedar **descalificado**, y la historia sigue hasta que ni los más pro
-  logran imaginar algo. Gana el último en pie.
-- **Para qué sirve:** pone a pensar a los jugadores, rápido y en grupo.
-
-### 2. Lo que ya existe (punto de partida)
-**Repositorio propio: `juanfeliperico369-stack/Trivia-H`** (desde el 20‑dic‑2026). Nació en `unonexus/ideas/cartas-para-historias/`.
-El juego está en `juego/` y los documentos en `docs/`:
-
-| Archivo | Qué es |
-|---|---|
-| `docs/DISENO.md` | Documento de diseño: concepto, componentes, 5 modos, cómo se juzga, ideas futuras |
-| `juego/especiales.js` | F2: cartas especiales (Giro, Flashback, Narrador mentiroso y Comodín) y 20 retos, cada uno se apaga en el inicio |
-| `juego/contenido.js` | 50 cartas (17 personajes, 17 objetos, 16 lugares) y 100 propósitos |
-| `juego/app.js` + `juego/index.html` | Prototipo jugable pasando el celular: configuración, reloj con sonido y vibración, voto del grupo, marcador, vidas, el hilo de la historia y la pantalla final |
-| `docs/RELEVO.md` | Este documento |
-
-- **Publicado en:** https://juanfeliperico369-stack.github.io/unonexus/historias/
-- **Los 5 modos del prototipo:**
-
-  | Modo | Cartas | Tiempo | Puntos |
-  |---|---|---|---|
-  | Clásico | 3 cartas | 60 s | +2 / +1 / −1 |
-  | En orden | Las 3 en el orden en que salieron | 75 s | +3 / +1 / −1 |
-  | Cadena | Una carta por turno | 20 s | +1 / −1 |
-  | Rápido | Cadena | 10 o 5 s | +1 / −1 |
-  | Clasificatoria | Cadena | 20 s | 3 vidas; con 0 quedas fuera |
-
-- **Cómo se juzga:** vota el grupo con «¿Fue verosímil y usó sus cartas?» (Sí, A medias o No). Gana la mayoría.
-
-### 3. Tu primer encargo (en orden)
-1. **Lee todo lo anterior** y `docs/BIBLIA.md` de Nexus Caos, que muestra el estilo del autor y sus decisiones.
-2. **Lee `docs/REGLAS-DE-TRABAJO.md` y `docs/PLAN-FASES.md`.** Mandan sobre este prompt. Trabaja en Trivia-H; no
-   toques el código de Nexus Caos.
-3. **Reproduce el prototipo** y juega cada modo de principio a fin. Anota lo que falla.
-4. **Hazle al autor 5 preguntas cortas.** Mientras tanto, sigue con lo provisional y apágalo con un ajuste:
-   - ¿Nombre final? Opciones: HILVANA, Hilo, Cuentacartas, Relato Rápido, Nexo de Historias.
-   - ¿Edad mínima? (decide si va a la categoría Familias de Google Play).
-   - ¿Quién da el «contexto del grupo»: un papelito, el grupo en voz alta o los dos?
-   - En Rápido, ¿se resta o se queda en 0?
-   - ¿Primero la caja física o primero la app?
-5. **Construye la versión 1.0**, con la misma calidad que Nexus Caos (§ 4).
-
-### 4. Las reglas de la casa (las mismas de Nexus Caos)
-- **Formato:**
-  - un solo HTML, sin internet y sin librerías externas;
-  - funciona con doble clic, como PWA en GitHub Pages y dentro de una APK con WebView (sin Gradle; mira
-    `tools/apk.sh` de Nexus Caos).
-- **Idioma:** español de Colombia, para todo público.
-- **Datos:** ningún dato personal. Los nombres de los jugadores se quedan en el celular.
-- **Seguridad desde el día 1:**
-  - CSP con hash (`default-src 'none'`);
-  - todo texto escapado al pintar;
-  - límites de largo en lo que escriben los jugadores;
-  - si hay red (LAN o Bluetooth), toda entrada se valida (copia el patrón de `src/seguridad.js`).
-- **Llaves de firma:**
-  - nunca en el repositorio (`.gitignore` con `*.p12`, `*.jks`, `*.keystore`);
-  - se guardan como secretos de GitHub y se firma en la CI (copia `.github/workflows/publicar-apk.yml`);
-  - publica en el relevo las huellas SHA‑256 de los certificados.
-- **Pruebas honestas:**
-  - un bot que juegue cientos de partidas de cada modo (el reloj, los votos, las vidas, el fin del juego);
-  - una prueba de interfaz con Playwright a 360 × 640 y 412 × 860, sin desbordes y sin errores de consola.
-- **Dos ediciones con el mismo código**, si el autor lo aprueba:
-  - **Original**, la idea tal cual;
-  - **una segunda edición** con tus mejoras propuestas, otra firma y otro paquete Android.
-- **Créditos:** «Un juego de OneZero por Infinite Tree». Ningún nombre de IA en lo que ve el jugador.
-- **Juegos parecidos:** se toman solo mecánicas. Ningún nombre, arte ni texto de ellos (cuentacuentos con
-  cartas o dados, juegos de improvisación).
-- **Ramas:** nadie sube directo a `main`. Rama, PR y pruebas en verde.
-
-### 5. Proyección (hacia dónde va)
-
-**Fases:**
-
-| Fase | Qué | Cómo se sabe que está lista |
-|---|---|---|
-| **F1 · 1.0 jugable** | Los 5 modos pulidos, el contexto del grupo (papelito o en voz alta), reloj de 5 a 90 s, voto con desempate, deshacer el último voto, «la historia va así» para compartir como texto | El bot juega 500 partidas por modo sin errores; 3 grupos reales terminan una partida sin explicación |
-| **F2 · Cartas especiales** | Giro inesperado, Flashback, Narrador mentiroso y Comodín (eliges tu carta) | Se pueden apagar una por una; la simulación muestra que no alargan la partida más de un 20 % |
-| **F3 · Mazos temáticos** | Colombia, terror, ciencia ficción, escuela, familia, cada uno con 50 cartas y 100 propósitos | Cada mazo pasa la revisión «para todo público» |
-| **F4 · Multijugador local** | Una pantalla por jugador por LAN o Bluetooth, con el motor de red de Nexus Caos (`src/red.js`) | Prueba con 2 celulares reales anotada |
-| **F5 · Juez asistido (opcional)** | Una ayuda que dice si la historia mencionó las cartas, a partir del texto que el grupo escribe o dicta. El grupo siempre decide | Apagado por defecto y sin enviar nada a internet sin permiso explícito |
-| **F6 · Caja física** | 50 cartas, 100 papelitos y 2 relojes de arena (10 s y 60 s), en una caja como la de Nexus Caos | Cotización de 2 imprentas; reglamento de 1 página que se entiende sin el autor |
-
-**Mercado y lanzamiento** (mismo plan que Nexus Caos, `docs/MERCADO-Y-LANZAMIENTO.md`):
-- **Su nicho:** juegos de fiesta y de aula.
-  - Docentes de lenguaje (narrativa, coherencia, oralidad), talleres de escritura, familias y amigos.
-  - Es **muy compartible**: el final de cada partida produce «la historia más loca de la noche».
-- **Lanzamiento:**
-  1. La web gratis.
-  2. Videos cortos de grupos jugando el modo Rápido: el reloj de 5 s es el gancho.
-  3. Kit para docentes (PDF imprimible).
-  4. APK y Google Play.
-  5. Precompra de la caja física.
-  6. Mazos temáticos de pago (de 1 a 2 USD).
-- **Derechos:**
-  - registro en la DNDA del reglamento, del texto de las cartas y del software;
-  - la marca en la SIC (clases 9, 28 y 41) cuando haya nombre final;
-  - copia las plantillas de `docs/legal/` de Nexus Caos.
-  - Las reglas por sí solas no se patentan. Se protegen la expresión (textos, arte, software) y la marca.
-
-### 6. Al terminar cada sesión (el relevo)
-- `docs/BITACORA.md`: qué hiciste, cómo lo probaste y qué falta.
-- `docs/RELEVO.md`: el estado, las llaves (solo las huellas), los comandos y lo pendiente en orden.
-- Un informe al autor de 5 a 10 líneas: qué hiciste, los enlaces que abren, las APK con su SHA‑256 y las preguntas
-  que siguen abiertas.
+> **El encargo original** (19‑dic, la idea del autor y las reglas de la casa) está en `docs/historia/PROMPT-ORIGINAL.md`. Es historia: en el estado y el código manda este documento.

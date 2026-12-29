@@ -16,9 +16,9 @@ Retazo es un pueblo cosido con historias, y algo se está comiendo los finales.
 Cose personajes, objetos y lugares que compartan hilo, arma combos y decide cómo termina todo.
 
 - 100 niveles, 10 duelos y 3 finales
-- Con tu gente: 5 modos para inventar historias en voz alta, de 2 a 10 personas y un solo celular
+- Con tu gente: 6 modos para inventar historias en voz alta, de 2 a 10 personas y un solo celular
 - 100 objetos que se ganan jugando
-- Sin internet, sin registro y en 10 idiomas
+- Se juega sin internet, sin registro y en 10 idiomas
 
 ## English
 
@@ -28,9 +28,9 @@ Retazo is a town stitched together with stories, and something is eating the end
 Stitch characters, objects and places that share a thread, build combos and decide how it all ends.
 
 - 100 levels, 10 duels and 3 endings
-- With your people: 5 modes to make up stories out loud, 2 to 10 players on one phone
+- With your people: 6 modes to make up stories out loud, 2 to 10 players on one phone
 - 100 items you earn by playing
-- No internet, no account, 10 languages
+- Plays offline, no account, 10 languages
 
 ## Português
 
@@ -40,9 +40,9 @@ Retazo é uma vila costurada com histórias, e algo está comendo os finais.
 Costure personagens, objetos e lugares com o mesmo fio, monte combos e decida como tudo termina.
 
 - 100 níveis, 10 duelos e 3 finais
-- Com a sua turma: 5 modos para inventar histórias em voz alta, de 2 a 10 pessoas em um só celular
+- Com a sua turma: 6 modos para inventar histórias em voz alta, de 2 a 10 pessoas em um só celular
 - 100 itens que você ganha jogando
-- Sem internet, sem cadastro e em 10 idiomas
+- Joga-se sem internet, sem cadastro e em 10 idiomas
 
 ## Français
 
@@ -52,9 +52,9 @@ Retazo est un village cousu d’histoires, et quelque chose dévore les fins.
 Couds des personnages, des objets et des lieux qui partagent un fil, enchaîne les combos et décide de la fin.
 
 - 100 niveaux, 10 duels et 3 fins
-- Entre proches : 5 modes pour inventer des histoires à voix haute, de 2 à 10 sur un seul téléphone
+- Entre proches : 6 modes pour inventer des histoires à voix haute, de 2 à 10 sur un seul téléphone
 - 100 objets à gagner en jouant
-- Sans internet, sans compte, en 10 langues
+- Se joue sans internet, sans compte, en 10 langues
 
 ## Italiano
 
@@ -64,9 +64,9 @@ Retazo è un paese cucito di storie, e qualcosa si sta mangiando i finali.
 Cuci personaggi, oggetti e luoghi che condividono un filo, crea combo e decidi come finisce.
 
 - 100 livelli, 10 duelli e 3 finali
-- In compagnia: 5 modalità per inventare storie a voce alta, da 2 a 10 persone con un solo telefono
+- In compagnia: 6 modalità per inventare storie a voce alta, da 2 a 10 persone con un solo telefono
 - 100 oggetti da vincere giocando
-- Senza internet, senza account, in 10 lingue
+- Si gioca senza internet, senza account, in 10 lingue
 
 ## Deutsch
 
@@ -76,9 +76,9 @@ Retazo ist ein Dorf, das aus Geschichten genäht ist, und etwas frisst die Enden
 Nähe Figuren, Dinge und Orte mit gleichem Faden zusammen, bilde Combos und entscheide, wie alles endet.
 
 - 100 Level, 10 Duelle und 3 Enden
-- Mit deinen Leuten: 5 Modi zum lauten Geschichtenerfinden, 2 bis 10 Personen, ein Handy
+- Mit deinen Leuten: 6 Modi zum lauten Geschichtenerfinden, 2 bis 10 Personen, ein Handy
 - 100 Gegenstände, die du dir erspielst
-- Ohne Internet, ohne Konto, in 10 Sprachen
+- Ohne Internet spielbar, ohne Konto, in 10 Sprachen
 
 ## Русский
 
@@ -88,7 +88,7 @@ Nähe Figuren, Dinge und Orte mit gleichem Faden zusammen, bilde Combos und ents
 Сшивай героев, вещи и места с общей нитью, собирай комбо и реши, чем всё закончится.
 
 - 100 уровней, 10 дуэлей и 3 финала
-- Со своими: 5 режимов, чтобы сочинять истории вслух, от 2 до 10 человек на одном телефоне
+- Со своими: 6 режимов, чтобы сочинять истории вслух, от 2 до 10 человек на одном телефоне
 - 100 предметов, которые можно выиграть
 - Без интернета и регистрации, 10 языков
 
@@ -100,7 +100,7 @@ Nähe Figuren, Dinge und Orte mit gleichem Faden zusammen, bilde Combos und ents
 同じ糸を持つ人物・物・場所を縫い合わせ、コンボを作り、結末を決めよう。
 
 - 100レベル、10の対決、3つの結末
-- みんなで:声に出して物語を作る5つのモード。2〜10人、スマホ1台
+- みんなで:声に出して物語を作る6つのモード。2〜10人、スマホ1台
 - 遊んで手に入る100のアイテム
 - ネット不要、登録不要、10言語対応
 
@@ -112,7 +112,7 @@ Nähe Figuren, Dinge und Orte mit gleichem Faden zusammen, bilde Combos und ents
 把共享同一根线的人物、物品和地点缝在一起，打出连击，决定故事如何收尾。
 
 - 100 个关卡、10 场对决、3 种结局
-- 和大家一起：5 种口头编故事模式，2 到 10 人共用一部手机
+- 和大家一起：6 种口头编故事模式，2 到 10 人共用一部手机
 - 100 件靠游玩获得的物品
 - 无需联网，无需注册，支持 10 种语言
 
@@ -124,6 +124,6 @@ Nähe Figuren, Dinge und Orte mit gleichem Faden zusammen, bilde Combos und ents
 एक ही धागे वाले पात्र, चीज़ें और जगहें सिलो, कॉम्बो बनाओ और तय करो कि अंत कैसा हो।
 
 - 100 स्तर, 10 मुकाबले और 3 अंत
-- अपनों के साथ: ज़ोर से कहानी बनाने के 5 मोड, 2 से 10 लोग, एक ही फ़ोन
+- अपनों के साथ: ज़ोर से कहानी बनाने के 6 मोड, 2 से 10 लोग, एक ही फ़ोन
 - खेलकर मिलने वाली 100 चीज़ें
 - बिना इंटरनेट, बिना खाते, 10 भाषाओं में

@@ -19,3 +19,8 @@ jobs:
       - run: |
           node -e "global.window={};require('./juego/iconos.js');require('./juego/contenido.js');const f=window.HISTORIAS.cartas.filter(c=>!window.HILVANA_ICONOS[c[2]]);if(f.length)throw new Error('Cartas sin dibujo: '+f.map(c=>c[2]));require('./juego/escenas.js');const v=window.HISTORIAS.cartas.map((c,i)=>window.Escenas.muestra(i)).filter(s=>s.length<800||/NaN|undefined/.test(s));if(v.length)throw new Error('Dibujos rotos: '+v.length)"
       - run: node tools/build.js
+      # El robot con los botones de verdad: lo que halló la auditoría y los modos en grupo
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node tools/bot.js arreglos
+      - run: node tools/bot.js gente
+      - run: node tools/bot.js luz

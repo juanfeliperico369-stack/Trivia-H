@@ -15,7 +15,7 @@ cp -r "$R/android/res/." "$B/res/"
 for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do mkdir -p "$B/res/mipmap-${d%%:*}"; cp "$R/android/iconos/ic_launcher-${d##*:}.png" "$B/res/mipmap-${d%%:*}/ic_launcher.png"; done
 "$BT/aapt2" compile --dir "$B/res" -o "$B/res.zip"
 "$BT/aapt2" link --proto-format -o "$B/base.zip" -I "$JAR" --manifest "$R/android/AndroidManifest.xml" \
-  --min-sdk-version 24 --target-sdk-version 35 --version-code $CODE --version-name "$VERSION" -A "$B/assets" "$B/res.zip" --auto-add-overlay
+  --min-sdk-version 24 --target-sdk-version 36 --version-code $CODE --version-name "$VERSION" -A "$B/assets" "$B/res.zip" --auto-add-overlay
 javac --release 11 -encoding UTF-8 -nowarn -cp "$JAR" -d "$B/classes" $(find "$R/android/java" -name '*.java')
 "$BT/d8" --release --min-api 24 --lib "$JAR" --output "$B/dex" $(find "$B/classes" -name '*.class')
 # Un .aab es esto: el módulo «base» con sus carpetas y un BundleConfig.pb que dice con qué versión de bundletool es compatible (1.17.2)

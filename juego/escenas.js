@@ -60,10 +60,10 @@
   const E = (x, y, a, b, c, w) => P(redondo(x, y, a, b), c, w);
   const C = (x, y, r, c, w, o) => o ? Z(redondo(x, y, r, r), c, o) : E(x, y, r, r, c, w);
   const rep = (n, g) => { let s = ''; for (let i = 0; i < n; i++) s += g(i); return s; };
-  const cielo = (a, b, y) => R(-10, -10, 380, 260, a) + (b ? P('M-10 ' + y + 'q70-26 130-4t120-6 130 4v' + (260 - y) + 'H-10z', b) : '');
-  const nube = (x, y, z, c) => '<g transform="translate(' + x + ' ' + y + ') scale(' + z + ')">' + P('M0 20c-14 0-14-18 0-18C4-12 26-12 30 0c14-4 20 20 4 20z', c || '#fffaf0', 3 / z) + '</g>';
-  const luna = (x, y, r) => C(x, y, r * 1.5, '#fff3c4', 0, .16) + C(x, y, r, '#fbe9a6') + C(x - r * .3, y - r * .2, r * .2, '#e6c96b', 0) + C(x + r * .3, y + r * .35, r * .14, '#e6c96b', 0);
-  const estre = (n, k, h) => rep(n, i => { const x = (i * 67 + k * 31) % 356, y = (i * 41 + k * 17) % (h || 100); return Z('M' + x + ' ' + (y - 3.500) + 'l1.200 2.300 2.300 1.200-2.300 1.200-1.200 2.300-1.200-2.300-2.300-1.200 2.300-1.200z', '#fff3c4'); });
+  const cielo = (a, b, y) => '<g class="ci">' + R(-10, -10, 380, 260, a) + '</g>' + (b ? P('M-10 ' + y + 'q70-26 130-4t120-6 130 4v' + (260 - y) + 'H-10z', b) : '');
+  const nube = (x, y, z, c) => '<g class="ci" transform="translate(' + x + ' ' + y + ') scale(' + z + ')">' + P('M0 20c-14 0-14-18 0-18C4-12 26-12 30 0c14-4 20 20 4 20z', c || '#fffaf0', 3 / z) + '</g>';
+  const luna = (x, y, r) => '<g class="lu">' + C(x, y, r * 1.5, '#fff3c4', 0, .16) + C(x, y, r, '#fbe9a6') + C(x - r * .3, y - r * .2, r * .2, '#e6c96b', 0) + C(x + r * .3, y + r * .35, r * .14, '#e6c96b', 0) + '</g>';
+  const estre = (n, k, h) => '<g class="ci">' + rep(n, i => { const x = (i * 67 + k * 31) % 356, y = (i * 41 + k * 17) % (h || 100); return Z('M' + x + ' ' + (y - 3.500) + 'l1.200 2.300 2.300 1.200-2.300 1.200-1.200 2.300-1.200-2.300-2.300-1.200 2.300-1.200z', '#fff3c4'); }) + '</g>';
   const pino = (x, y, h, c, d) => R(x - h * .05, y - h * .16, h * .1, h * .17, '#5a3a24') + P('M' + f(x) + ' ' + f(y - h) + 'l' + f(h * .17) + ' ' + f(h * .34) + 'h' + f(-h * .07) + 'l' + f(h * .15) + ' ' + f(h * .26) + 'h' + f(-h * .08) + 'l' + f(h * .14) + ' ' + f(h * .26) + 'h' + f(-h * .62) + 'l' + f(h * .14) + ' ' + f(-h * .26) + 'h' + f(-h * .08) + 'l' + f(h * .15) + ' ' + f(-h * .26) + 'h' + f(-h * .07) + 'z', c) + Z('M' + f(x) + ' ' + f(y - h * .94) + 'l' + f(h * .13) + ' ' + f(h * .27) + 'h' + f(-h * .06) + 'l' + f(h * .14) + ' ' + f(h * .26) + 'h' + f(-h * .08) + 'l' + f(h * .14) + ' ' + f(h * .23) + 'h' + f(-h * .27) + 'z', d);
   const libros = (x, y, w, h, k) => { const col = ['#c9402f', '#2f7f86', '#e2a33a', '#57429e', '#3f8f52', '#f1e0b8', '#a3243b']; let s = '', q = 0, i = k; while (q < w - 5) { const a = Math.min(w - q, 6 + (i * 5) % 7), b = h * (.66 + (i * 7 % 5) * .075); s += R(x + q, y + h - b, a, b, col[i % 7], 2); q += a; i++; } return s; };
   const ventana = (x, y, w, h, c) => R(x, y, w, h, c) + L('M' + (x + w / 2) + ' ' + y + 'v' + h + 'M' + x + ' ' + (y + h / 2) + 'h' + w, T, 2);
@@ -110,6 +110,8 @@
     if (!X[i]) return ''; const v = (n | 0) % 7;
     return '<svg x="0" y="0" width="' + W + '" height="' + Y + '" viewBox="' + VISTA[v % 4] + '" preserveAspectRatio="xMidYMax slice"><g stroke-linejoin="round"' + (v > 3 ? ' transform="translate(360 0) scale(-1 1)"' : '') + '>' + lugar(i) + '</g></svg>';
   }
+  // Dónde queda en la viñeta un punto del lugar (lo usa luz.js para saber de dónde viene el sol)
+  const encuadre = (W, Y, n, [x, y]) => { const v = (n | 0) % 7, [a, b, w, h] = VISTA[v % 4].split(' ').map(Number), z = Math.max(W / w, Y / h); return [W / 2 + ((v > 3 ? 360 - x : x) - a - w / 2) * z, Y - (b + h - y) * z]; };
   // ---------- los 17 personajes y la Polilla en medio cuerpo (caja de 130 × 170, cortados por el borde de abajo) ----------
   // En Retazo todos tienen algo remendado, y ninguno tiene los mismos ojos ni la misma cabeza
   const ROJO = '#c62f2b';
@@ -221,17 +223,19 @@
   // Cada figura se dibuja una vez. Alrededor lleva su recorte de tela clara con sombra y el hilván que la pega a la página
   const FIG = {};
   const fig = i => { if (!FIG[i]) { silu = ''; tela = false; const g = G[i](); FIG[i] = { g, s: silu }; } return FIG[i]; };
-  function figura(i, x, y, z, volteada) {
+  // Ánimo: 1 celebra (se empina y le saltan retazos), -1 se rinde (se ladea, con su nube y su gota)
+  const ANIMO = { '1': () => P('M14 26l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z', '#f9d35a', 2.4) + P('M112 6l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z', '#f9d35a', 2.4) + P('M120 52l8 4-4 8-8-4z', '#62ad62', 2) + P('M4 66l8-3 3 8-8 3z', '#4f8fc0', 2) + L('M38 8l-6-10M66 0v-11M94 6l6-10', ROJO, 4), '-1': () => P('M40 2c-12 0-12-15 0-15 4-13 24-13 28 0 13-3 18 15 4 15z', '#aab2bd', 2.6) + L('M46 9l-3 8M57 9l-3 8M68 9l-3 8', '#4f8fc0', 3) + P('M110 44c-8 13 9 13 0 0z', '#abdcec', 2.4) };
+  function figura(i, x, y, z, volteada, animo) {
     const { g, s } = fig(i), b = (c, w, m) => '<path d="' + s + '" fill="' + (m ? 'none' : c) + '" stroke="' + c + '" stroke-width="' + w + '"' + (m || '') + '/>';
-    return '<g transform="translate(' + f(volteada ? x + 130 * z : x) + ' ' + f(y) + ') scale(' + f(volteada ? -z * 100 : z * 100) / 100 + ' ' + f(z * 100) / 100 + ')" stroke-linejoin="round" stroke-linecap="round">' + b(T, 13, ' opacity=".38" transform="translate(' + (volteada ? -3 : 3) + ' 4)"') + b('#fbf0d6', 13) + '<path d="' + s + '" fill="none" stroke="' + ROJO + '" stroke-width="9" stroke-dasharray="6 5" stroke-linecap="butt"/>' + b('#fbf0d6', 6.4) + g + '</g>';
+    return '<g class="fi" transform="translate(' + f(volteada ? x + 130 * z : x) + ' ' + f(y) + ') scale(' + f(volteada ? -z * 100 : z * 100) / 100 + ' ' + f(z * 100) / 100 + ')" stroke-linejoin="round" stroke-linecap="round">' + (animo ? '<g transform="' + (animo > 0 ? 'rotate(-4 65 170) translate(0 -3)' : 'rotate(7 65 170) translate(0 11)') + '">' : '') + b(T, 13, ' opacity=".38" transform="translate(' + (volteada ? -3 : 3) + ' 4)"') + b('#fbf0d6', 13) + '<path d="' + s + '" fill="none" stroke="' + ROJO + '" stroke-width="9" stroke-dasharray="6 5" stroke-linecap="butt"/>' + b('#fbf0d6', 6.4) + g + (animo ? '</g>' + ANIMO[animo]() : '') + '</g>';
   }
   const busto = i => '<svg class="busto" viewBox="4 -2 122 122" aria-hidden="true"><g stroke-linejoin="round" stroke-linecap="round">' + fig(i).g + '</g></svg>';
   const cosa = i => i > 16 && i < 34 || i > 53 && i < 58;
   // Un trozo de tela detrás de la figura: así ninguna carta lleva fondo de plantilla
   const FONDO = ['#f0b48a', '#9ec9c4', '#f2cf7a', '#c4b1de', '#a9c4e4', '#e9a5a0', '#bcd19a'];
   function muestra(i) {
-    if (X[i]) return escena(i, 130, 130, 0).replace('<svg ', '<svg class="busto" '); const n = i === 'P' || i === 'Pf' ? 3 : +i, c = FONDO[(n * 3 + (n > 16 ? 2 : 0)) % 7];
-    return '<svg class="busto" viewBox="' + (cosa(n) ? '4 2 122 126' : '2 0 126 118') + '" preserveAspectRatio="xMidYMax" aria-hidden="true"><path fill="' + c + '" d="M-300-300h730v730h-730z"/><path fill="url(#te-' + ESTAMPA[n % 8] + 'n)" opacity=".13" d="M-300-300h730v730h-730z"/>' + (cosa(n) ? figura(i, 13, -23, .8) : figura(i, 0, 2, 1)) + '</svg>';
+    if (X[i]) return '<svg class="busto" data-luz="c|' + i + '" viewBox="0 0 130 130">' + escena(i, 130, 130, 0) + '</svg>'; const n = i === 'P' || i === 'Pf' ? 3 : +i, c = FONDO[(n * 3 + (n > 16 ? 2 : 0)) % 7];
+    return '<svg class="busto" data-luz="c|' + i + '" viewBox="' + (cosa(n) ? '4 2 122 126' : '2 0 126 118') + '" preserveAspectRatio="xMidYMax" aria-hidden="true"><path fill="' + c + '" d="M-300-300h730v730h-730z"/><path fill="url(#te-' + ESTAMPA[n % 8] + 'n)" opacity=".13" d="M-300-300h730v730h-730z"/>' + (cosa(n) ? figura(i, 13, -23, .8) : figura(i, 0, 2, 1)) + '</svg>';
   }
   // ---------- el nombre: siete letras de siete telas, y un hilo que las atraviesa por encima y por debajo ----------
   const LETRAS = [['M4 14l21-5 2 35 17-2-2-33 21-1 4 94-21 4-2-39-16 2 2 38-22 2z', '#dc4a36'], ['M80 11l22 2-3 95-23-2z', '#f2b63c'], ['M114 13l22-4 1 72 31-4 2 25-55 6z', '#4f8fc0'], ['M164 9l24-2 12 54 15-55 23 6-26 96-24-1z', '#62a862'], ['M232 106l23-97 28 1 22 94-23 4-4-20-19 1-4 19z', '#8a63b8'], ['M314 10l21-2 22 48-1-48 22 1 3 98-21 1-22-50 3 51-24 1z', '#ee8f3a'], ['M390 104l22-94 27-2 24 94-23 5-5-21-18 2-4 18z', '#2f8a8a']];
@@ -251,5 +255,5 @@
     let n = 0; const s = (trazos.match(/<(path|circle|rect|ellipse)[^>]*\/>/g) || []).map(t => { const c = PAL[k[n++]]; return c && t.indexOf('class="r"') < 0 ? t.replace('/>', ' fill="' + c + '"/>') : ''; }).join('');
     return '<g class="kf">' + (MAS[i] ? '<path d="' + MAS[i] + '" fill="' + PAL.j + '"/>' : '') + s + '</g>';
   }
-  window.Escenas = { telas, mano, mezcla, claro, T, lugar, hay: i => !!X[i], persona: i => !!G[i], cosa, escena, figura, busto, muestra, logo, color };
+  window.Escenas = { telas, mano, mezcla, claro, T, lugar, hay: i => !!X[i], persona: i => !!G[i], cosa, escena, encuadre, figura, busto, muestra, logo, color };
 })();

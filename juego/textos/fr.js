@@ -70,6 +70,7 @@ Magie
 Cœur
 Astuce
 Fête
+Impossible d'enregistrer : l'appareil est plein ou ne le permet pas. Fais une copie dans les réglages.
 Personnage
 Objet
 Lieu
@@ -101,12 +102,12 @@ Jour des farces : une de ces histoires est fausse.
 Point secret : {0}
 Points secrets
 Invente vite. Reste logique.
+Avec ta bande
+Inventez des histoires ensemble, sur un seul téléphone
 Campagne
 Niveau {0} · {1}
 Tome {0}
 Terminée
-Avec ta bande
-De 2 à 10 personnes, un seul téléphone
 Fil du jour
 Fait
 La même main pour tous
@@ -129,6 +130,8 @@ Continuer l'histoire
 Ton histoire en est au tome {0}
 Lire ce tome
 Choisir une autre fin
+En duel, vous pourrez changer de main une fois de plus
+En duel, vous aurez trois secondes de plus par tour
 Couds les cartes qui partagent un fil.
 Couds en passant par le fil demandé.
 Va de la première carte à la dernière.
@@ -136,7 +139,14 @@ Couds dans l'ordre : personnage, objet, lieu.
 Marque des points : suis le même fil pour faire un combo.
 La même chose, mais contre la montre.
 La Mite a mangé un fil : celui-là ne coud plus.
-Chacun son tour. Qui ne peut pas coudre perd une vie.
+À tour de rôle, cartes visibles. Qui ne peut pas coudre perd une vie. Qui n'a plus de cartes gagne le brin.
+Le fil {0} compte double
+Une carte dort : elle se réveille quand vous en cousez trois
+La première carte est déjà posée
+Jamais deux du même type à la suite
+Finissez par un personnage
+Utilisez personnage, objet et lieu
+{0} points ou plus
 Faufiler
 Suivre le fil
 Le pont
@@ -145,23 +155,29 @@ Couture fine
 Contre la montre
 Fil mordu
 Duel
-{0} points de couture {1}
+{0} points de couture : {1}
 {0} cartes ou plus jusqu'à la fin
 {0} cartes dans l'ordre
 {0} points
 {0} cartes cousues
+Ce niveau a trois cases :
+Ici, on coud ainsi :
 En le passant, tu gagnes
 Jouer
+Les huit fils
+Chaque carte en porte deux. Deux cartes se cousent si elles en partagent un.
 Nuit {0}
+Case {0} sur {1}
 {0} ne coud pas ici
 Découdre
 Indice
 Finir l'histoire
 combo
-Aucun fil en commun
-Dans l'ordre : personnage, objet, lieu
 Tu peux déjà la finir
 Sans issue par ici : découds un point
+Aucun fil en commun
+Dans l'ordre : personnage, objet, lieu
+Cette carte dort : cousez-en trois d'abord
 Quitter la partie ?
 Ce niveau sera perdu. Le reste est enregistré.
 Continuer à jouer
@@ -170,15 +186,16 @@ Temps écoulé
 L'histoire est restée à moitié. C'est justement ce qu'elle cherche.
 Encore une fois
 Passer ce niveau
+Duel gagné !
 Bien cousu !
-Trois étoiles : couds en double et suis le même fil, sans indice.
+Trois étoiles : relie des cartes qui partagent leurs deux fils et suis le même fil, sans indice.
 Utiliser
 expérience
 Niveau suivant
 Raconte-la à voix haute
 Partager
-Carte
-Utilisé
+Plan
+Équipé
 Pause
 HILVANA est gratuit
 Il vit de ce que les gens veulent bien donner. S'il te plaît, parles-en à quelqu'un.
@@ -193,19 +210,25 @@ Lire le conte en entier
 Utilise les cartes dans cet ordre. Reste logique. Personne n'enregistre.
 J'ai fini
 Belle histoire
+Cartes de {0}
+Changer ma main
 Chaque point donne du temps
 À toi
 Au tour de {0}
+Rien pour coudre : changez votre main
+Vous n'avez rien pour coudre
 La Mite a mangé un autre fil : {0}
 Ce fil est mordu
+Plus de cartes : le brin est à vous !
+{0} n'a plus de cartes
 Ton fil a cassé
 {0} n'a plus de fil
 Tu n'as plus de fil
-Encore, sans te presser. Regarde les symboles : un seul en commun suffit.
+Regardez ses cartes avant de coudre : laissez-en une impossible à suivre.
 Nouveau record !
 Accueil
-La meilleure histoire possible vaut {0}.
 Série : {0}
+La meilleure histoire possible vaut {0}.
 Améliorer mon histoire
 Ici restent les planches que tu composes dans la campagne.
 L'aiguille
@@ -218,8 +241,10 @@ Les achats ouvriront quand le jeu sera en boutique
 Impossible d'ouvrir l'achat
 Recherche de tes achats
 Merci. Vraiment.
-Ici, tout est ouvert
-Sur le site officiel et dans les versions pour ordinateur, le jeu est gratuit et complet. Les cent objets sont déjà à toi.
+Ici, tout est gratuit
+Sur la page officielle et ses téléchargements, le jeu est gratuit et complet. Tout est ouvert.
+Chaque niveau de la campagne donne un objet. Si vous préférez ne pas attendre, ouvrez tout d'un coup : c'est gratuit.
+Tout ouvrir gratuitement
 Télécharger pour Windows, Mac ou Linux
 Tu as le jeu complet
 Tout ouvert, sans publicité, pour toujours. Merci.
@@ -242,6 +267,7 @@ Vibration
 Moins de mouvement
 Grands caractères
 Contraste élevé
+Lumière et relief des dessins
 Langue
 Ta partie est à toi
 Elle n'est enregistrée que sur cet appareil. Copie ce texte pour l'emporter ailleurs.
@@ -249,6 +275,7 @@ Copie de la partie
 Créer une copie
 Charger une copie
 Effacer ma partie
+Tout est ouvert
 Ce texte n'est pas une partie
 Partie chargée
 Effacer ta partie ?
@@ -262,9 +289,11 @@ Comme le classique, mais on utilise les cartes dans l'ordre où elles sont sorti
 Chaîne
 Une seule histoire pour tous : tu tires une carte et tu continues ce qui se raconte.
 Rapide
-La chaîne à toute vitesse. Si tu ne dis rien avec ta carte, tu perds un point.
+La chaîne à toute vitesse. Si vous ne dites rien avec votre carte à temps, pas de point.
 Éliminatoire
 La chaîne avec 3 vies. Si tu ne peux pas suivre l'histoire, tu en perds une. Le dernier debout gagne.
+Ensemble
+Personne ne s'affronte : une seule histoire et trois vies pour tout le groupe. Vous gagnez en atteignant le but ensemble.
 Thème au hasard
 Le groupe l'écrit
 Les deux
@@ -282,6 +311,7 @@ Mode
 De quoi parle l'histoire
 Temps par tour
 Gagne qui arrive à
+Personne ne perd de points
 Cartes spéciales
 Paquet en plus
 Du quartier
@@ -300,7 +330,7 @@ Le temps file. Ton histoire doit utiliser tes cartes et rester logique avec le t
 Les spéciales.
 Parfois sort une carte spéciale (retournement, flashback, mensonge ou joker) ou un défi. Si tu réussis, +1 en plus.
 Le groupe décide.
-C'était crédible et avec les cartes ? Oui rapporte, à moitié un peu, non retire.
+Était-ce crédible, avec toutes les cartes ? « Oui » rapporte, « À moitié » rapporte un peu et « Non » ne rapporte rien. Pour pimenter, le « Non » peut retirer un point.
 Règle d'or :
 si ce n'est pas logique, ça ne compte pas. Pas d'idées au hasard juste pour finir.
 Jouer une partie guidée
@@ -311,6 +341,7 @@ Et le thème au hasard
 C'est prêt
 Écrivez un contexte court
 Une histoire libre qui respecte le contexte du groupe
+Tout le groupe
 objectif {0}
 L'histoire jusqu'ici
 Passe le téléphone à
@@ -318,12 +349,12 @@ Tirer ma carte
 Voir mes cartes
 Changer de thème
 Annuler le dernier vote
-Cartes de {0}
 Changer {0}
 Continue l'histoire avec ta carte. Reste logique avec ce qui a été raconté.
 Commence l'histoire avec ta carte et le thème.
 Utilise les 3 cartes dans cet ordre : 1, 2 et 3.
 Utilise les 3 cartes dans une histoire crédible.
+Je passe cette fois
 Plus que 3 secondes
 Temps !
 {0} a fini
@@ -337,6 +368,10 @@ Non, pas logique
 {0} est hors jeu
 Vous connaissez le jeu : le guide s'éteint
 Vote annulé : votez à nouveau
+Vous l'avez racontée ensemble !
+Le fil s'est rompu
+Retazo a une nouvelle histoire.
+Presque. La prochaine sera la bonne.
 Le dernier debout
 Objectif atteint
 La meilleure couture de la soirée !
@@ -344,6 +379,7 @@ L'histoire complète
 Les histoires qui ont compté
 Partager l'histoire
 Une autre partie
+Pas de souci. L'histoire continue
 Carte changée
 Fils
 Dos de cartes
@@ -483,6 +519,8 @@ Ce n'est pas un oubli, c'est une morsure. Prends cette aiguille : c'est toi qui 
 J'ai vu des ailes dans le train. Ou c'était mon écharpe. Note : des ailes.
 Il reste une poussière grise sur le comptoir. Ça sent la fin de conte.
 Beau point. Celle qui a mangé les fins file vers le cirque. Elle a toujours aimé les applaudissements.
+Il te manque du métier. Mais ça s'apprend.
+Ça, c'était un point.
 Avant de te laisser sortir, prouve-moi que tu ne couds pas pour coudre.
 Le cirque qui ne faisait pas rire
 Au cirque, les clowns racontent la blague et se taisent. Personne ne se rappelle la chute.
@@ -491,6 +529,8 @@ Je danse parce qu'un jour on m'a dit pourquoi. Maintenant je danse et je ne sais
 La radio parle seule sous le chapiteau : « Ne me suivez pas. J'ai faim, et pas de pain. »
 Moi, je l'ai trouvée triste. Et pour la tristesse, je connais trois danses.
 Ça me revient ! Je dansais pour que quelqu'un rie un mauvais jour. Ça me suffit.
+À moi de danser !
+Oups ! Tu m'as marché sur la queue avec élégance.
 Suis mon pas. Si tu trébuches, fais-le avec style.
 La garde de minuit
 À l'hôpital, les frissons tombent malades aussi. Celui-ci ne fait même plus peur à un enfant.
@@ -499,6 +539,8 @@ La lampe éclaire une salle vide. Sur le mur, quelqu'un a mordu le mot « repose
 Je surveillais. Les yeux fermés, on entend mieux.
 Un téléphone déchargé sonne. À l'autre bout, un battement d'ailes.
 Ça finissait donc ainsi : quelqu'un éteint la lumière et dit bonne nuit. Merci. Bonne nuit.
+Bouh ? Ça a marché ? Ça a marché !
+Quelle frayeur. Et c'est censé être mon travail.
 Je vais essayer de te faire peur. Si ça rate, fais un peu semblant.
 Le téléphone sonne toujours. Que fais-tu ?
 Répondre
@@ -514,6 +556,8 @@ Dans le dernier wagon il y a du sable, une valise ouverte et encore de la poussi
 J'ai vu le village d'en haut. Il a un énorme trou au milieu.
 Je l'ai trouvée et perdue dans la même minute. Je suis un professionnel très complet.
 Nom de code : la Mite. Elle ne vole pas par méchanceté. Elle cherche quelque chose parmi les contes.
+J'ai tout noté. Sauf comment j'ai fait.
+Tu m'as démasqué. C'était moi depuis le début.
 Je vais t'interroger. Je ne sais pas comment on fait. Commence.
 La forêt des phrases coupées
 La forêt murmure, mais seulement la moitié de chaque phrase.
@@ -522,6 +566,8 @@ Un violon joue tout seul. La mélodie se coupe toujours sur la même note.
 Toi aussi, tu vas me raconter à moitié ?
 C'était la première fois que tu voyais ses yeux. Ce n'étaient pas des yeux de voleuse.
 Il y a des années, j'ai commencé un conte sur une mite. Je ne l'ai jamais fini. Je ne pensais pas qu'elle s'en apercevrait.
+Rien par ici, et par là un nœud.
+Ce tour, je ne le connaissais pas. Apprends-le-moi.
 Un vieux truc : la magie est une histoire que personne n'a interrompue.
 Le château de personne
 Du château, il reste une tour, une chaise et un prince qui balaie.
@@ -531,6 +577,8 @@ Le miroir menteur dit que tout va bien. Pour la première fois, quelqu'un le rem
 J'ai voulu acheter le château. On m'a dit que ce qui manque n'a pas de prix. Quelle jolie grossièreté.
 Je balaie parce qu'un royaume propre a l'air de vouloir revenir.
 La fin était simple : les gens sont partis, mais ensemble. Couds ça. Le reste n'est que pierre.
+Pardon. Je n'avais rien gagné depuis des années.
+Beau combat. Je balaie les fils.
 Je me battrai avec courtoisie. Perdre, je sais déjà.
 Le prince te tend le balai. Que fais-tu ?
 Balayer à ses côtés
@@ -547,6 +595,8 @@ D'après mes données, elle ne digère pas les fins. Elle les essaie et aucune n
 J'ai mis des ailes au tracteur et une gouttière à la fuite. L'une des deux idées a marché, et ce n'était pas la gouttière.
 Quelqu'un a laissé une planète jouet à la fenêtre. Elle a un pays qui s'appelle Retazo.
 Conclusion : il ne faut pas l'arrêter. Il faut la finir. Ça sonne mal, mais c'est beau.
+Victoire détectée. Sourire introuvable.
+Erreur 404 : rien pour coudre.
 Début du duel. Attention : je peux rouiller d'émotion.
 Le stade sans buts
 Quarante mille sièges vides et un perroquet qui commente un match qui n'existe pas.
@@ -555,6 +605,8 @@ Je suis venu pour la salade et resté pour le silence. Il fait plus peur que moi
 L'œuf d'or s'ouvre sur le terrain. Dedans, une feuille : « Il était une fois une mite qui… »
 Ça, ce n'est pas moi qui l'ai dit. Et pour la première fois, c'est vrai.
 La feuille est à elle. C'est sa première ligne. Elle n'en a pas d'autre.
+Buuut ! Celui-ci est vrai.
+Je t'ai laissé gagner. Enfin, non. Aïe.
 Je te dis une vérité : tu vas gagner. Aïe, je ne sais plus si je mentais.
 La bibliothèque des débuts
 Les étagères sont pleines de livres qui commencent très bien.
@@ -563,6 +615,8 @@ Il y a une boîte qui ne s'ouvre pas. Ton nom est écrit sur le couvercle.
 La boîte s'ouvre quand quelqu'un finit ce qu'il a commencé. Ne la brûle pas : j'ai déjà essayé.
 Le sablier est cassé. Pourtant, quelque chose s'achève.
 Emporte toutes les fins que tu veux. Elle t'attend là-haut, d'où l'on voit tout.
+J'ai gagné ? Moi ? Quelle peur !
+Du calme. Perdre me fait moins peur.
 Je vais avoir du courage pendant trois minutes. Compte-les pour moi.
 Le dragon te montre une fin qui n'est pas la tienne. Que fais-tu ?
 La lire
@@ -579,6 +633,8 @@ Personne ne t'a laissé monter sans aide. Tout le village te prête son fil.
 C'est moi qui t'ai commencée, la Mite, et je me suis endormi. Pardonne-moi. Cette fois, je reste jusqu'à la fin.
 Si tu me finis mal, je reste mal pour toujours. Penses-y.
 Attends… Ce point-là, on dirait bien le mien.
+Encore une histoire qui reste à moitié.
+Je ne l'ai pas vue venir. Même avec quatre yeux.
 Couds, alors. Je déferai chaque point auquel je ne crois pas.
 Comment finit l'histoire de la Mite ?
 Elle reste à Retazo
@@ -619,6 +675,14 @@ Cette couture, c'est toi qui la fermes. Moi, je tiens le tissu.
 « Alors quelqu'un monta sur le toit avec une aiguille. Il n'apportait pas de fin. Il apportait du temps, et c'est de cela que les fins sont faites. »
 « Et la mite comprit que son conte n'était pas cassé. Il était ouvert, comme une porte quand on attend quelqu'un. »
 Cette fois, oui : fin. Ou, comme on dit à Retazo, bonne nuit.
+Je me demande encore qui a laissé cet indice.
+Personne n'avait ri comme ça ici depuis des jours.
+Je vais dormir avec la lumière allumée. Ça valait le coup.
+Tu m'as fait voyager sans quitter ma chaise.
+Ça ne s'explique pas, et c'est parfait ainsi.
+Je ne pleure pas. J'ai juste un fil dans l'œil.
+Quelle drôle de façon de s'en sortir. J'aime bien.
+Avec une histoire pareille, c'est la fête ici.
 Tout a commencé ainsi
 Une nuit comme les autres
 Personne ne s'y attendait

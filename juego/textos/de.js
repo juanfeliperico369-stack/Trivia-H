@@ -70,6 +70,7 @@ Magie
 Herz
 Köpfchen
 Fest
+Speichern nicht möglich: Das Gerät ist voll oder erlaubt es nicht. Mach eine Kopie in den Einstellungen.
 Figur
 Ding
 Ort
@@ -101,12 +102,12 @@ Tag der Streiche: Eine dieser Geschichten ist gelogen.
 Geheimer Stich: {0}
 Geheime Stiche
 Erfinde schnell. Aber mit Logik.
+Mit deinen Leuten
+Erfindet zusammen Geschichten, mit nur einem Handy
 Kampagne
 Level {0} · {1}
 Band {0}
 Beendet
-Mit deinen Leuten
-2 bis 10 Personen, ein Handy
 Faden des Tages
 Erledigt
 Dieselben Karten für alle
@@ -129,6 +130,8 @@ Geschichte fortsetzen
 Deine Geschichte ist in Band {0}
 Diesen Band lesen
 Das Ende neu wählen
+In Duellen darfst du deine Hand einmal öfter tauschen
+In Duellen hast du drei Sekunden mehr pro Zug
 Nähe Karten zusammen, die einen Faden teilen.
 Nähe über den verlangten Faden.
 Komm von der ersten Karte zur letzten.
@@ -136,7 +139,14 @@ Nähe der Reihe nach: Figur, Ding, Ort.
 Sammle Punkte: Bleib beim selben Faden für eine Combo.
 Dasselbe, aber gegen die Uhr.
 Die Motte hat einen Faden gefressen: Der näht nicht mehr.
-Abwechselnd. Wer nicht nähen kann, verliert ein Leben.
+Abwechselnd, mit offenen Karten. Wer nicht nähen kann, verliert ein Leben. Wer keine Karten mehr hat, gewinnt den Faden.
+Der Faden {0} zählt doppelt
+Eine Karte schläft: Sie wacht auf, wenn du drei genäht hast
+Die erste Karte liegt schon da
+Nie zwei vom gleichen Typ hintereinander
+Ende mit einer Figur
+Nutze Figur, Gegenstand und Ort
+{0} Punkte oder mehr
 Heften
 Dem Faden folgen
 Die Brücke
@@ -150,18 +160,24 @@ Duell
 {0} Karten der Reihe nach
 {0} Punkte
 {0} Karten genäht
+Dieses Level hat drei Bilder:
+Hier näht man so:
 Dein Gewinn
 Spielen
+Die acht Fäden
+Jede Karte hat zwei. Zwei Karten lassen sich vernähen, wenn sie einen teilen.
 Nacht {0}
+Bild {0} von {1}
 {0} passt hier nicht
 Auftrennen
 Tipp
 Geschichte schließen
 Combo
-Kein gemeinsamer Faden
-Der Reihe nach: Figur, Ding, Ort
 Du kannst sie schon schließen
 Hier geht es nicht weiter: Trenn einen Stich auf
+Kein gemeinsamer Faden
+Der Reihe nach: Figur, Ding, Ort
+Diese Karte schläft: Nähe erst drei
 Spiel verlassen?
 Dieses Level geht verloren. Alles andere bleibt gespeichert.
 Weiterspielen
@@ -170,14 +186,15 @@ Zeit abgelaufen
 Die Geschichte blieb halb erzählt. Genau das sucht sie.
 Noch einmal
 Dieses Level überspringen
+Duell gewonnen!
 Gut genäht!
-Drei Sterne: Nähe doppelt und bleib beim selben Faden, ohne Tipps.
+Drei Sterne: Verbinde Karten, die beide Fäden teilen, und bleib beim selben Faden, ohne Tipps.
 Benutzen
 Erfahrung
 Nächstes Level
 Erzähl sie laut
 Teilen
-Karte
+Landkarte
 In Gebrauch
 Pause
 HILVANA ist kostenlos
@@ -193,19 +210,25 @@ Das ganze Märchen lesen
 Nutze die Karten in dieser Reihenfolge. Mit Logik. Niemand nimmt auf.
 Fertig
 Gute Geschichte
+Karten von {0}
+Hand tauschen
 Jeder Stich bringt Zeit
 Du bist dran
 {0} ist dran
+Nichts zum Nähen: Tausche deine Hand
+Du hast nichts zum Nähen
 Die Motte hat noch einen Faden gefressen: {0}
 Dieser Faden ist angebissen
+Keine Karten mehr: Der Faden gehört dir!
+{0} hat keine Karten mehr
 Dein Faden ist gerissen
 {0} hat keinen Faden mehr
 Dein Faden ist alle
-Noch einmal, ohne Eile. Schau auf die Symbole: Ein gleiches reicht.
+Schau dir vor dem Nähen die Karten gegenüber an: Lege eine, auf die nichts passt.
 Neuer Rekord!
 Start
-Die beste mögliche Geschichte bringt {0}.
 Serie: {0}
+Die beste mögliche Geschichte bringt {0}.
 Meine Geschichte verbessern
 Hier bleiben die Comics, die du in der Kampagne nähst.
 Die Nadel
@@ -218,8 +241,10 @@ Käufe öffnen, sobald das Spiel im Store ist
 Der Kauf ließ sich nicht öffnen
 Deine Käufe werden gesucht
 Danke. Wirklich.
-Hier ist alles offen
-Auf der offiziellen Seite und in den Computer-Versionen ist das Spiel kostenlos und vollständig. Die hundert Dinge gehören dir schon.
+Hier ist alles gratis
+Auf der offiziellen Seite und in ihren Downloads ist das Spiel gratis und vollständig. Alles ist offen.
+Jedes Level der Kampagne bringt dir ein Objekt. Wenn du nicht warten willst, öffne alles auf einmal: Es kostet nichts.
+Alles gratis öffnen
 Für Windows, Mac oder Linux laden
 Du hast das ganze Spiel
 Alles offen, ohne Werbung, für immer. Danke.
@@ -242,6 +267,7 @@ Vibration
 Weniger Bewegung
 Große Schrift
 Hoher Kontrast
+Licht und Relief in den Bildern
 Sprache
 Dein Spielstand gehört dir
 Er liegt nur auf diesem Gerät. Kopiere diesen Text, um ihn auf ein anderes mitzunehmen.
@@ -249,6 +275,7 @@ Kopie des Spielstands
 Kopie erstellen
 Kopie laden
 Spielstand löschen
+Alles ist offen
 Dieser Text ist kein Spielstand
 Spielstand geladen
 Spielstand löschen?
@@ -262,9 +289,11 @@ Wie Klassisch, aber die Karten kommen in der gezogenen Reihenfolge dran. Schwere
 Kette
 Eine Geschichte für alle: Du ziehst eine Karte und erzählst weiter.
 Schnell
-Die Kette mit Vollgas. Fällt dir zu deiner Karte nichts ein, verlierst du einen Punkt.
+Die Kette in vollem Tempo. Wenn dir zu deiner Karte nichts einfällt, gibt es keinen Punkt.
 K.-o.-Runde
 Die Kette mit 3 Leben. Kannst du nicht weitererzählen, verlierst du eins. Wer übrig bleibt, gewinnt.
+Zusammen
+Niemand tritt gegen andere an: eine Geschichte und drei Leben für die ganze Gruppe. Ihr gewinnt, wenn ihr gemeinsam das Ziel erreicht.
 Zufälliges Thema
 Die Gruppe schreibt es
 Beides
@@ -282,6 +311,7 @@ Modus
 Worum es geht
 Zeit pro Runde
 Es gewinnt, wer erreicht
+Niemand verliert Punkte
 Spezialkarten
 Extra-Stapel
 Aus dem Viertel
@@ -300,7 +330,7 @@ Die Uhr läuft. Deine Geschichte muss deine Karten nutzen und zum Thema und zum 
 Spezialkarten.
 Manchmal kommt eine Spezialkarte (Wendung, Rückblende, Lüge oder Joker) oder eine Aufgabe. Geschafft gibt +1 extra.
 Die Gruppe entscheidet.
-War es glaubwürdig und mit den Karten? Ja zählt, halb zählt wenig, nein zieht ab.
+War es glaubhaft und kamen die Karten vor? „Ja“ bringt Punkte, „Halb“ bringt wenig und „Nein“ bringt nichts. Wer es schärfer mag: „Nein“ kann einen Punkt kosten.
 Goldene Regel:
 Ohne Logik zählt es nicht. Keine Zufallsideen, nur um fertig zu werden.
 Geführtes Spiel starten
@@ -311,6 +341,7 @@ Und das zufällige Thema
 Bereit
 Schreibt einen kurzen Kontext
 Eine freie Geschichte, die zum Kontext der Gruppe passt
+Die ganze Gruppe
 Ziel {0}
 Die Geschichte bisher
 Gib das Handy an
@@ -318,12 +349,12 @@ Meine Karte ziehen
 Meine Karten ansehen
 Thema wechseln
 Letzte Stimme zurücknehmen
-Karten von {0}
 {0} tauschen
 Erzähl mit deiner Karte weiter. Es muss zum bisher Erzählten passen.
 Beginne die Geschichte mit deiner Karte und dem Thema.
 Nutze die 3 Karten in dieser Reihenfolge: 1, 2 und 3.
 Nutze die 3 Karten in einer glaubwürdigen Geschichte.
+Diesmal passe ich
 Noch 3 Sekunden
 Zeit!
 {0} ist fertig
@@ -337,6 +368,10 @@ Nein, ohne Logik
 {0} ist raus
 Ihr kennt das Spiel jetzt: Die Hilfe geht aus
 Stimme zurückgenommen: Stimmt neu ab
+Ihr habt sie zusammen erzählt!
+Der Faden ist gerissen
+Retazo hat eine neue Geschichte.
+Knapp vorbei. Die nächste klappt.
 Als Letztes übrig
 Ziel erreicht
 Beste Naht des Abends!
@@ -344,6 +379,7 @@ Die ganze Geschichte
 Die Geschichten, die zählten
 Geschichte teilen
 Noch ein Spiel
+Kein Problem. Die Geschichte geht weiter
 Karte getauscht
 Fäden
 Rückseiten
@@ -483,6 +519,8 @@ Das ist kein Vergessen, das ist eine Bissspur. Nimm diese Nadel: Du wirst nähen
 Ich habe Flügel im Zug gesehen. Oder es war mein Schal. Schreib Flügel auf.
 Auf der Theke liegt grauer Staub. Er riecht nach dem Ende eines Märchens.
 Guter Stich. Wer die Enden gefressen hat, will zum Zirkus. Sie mochte Applaus schon immer.
+Dir fehlt noch Übung. Aber das lernt man.
+Das war mal ein Stich.
 Bevor ich dich gehen lasse, zeig mir, dass du nicht einfach drauflosnähst.
 Der Zirkus, der nicht lustig war
 Im Zirkus erzählen die Clowns den Witz und verstummen. Niemand kennt mehr die Pointe.
@@ -491,6 +529,8 @@ Ich tanze, weil mir mal jemand erzählt hat, warum. Jetzt tanze ich und weiß ni
 Das Radio redet allein im Zelt: „Folgt mir nicht. Ich habe Hunger, und nicht auf Brot.“
 Für mich klang das traurig. Und für Traurigkeit kann ich drei Tänze.
 Jetzt weiß ich es wieder! Ich tanzte, damit an einem schlechten Tag jemand lacht. Das reicht mir.
+Jetzt tanze ich!
+Huch! Du bist mir elegant auf den Schwanz getreten.
 Folge meinen Schritten. Wenn du stolperst, dann mit Stil.
 Die Mitternachtsschicht
 Im Krankenhaus werden auch Schrecken krank. Dieser hier erschreckt nicht mal mehr ein Kind.
@@ -499,6 +539,8 @@ Die Taschenlampe zeigt einen leeren Raum. An der Wand hat jemand in das Wort „
 Ich habe Wache gehalten. Mit geschlossenen Augen hört man besser.
 Ein leeres Handy klingelt. Am anderen Ende ein Flattern.
 So endete es also: Jemand macht das Licht aus und sagt Gute Nacht. Danke. Gute Nacht.
+Buh? Hat's geklappt? Es hat geklappt!
+So ein Schreck. Dabei wäre das mein Job.
 Ich versuche, dich zu erschrecken. Wenn es nicht klappt, tu ein bisschen so.
 Das Handy klingelt weiter. Was tust du?
 Rangehen
@@ -514,6 +556,8 @@ Im letzten Wagen liegen Sand, ein offener Koffer und noch mehr grauer Staub.
 Ich habe das Dorf von oben gesehen. Es hat einen riesigen Riss in der Mitte.
 Ich habe sie in derselben Minute gefunden und verloren. Ich bin ein sehr vielseitiger Profi.
 Deckname: die Motte. Sie stiehlt nicht aus Bosheit. Sie sucht etwas zwischen den Märchen.
+Ich habe alles notiert. Nur nicht, wie ich es gemacht habe.
+Erwischt. Ich war es die ganze Zeit.
 Ich werde dich verhören. Ich weiß nicht, wie das geht. Fang du an.
 Der Wald der halben Sätze
 Der Wald flüstert, aber immer nur die Hälfte jedes Satzes.
@@ -522,6 +566,8 @@ Eine Geige spielt allein. Die Melodie bricht immer beim selben Ton ab.
 Willst auch du mich nur halb erzählen?
 Zum ersten Mal hast du ihre Augen gesehen. Es waren keine Diebesaugen.
 Vor Jahren begann ich ein Märchen über eine Motte. Ich habe es nie beendet. Ich dachte nicht, dass sie es merkt.
+Hier nichts, und dort ein Knoten.
+Den Trick kannte ich nicht. Zeig ihn mir.
 Ein alter Trick: Magie ist eine Geschichte, die niemand unterbrochen hat.
 Niemands Schloss
 Vom Schloss sind ein Turm, ein Stuhl und ein fegender Prinz geblieben.
@@ -531,6 +577,8 @@ Der lügende Spiegel sagt, alles sei gut. Zum ersten Mal dankt es ihm jemand.
 Ich wollte das Schloss kaufen. Man sagte mir, was fehlt, sei unbezahlbar. Was für eine schöne Frechheit.
 Ich fege, weil ein sauberes Reich aussieht, als käme es zurück.
 Das Ende war einfach: Die Leute gingen fort, aber sie gingen zusammen. Näh das. Der Rest ist Stein.
+Verzeihung. Ich habe seit Jahren nichts gewonnen.
+Gut gekämpft. Ich fege die Fäden auf.
 Ich werde höflich kämpfen. Verlieren kann ich schon.
 Der Prinz hält dir den Besen hin. Was tust du?
 Neben ihm fegen
@@ -546,7 +594,9 @@ Die Kamera aus der Zukunft macht ein Foto: das Dorf ganz weiß und mittendrin ei
 Laut meinen Daten verdaut sie die Enden nicht. Sie probiert sie an, und keines passt.
 Der Traktor bekam Flügel und das Leck eine Dachrinne. Eins von beiden hat funktioniert, und es war nicht die Dachrinne.
 Jemand hat einen Spielzeugplaneten ans Fenster gestellt. Darauf gibt es ein Land namens Retazo.
-Schlussfolgerung: Man muss sie nicht aufhalten. Man muss sie zu Ende erzählen. Das ist schön.
+Schlussfolgerung: Man muss sie nicht aufhalten. Man muss sie zu Ende bringen. Klingt hart, ist aber schön.
+Sieg erkannt. Lächeln nicht gefunden.
+Fehler 404: nichts zum Nähen gefunden.
 Duell beginnt. Warnung: Ich könnte vor Rührung rosten.
 Das Stadion ohne Tore
 Vierzigtausend leere Sitze und ein Papagei, der ein Spiel kommentiert, das es nicht gibt.
@@ -555,6 +605,8 @@ Ich kam wegen des Salats und blieb wegen der Stille. Sie ist gruseliger als ich.
 Das goldene Ei springt auf dem Rasen auf. Darin liegt ein Blatt: „Es war einmal eine Motte, die …“
 Das habe nicht ich gesagt. Und zum ersten Mal ist das wahr.
 Das Blatt gehört ihr. Es ist ihre erste Zeile. Mehr hat sie nicht.
+Tooor! Diesmal stimmt es.
+Ich habe dich gewinnen lassen. Na ja, nein. Aua.
 Ich sage dir eine Wahrheit: Du wirst gewinnen. Oje, war das jetzt gelogen?
 Die Bibliothek der Anfänge
 Die Regale sind voller Bücher, die sehr gut anfangen.
@@ -563,6 +615,8 @@ Da ist eine Kiste, die nicht aufgeht. Dein Name steht auf dem Deckel.
 Die Kiste öffnet sich, wenn jemand beendet, was er begonnen hat. Verbrenn sie nicht: Habe ich schon versucht.
 Die Sanduhr ist kaputt. Trotzdem geht etwas zu Ende.
 Nimm so viele Enden mit, wie du willst. Sie wartet oben, wo man alles sieht.
+Gewonnen? Ich? Wie gruselig!
+Ruhig. Verlieren macht mir weniger Angst.
 Ich werde drei Minuten lang mutig sein. Zähl du mit.
 Der Drache zeigt dir ein Ende, das nicht deins ist. Was tust du?
 Es lesen
@@ -579,6 +633,8 @@ Du stehst hier nicht allein. Das ganze Dorf leiht dir Faden.
 Ich habe dich angefangen, Motte, und bin eingeschlafen. Verzeih mir. Diesmal bleibe ich bis zum Ende.
 Wenn du mich schlecht beendest, bleibe ich für immer so. Denk darüber nach.
 Warte… Dieser Stich fühlt sich wirklich nach mir an.
+Noch eine Geschichte, die halb bleibt.
+Das habe ich nicht kommen sehen. Nicht mal mit vier Augen.
 Dann näh. Ich trenne jeden Stich auf, den ich nicht glaube.
 Wie endet die Geschichte der Motte?
 Sie bleibt in Retazo
@@ -619,6 +675,14 @@ Diese Naht schließt du. Ich halte den Stoff.
 „Da stieg jemand mit einer Nadel aufs Dach. Ein Ende hatte er nicht dabei. Er brachte Zeit mit, und daraus sind Enden gemacht.“
 „Und die Motte verstand, dass ihr Märchen nicht kaputt war. Es war offen, wie eine Tür, wenn man jemanden erwartet.“
 Jetzt aber: Ende. Oder, wie wir in Retazo sagen, Gute Nacht.
+Ich frage mich immer noch, wer diese Spur gelegt hat.
+So hat hier seit Tagen niemand gelacht.
+Heute schlafe ich mit Licht. Das war es wert.
+Ich bin gereist, ohne vom Stuhl aufzustehen.
+Das lässt sich nicht erklären, und genau so ist es perfekt.
+Ich weine nicht. Ich habe nur einen Faden im Auge.
+Was für eine seltsame Lösung. Gefällt mir.
+Bei so einer Geschichte gibt es hier ein Fest.
 Alles begann so
 Eine Nacht wie jede andere
 Niemand hat es erwartet

@@ -70,6 +70,7 @@ Magia
 Cuore
 Ingegno
 Festa
+Non è stato possibile salvare: il dispositivo è pieno o non lo permette. Fai una copia nelle impostazioni.
 Personaggio
 Oggetto
 Luogo
@@ -101,12 +102,12 @@ Giorno degli scherzi: una di queste storie è falsa.
 Punto segreto: {0}
 Punti segreti
 Inventa in fretta. Che abbia senso.
+Con la tua gente
+Inventate storie insieme, con un solo telefono
 Campagna
 Livello {0} · {1}
 Tomo {0}
 Finita
-Con la tua gente
-Da 2 a 10 persone, un solo telefono
 Filo del giorno
 Fatto
 La stessa mano per tutti
@@ -129,6 +130,8 @@ Continua la storia
 La tua storia è al tomo {0}
 Leggi questo tomo
 Scegli di nuovo il finale
+Nei duelli potrai cambiare mano una volta in più
+Nei duelli avrai tre secondi in più per turno
 Cuci le carte che condividono un filo.
 Cuci passando per il filo richiesto.
 Arriva dalla prima carta all'ultima.
@@ -136,7 +139,14 @@ Cuci in ordine: personaggio, oggetto, luogo.
 Fai punti: segui lo stesso filo per fare combo.
 Lo stesso, ma contro il tempo.
 La Falena ha mangiato un filo: quello non cuce.
-A turno. Chi non riesce a cucire perde una vita.
+A turno, con le carte scoperte. Chi non può cucire perde una vita. Chi resta senza carte vince il filo.
+Il filo {0} vale doppio
+Una carta dorme: si sveglia quando ne cuci tre
+La prima carta è già al suo posto
+Mai due dello stesso tipo di seguito
+Chiudi con un personaggio
+Usa personaggio, oggetto e luogo
+{0} punti o più
 Imbastire
 Seguire il filo
 Il ponte
@@ -145,23 +155,29 @@ Cucito fine
 Contro il tempo
 Filo morso
 Duello
-{0} punti di cucito {1}
+{0} punti di cucito: {1}
 {0} carte o più fino alla fine
 {0} carte in ordine
 {0} punti
 {0} carte cucite
+Questo livello ha tre vignette:
+Qui si cuce così:
 Se lo superi vinci
 Gioca
+Gli otto fili
+Ogni carta ne ha due. Due carte si cuciono se ne condividono uno.
 Notte {0}
+Vignetta {0} di {1}
 {0} non cuce qui
 Scuci
 Aiuto
 Chiudi la storia
 combo
-Non condividono fili
-In ordine: personaggio, oggetto, luogo
 Ora puoi chiuderla
 Di qui non si esce: scuci un punto
+Non condividono fili
+In ordine: personaggio, oggetto, luogo
+Quella carta dorme: prima cucine tre
 Lasciare la partita?
 Perdi i progressi di questo livello. Il resto è salvato.
 Continua a giocare
@@ -170,8 +186,9 @@ Tempo scaduto
 La storia è rimasta a metà. È proprio quello che lei cerca.
 Ancora
 Salta questo livello
+Hai vinto il duello!
 Ben cucita!
-Tre stelle: cuci doppio e segui lo stesso filo, senza aiuti.
+Tre stelle: unisci carte che condividono entrambi i fili e segui lo stesso filo, senza aiuti.
 Usa
 esperienza
 Livello successivo
@@ -193,19 +210,25 @@ Leggi il racconto intero
 Usa le carte in quest'ordine. Che abbia senso. Nessuno registra.
 Ho finito
 Bella storia
+Carte di {0}
+Cambia la mia mano
 Ogni punto dà tempo
 Tocca a te
 Turno di {0}
+Non hai con cosa cucire: cambia la mano
+Non hai con cosa cucire
 La Falena ha mangiato un altro filo: {0}
 Quel filo è morso
+Sei senza carte: il filo è tuo!
+{0} è senza carte
 Ti si è rotto il filo
 {0} è senza filo
 Hai finito il filo
-Ancora, senza fretta. Guarda i simboli: ne basta uno uguale.
+Guarda le sue carte prima di cucire: lasciane una che non possa seguire.
 Nuovo record!
 Inizio
-La migliore storia possibile vale {0}.
 Serie: {0}
+La migliore storia possibile vale {0}.
 Migliora la mia storia
 Qui restano i fumetti che componi nella campagna.
 L'ago
@@ -218,8 +241,10 @@ Gli acquisti si aprono quando il gioco sarà nel negozio
 Impossibile aprire l'acquisto
 Cerco i tuoi acquisti
 Grazie. Davvero.
-Qui è tutto aperto
-Sul sito ufficiale e nelle versioni per computer il gioco è gratis e completo. I cento oggetti sono già tuoi.
+Qui è tutto gratis
+Sulla pagina ufficiale e nei suoi download il gioco è gratis e completo. Hai tutto aperto.
+Ogni livello della campagna ti dà un oggetto. Se preferisci non aspettare, apri tutto subito: non costa nulla.
+Apri tutto gratis
 Scarica per Windows, Mac o Linux
 Hai il gioco completo
 Tutto aperto, senza pubblicità, per sempre. Grazie.
@@ -242,6 +267,7 @@ Vibrazione
 Meno movimento
 Testo grande
 Alto contrasto
+Luce e rilievo nei disegni
 Lingua
 La tua partita è tua
 È salvata solo su questo dispositivo. Copia questo testo per portarla su un altro.
@@ -249,6 +275,7 @@ Copia della partita
 Crea copia
 Carica copia
 Cancella la mia partita
+È tutto aperto
 Quel testo non è una partita
 Partita caricata
 Cancellare la partita?
@@ -262,9 +289,11 @@ Come il classico, ma le carte si usano nell'ordine in cui sono uscite. Più diff
 Catena
 Una sola storia per tutti: peschi una carta e continui quello che si sta raccontando.
 Veloce
-La catena a tutta velocità. Se non riesci a dire qualcosa con la tua carta, perdi un punto.
+La catena a tutta velocità. Se non riesci a dire qualcosa con la tua carta, resti senza punto.
 A eliminazione
 La catena con 3 vite. Se non riesci a seguire la storia, ne perdi una. Vince chi resta in piedi.
+Insieme
+Nessuno compete: una sola storia e tre vite per tutto il gruppo. Vincete se arrivate alla meta insieme.
 Tema a caso
 Lo scrive il gruppo
 Entrambi
@@ -282,6 +311,7 @@ Modalità
 Di cosa parla la storia
 Tempo per turno
 Vince chi arriva a
+Nessuno perde punti
 Carte speciali
 Mazzo extra
 Dal quartiere
@@ -300,7 +330,7 @@ Il tempo corre. La tua storia deve usare le tue carte e avere senso con il tema 
 Speciali.
 A volte esce una carta speciale (svolta, flashback, bugia o jolly) o una sfida. Se ci riesci, +1 in più.
 Il gruppo decide.
-Era credibile e usava le carte? Sì vale, a metà vale poco, no toglie.
+Era credibile e ha usato le carte? «Sì» dà punti, «A metà» ne dà pochi e «No» non ne dà. Per più pepe, il «No» può togliere un punto.
 Regola d'oro:
 se non ha senso, non vale. Niente idee a caso solo per finire.
 Gioca una partita guidata
@@ -311,6 +341,7 @@ E il tema a caso
 Pronto
 Scrivete un contesto breve
 Una storia libera che rispetti il contesto del gruppo
+Tutto il gruppo
 traguardo {0}
 La storia finora
 Passa il telefono a
@@ -318,12 +349,12 @@ Pesca la mia carta
 Vedi le mie carte
 Cambia tema
 Annulla l'ultimo voto
-Carte di {0}
 Cambia {0}
 Continua la storia con la tua carta. Che abbia senso con ciò che è stato raccontato.
 Inizia la storia con la tua carta e il tema.
 Usa le 3 carte in quest'ordine: 1, 2 e 3.
 Usa le 3 carte in una storia credibile.
+Stavolta passo
 Restano 3 secondi
 Tempo!
 {0} ha finito
@@ -337,6 +368,10 @@ No, senza senso
 {0} è fuori
 Ormai conoscete il gioco: la guida si spegne
 Voto annullato: votate di nuovo
+L'avete raccontata insieme!
+Il filo si è spezzato
+Retazo ha una storia nuova.
+Mancava poco. La prossima riesce.
 L'ultimo in piedi
 Traguardo raggiunto
 La migliore cucitura della serata!
@@ -344,10 +379,11 @@ La storia completa
 Le storie che hanno contato
 Condividi la storia
 Un'altra partita
+Nessun problema. La storia continua
 Carta cambiata
 Fili
 Dorsi
-Carte da sfondo
+Sfondi
 Ritratti
 Tratti
 Vignette
@@ -483,6 +519,8 @@ Questa non è dimenticanza, è un morso. Prendi quest'ago: sarai tu a cucire ci�
 Ho visto delle ali sul treno. O era la mia sciarpa. Segna: ali.
 Sul bancone resta una polvere grigia. Sa di finale di racconto.
 Bel punto. Chi ha mangiato i finali va verso il circo. Le sono sempre piaciuti gli applausi.
+Ti manca un po' di strada. Ma s'impara.
+Quello sì che era un punto.
 Prima di lasciarti uscire, dimostrami che non cuci tanto per cucire.
 Il circo che non faceva ridere
 Al circo i pagliacci raccontano la barzelletta e poi tacciono. Nessuno ricorda la battuta finale.
@@ -491,6 +529,8 @@ Io ballo perché una volta mi hanno raccontato il perché. Ora ballo e non so pe
 La radio parla da sola nel tendone: «Non seguitemi. Ho fame, e non di pane.»
 A me è sembrata triste. E io per la tristezza conosco tre balli.
 Me lo sono ricordato! Ballavo perché qualcuno ridesse in una brutta giornata. Mi basta questo.
+Adesso ballo io!
+Ops! Mi hai pestato la coda con eleganza.
 Segui il mio passo. Se inciampi, fallo con grazia.
 Turno di mezzanotte
 In ospedale si ammalano anche gli spaventi. Questo non fa più paura nemmeno a un bambino.
@@ -499,6 +539,8 @@ La torcia illumina una stanza vuota. Sul muro, qualcuno ha morso la parola «rip
 Stavo sorvegliando. A occhi chiusi si sente meglio.
 Squilla un telefono scarico. Dall'altra parte, un battito d'ali.
 Finiva così: qualcuno spegne la luce e dice buona notte. Grazie. Buona notte.
+Bu? Ha funzionato? Ha funzionato!
+Che spavento. E dovrei farlo io.
 Proverò a spaventarti. Se non mi riesce, fai un po' finta.
 Il cellulare continua a suonare. Che fai?
 Rispondere
@@ -514,6 +556,8 @@ Nell'ultimo vagone c'è della sabbia, una valigia aperta e altra polvere grigia.
 Ho visto il paese dall'alto. Ha uno strappo enorme nel mezzo.
 L'ho trovata e persa nello stesso minuto. Sono un professionista molto completo.
 Nome in codice: la Falena. Non ruba per cattiveria. Cerca qualcosa tra i racconti.
+Ho annotato tutto. Tranne come ho fatto.
+Mi hai scoperto. Ero io fin dall'inizio.
 Ti interrogherò. Non so come si fa. Comincia tu.
 Il bosco delle frasi tagliate
 Il bosco sussurra, ma solo metà di ogni frase.
@@ -522,6 +566,8 @@ Un violino suona da solo. La melodia si interrompe sempre sulla stessa nota.
 Anche tu mi racconterai a metà?
 Fu la prima volta che le vedesti gli occhi. Non erano occhi da ladra.
 Anni fa cominciai un racconto su una falena. Non lo finii mai. Non pensavo che se ne sarebbe accorta.
+Niente di qua, e di là un nodo.
+Quel trucco non lo conoscevo. Insegnamelo.
 Un vecchio trucco: la magia è una storia che nessuno ha interrotto.
 Il castello di nessuno
 Del castello restano una torre, una sedia e un principe che spazza.
@@ -531,6 +577,8 @@ Lo specchio bugiardo dice che va tutto bene. Per la prima volta, qualcuno lo rin
 Volevo comprare il castello. Mi hanno detto che ciò che manca non ha prezzo. Che bella villania.
 Spazzo perché un regno pulito sembra sul punto di tornare.
 Il finale era semplice: la gente se ne andò, ma se ne andò insieme. Cuci questo. Il resto è pietra.
+Scusa. Non vincevo niente da anni.
+Ben combattuto. I fili li spazzo io.
 Combatterò con cortesia. A perdere sono già bravo.
 Il principe ti offre la scopa. Che fai?
 Spazzare accanto a lui
@@ -547,6 +595,8 @@ Secondo i miei dati, non digerisce i finali. Li prova e nessuno le sta.
 Ho messo le ali al trattore e una grondaia alla perdita. Una delle due idee ha funzionato, e non era la grondaia.
 Qualcuno ha lasciato un pianeta giocattolo alla finestra. Ha un paese che si chiama Retazo.
 Conclusione: non bisogna fermarla. Bisogna finirla. Suona male, ma è bello.
+Vittoria rilevata. Sorriso non trovato.
+Errore 404: niente con cui cucire.
 Avvio duello. Attenzione: potrei arrugginirmi per l'emozione.
 Lo stadio senza gol
 Quarantamila sedie vuote e un pappagallo che racconta una partita che non esiste.
@@ -555,6 +605,8 @@ Sono venuto per l'insalata e rimasto per il silenzio. Fa più paura di me.
 L'uovo d'oro si apre in mezzo al campo. Dentro c'è un foglio: «C'era una volta una falena che…»
 Questo non l'ho detto io. Ed è la prima volta che è vero.
 Il foglio è suo. È la sua prima riga. Non ne ha altre.
+Gooool! Questo è vero.
+Ti ho fatto vincere. Beh, no. Ahi.
 Ti dico una verità: vincerai. Ahi, non so più se era una bugia.
 La biblioteca degli inizi
 Gli scaffali sono pieni di libri che cominciano benissimo.
@@ -563,6 +615,8 @@ C'è una scatola che non si apre. Ha il tuo nome sul coperchio.
 La scatola si apre quando qualcuno finisce ciò che ha iniziato. Non bruciarla: ci ho già provato.
 La clessidra è rotta. Eppure qualcosa sta finendo.
 Prendi tutti i finali che vuoi. Lei ti aspetta lassù, da dove si vede tutto.
+Ho vinto? Io? Che paura!
+Calma. Perdere mi spaventa meno.
 Avrò coraggio per tre minuti. Contali tu.
 Il drago ti mostra un finale che non è tuo. Che fai?
 Leggerlo
@@ -579,6 +633,8 @@ Non sei qui senza compagnia. Tutto il paese ti sta prestando filo.
 Ti ho cominciata io, Falena, e mi sono addormentato. Perdonami. Stavolta resto fino alla fine.
 Se mi finisci male, resto male per sempre. Pensaci.
 Aspetta… Quel punto sì, lo sento mio.
+Un'altra storia che resta a metà.
+Questa non l'ho vista arrivare. Nemmeno con quattro occhi.
 Cuci, allora. Scucirò ogni punto a cui non credo.
 Come finisce la storia della Falena?
 Resta a Retazo
@@ -619,6 +675,14 @@ Questa cucitura la chiudi tu. Io tengo la stoffa.
 «Allora qualcuno salì sul tetto con un ago. Non portava un finale. Portava tempo, che è ciò di cui i finali sono fatti.»
 «E la falena capì che il suo racconto non era rotto. Era aperto, come una porta quando si aspetta qualcuno.»
 Adesso sì: fine. O, come diciamo a Retazo, buona notte.
+Continuo a chiedermi chi ha lasciato quell'indizio.
+Da giorni nessuno rideva così da queste parti.
+Dormirò con la luce accesa. Ne è valsa la pena.
+Mi hai fatto viaggiare senza alzarmi dalla sedia.
+Non c'è spiegazione, ed è perfetto così.
+Non sto piangendo. Mi è entrato un filo nell'occhio.
+Che modo strano di risolverlo. Mi piace.
+Con una storia così, qui si fa festa.
 Tutto cominciò così
 Una notte qualunque
 Nessuno se l'aspettava

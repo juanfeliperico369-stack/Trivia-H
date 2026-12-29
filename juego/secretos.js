@@ -17,7 +17,7 @@
   // Encontrar una puntada: solo la primera vez da el premio
   function halla(k, sinPremio) {
     if (tiene(k)) { if (!sinPremio) aviso(T(L[k].d)); return false; }
-    V.push(k); escribir(CLAVE, V); C.sumar(0, 5); if (!navigator.userActivation || navigator.userActivation.hasBeenActive) { SON.fx('logro'); SON.vibrar([30, 40, 60]); } K.golpe('★', C.puesto('golpe'), V.length); aviso(T('Puntada secreta: {0}', T(L[k].n)) + ' · ' + T(L[k].d)); return true;
+    const o = leer(CLAVE); if (Array.isArray(o)) V = Object.keys(L).filter(q => tiene(q) || o.indexOf(q) >= 0); if (!tiene(k)) V.push(k); escribir(CLAVE, V); C.sumar(0, 5); if (!navigator.userActivation || navigator.userActivation.hasBeenActive) { SON.fx('logro'); SON.vibrar([30, 40, 60]); } K.golpe('★', C.puesto('golpe'), V.length); aviso(T('Puntada secreta: {0}', T(L[k].n)) + ' · ' + T(L[k].d)); return true;
   }
   // Toques seguidos en el mismo sitio: si pasan más de dos segundos, se empieza de nuevo
   const cuenta = (n, k) => { let v = 0, t = 0; return () => { const a = Date.now(); v = a - t < 2000 ? v + 1 : 1; t = a; if (!AJ.calma) SON.fx('toca'); if (v >= n) { v = 0; if (halla(k) && window.Solo) setTimeout(() => { if (document.querySelector('.portada')) window.Solo.inicio(); }, 1200); } }; };

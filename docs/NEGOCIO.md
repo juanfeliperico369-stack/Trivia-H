@@ -1,13 +1,13 @@
 # HILVANA · Negocio y simulación de ganancias
 
-*Versión 2.0.0 · 25 de diciembre de 2026. Son estimaciones para decidir, no promesas. Los pesos van a 4.000 COP por dólar, solo como referencia.*
+*Versión 3.0.0 · 29 de diciembre de 2026. Son estimaciones para decidir, no promesas. Los pesos van a 4.000 COP por dólar, solo como referencia. Corregido con la auditoría externa (`docs/auditoria/07-NEGOCIO.md`).*
 
 ## Lo esencial
 
-- **En el caso base deja unos 520 USD netos en 24 meses** (unos 2 millones de pesos), y en 27 de cada 100 simulaciones pierde plata.
-- **Si un video pega, unos 40.000 USD** (159 millones de pesos).
-- **Si nadie lo promueve, pierde unos 570 USD.** Casi todo es la marca, las cuentas de las tiendas y el dominio.
-- **La recomendación:** gastar por etapas. No pagar Steam, Epic ni iPhone hasta que Google Play muestre que la gente vuelve.
+- **Gastando por etapas, el caso base deja unos 190 USD en 24 meses** (unos 750.000 pesos). Casi no se pierde plata, pero no paga tu tiempo.
+- **Gastando de una** en marca, Steam, Epic, iPhone y publicidad, el caso base **pierde unos 2.300 USD**, y pierde en todas las simulaciones.
+- **Si un video pega,** deja entre 12.600 USD (por etapas) y 14.100 USD (gastando).
+- **La recomendación:** empezar solo con la página y Google Play. Lo demás se paga cuando la gente vuelva a jugar.
 
 ## Cómo gana dinero
 
@@ -19,57 +19,53 @@
 | Edición completa | Steam, Epic Games, Microsoft Store | 3 USD, sin anuncios ni compras |
 | Donaciones | Página oficial y dentro de la app | Opcionales. No cambian el juego |
 
-**La página oficial es gratis y no gana por anuncios.** Después de cada nivel muestra una pausa del propio juego. Una red de anuncios web pediría cookies, permiso e internet, y rompería la promesa de no recoger datos.
+**La página oficial es gratis y no gana por anuncios.** Una red de anuncios web pediría cookies, permiso e internet, y rompería la promesa de no recoger datos.
 
 **Falta conectar el cobro real.** El juego ya sabe pedir el anuncio y la compra. Para que entren pesos hacen falta tus cuentas de AdMob, Google Play y Apple.
 
 ## Simulación a 24 meses
 
-Son 2.000 corridas por escenario. Cada celda trae la mediana y, entre paréntesis, el rango en el que cae el 80 % de los casos.
+Son 2.000 corridas por escenario. Cada celda trae la mediana y, entre paréntesis, el rango en el que cae el 80 % de los casos. En USD.
+
+**Por etapas: solo la página y Google Play** (`node tools/simular-lanzamiento.js`)
 
 | | Pesimista | Base | Optimista |
 |---|---|---|---|
 | Qué pasa | Sin promoción | Este plan, en orden | Un video pega |
-| Jugadores | 10.200 | 61.300 | 390.900 |
-| Anuncios por persona | 3,3 | 8,5 | 15,9 |
-| Copias en computador | 130 | 830 | 8.350 |
-| Ingresos del año 1 | 130 USD | 1.520 USD | 22.100 USD |
-| **Ingresos en 24 meses** | **270 USD** (170–370) | **3.160 USD** (2.190–4.400) | **46.600 USD** (32.000–63.800) |
-| Costos en 24 meses | 840 USD | 2.640 USD | 6.840 USD |
-| **Queda** | **−570 USD** (−670 a −470) | **520 USD** (−460 a 1.760) | **39.800 USD** (25.200–56.900) |
+| Jugadores | 1.560 | 9.810 | 184.900 |
+| Ingresos | 12 (6–20) | 276 (98–497) | 14.100 (7.500–22.100) |
+| Costos | 61 | 61 | 61 |
+| Impuestos | 1 | 28 | 1.400 |
+| **Queda** | **−50** (−56 a −43) | **187** (27–386) | **12.600** (6.700–19.900) |
+| Contando tus horas | −3.150 | −2.910 | 9.500 |
+| Pierde plata | 100 % | 3 % | 0 % |
 
-De dónde sale el dinero (medianas, en USD):
+**Gastando de una** (`--gastar`)
 
-| Fuente | Pesimista | Base | Optimista |
+| | Pesimista | Base | Optimista |
 |---|---|---|---|
-| Computador | 180 | 1.200 | 12.300 |
-| Anuncios | 35 | 990 | 22.200 |
-| Todo abierto (celular) | 35 | 620 | 7.200 |
-| Objetos sueltos | 8 | 180 | 2.500 |
-| Donaciones | 6 | 100 | 1.250 |
-
-Para repetirla: `node tools/simular-lanzamiento.js`.
+| Ingresos | 61 | 687 | 23.700 |
+| Costos | 1.140 | 2.940 | 7.140 |
+| **Queda** | **−1.090** | **−2.330** (−2.590 a −2.030) | **14.100** (6.400–23.600) |
+| Pierde plata | 100 % | 100 % | 0 % |
 
 ### Qué supone
 
-- **Calendario:** Google Play en el mes 3, Steam en el 7, Epic y Microsoft en el 9, iPhone en el 10.
-- **Instalaciones nuevas en celular al mes:** 150 a 500, 900 a 2.800, o 6.000 a 16.000.
+- **Instalaciones nuevas en celular al mes:** 20 a 90, 60 a 600, o 2.500 a 9.000.
+- **Copias en Steam al mes:** 0 a 3, 3 a 18, o 60 a 300.
 - **Pago por mil anuncios:** 1,2 a 2,5 USD, 2 a 4,5 y 3,5 a 8.
-- **Compra de «todo abierto»:** entre 0,15 % y 2,2 % de quienes instalan. Es prudente: las guías del sector hablan de 1,5 % a 5 %, contando toda clase de compras.
-- **Copias en Steam:** 2 a 10, 15 a 60, o 150 a 600 al mes, con un empujón en el estreno.
+- **Compra de «todo abierto»:** entre 0,15 % y 2,2 % de quienes instalan. Es un supuesto: no hallé una cifra reciente y confiable para juegos así.
 - **Comisiones:** 15 % en Google Play y App Store, 30 % en Steam, y 10 % de promedio entre Epic y Microsoft.
-- **Precio regional:** 28 % menos en promedio, porque en muchos países cuesta menos de 3 USD.
-- **Costos:** marca en la SIC (unos 300 USD), Google (25), Steam (100), Epic (100), Apple (99 al año), dominio (5 al mes) y la promoción: 0, 75 o 250 USD al mes.
+- **Costos por etapas:** la cuenta de Google (25) y el dominio.
+- **Costos gastando:** además, la marca en tres clases (573 a 796 USD, se usa 685), Steam (100), Epic (100), Apple (99 al año) y la promoción.
+- **Impuestos:** 10 % de lo que entra, como referencia. Lo confirma un contador.
+- **Tus horas:** 6 por semana a 5 USD.
 
-**No incluye** impuestos, tu tiempo ni la caja física.
+**No incluye** la caja física. Nada sale de jugadores reales: con el primer mes en Google Play hay que rehacer la cuenta.
 
 ### El dato que obliga a la prudencia
 
 La mitad de los juegos de pago que salieron en Steam en 2026 no pasó de unos 1.700 USD brutos, y esa cifra lleva 12 años cayendo. Otros conteos dan todavía menos. **Steam es una apuesta, no un sueldo.**
-
-### Por qué da menos que el reporte del 22 de diciembre
-
-Aquel reporte daba unos 4.900 USD netos en el caso base, y 7 de cada 10 dólares venían de vender cajas físicas. Tu plan nuevo es digital, así que las saqué. **La caja sigue valiendo la pena:** cada una dejaría unos 9 USD.
 
 ## Lo que más mueve el resultado
 
@@ -94,7 +90,8 @@ Todo esto lo muestran las tiendas. El juego no necesita medir a nadie. Las metas
 
 - Mediana en Steam: [Game World Observer, septiembre de 2026](https://gameworldobserver.com/2026/09/01/the-median-revenue-of-games-on-steam-has-been-declining-for-12-consecutive-years). Un conteo más bajo: [Games-Stats, primer trimestre de 2026](https://games-stats.com/blog/Steam_in_Q12026/).
 - Pago por anuncios: [Playio](https://blog.playio.co/mobile-game-ecpm-benchmarks-2026) y [RevenueFlex](https://revenueflex.com/blog/app-ad-revenue-benchmarks-2026). Las fuentes difieren hasta cuatro veces entre sí.
-- Cuánta gente compra: [Game Developer](https://gamedeveloper.com/business/just-1-9-percent-of-mobile-players-make-a-purchase-says-new-report) y [MAF](https://maf.ad/en/blog/mobile-game-conversion-rates/).
+- Cuánta gente compra: no hay fuente reciente confiable. Las guías que se citaban antes son viejas o de empresas que venden publicidad, y por eso se quitaron.
+- Marca: tarifas de la SIC que revisó la auditoría (`docs/auditoria/07-NEGOCIO.md`).
 - Reglas de anuncios: [anuncios que interrumpen](https://support.google.com/googleplay/android-developer/answer/12271244), [política de anuncios](https://support.google.com/googleplay/android-developer/answer/9857753) y [AdMob](https://support.google.com/admob/answer/6201350).
 - Comisión de Epic: [0 % hasta el primer millón al año por producto](https://store.epicgames.com/en-US/news/epic-games-store-updates-revenue-share-keep-100-of-the-first-1m-per-product-per-year).
 - No hallé cifras confiables del mercado de juegos de contar historias. Las demás comisiones y costos hay que confirmarlos en cada consola.

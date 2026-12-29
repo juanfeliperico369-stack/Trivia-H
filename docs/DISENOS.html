@@ -20,7 +20,7 @@
 *{box-sizing:border-box}
 html{font-size:16px;-webkit-text-size-adjust:100%;background:var(--papel)}
 body{margin:0;background-color:var(--papel);background-image:repeating-linear-gradient(0deg,var(--trama,rgba(28,27,63,.055)) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,var(--trama,rgba(28,27,63,.055)) 0 1px,transparent 1px 4px);color:var(--tinta);font:1rem/1.45 var(--letra);-webkit-tap-highlight-color:transparent;overflow-wrap:break-word;min-height:100vh}
-body.grande{font-size:1.16rem}
+html.grande{font-size:18.5px}html.grande:lang(ru) .portada .dos{grid-template-columns:1fr;gap:0}html.grande:lang(ru) .cuatro button,html.grande:lang(ru) .tabs button{font-size:.82rem}
 button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 :focus-visible{outline:3px solid var(--ac)!important;outline-offset:2px!important}
 .velo .hoja:focus{outline:0}
@@ -48,7 +48,7 @@ p{margin:.5em 0}.lema{font-weight:600}.nota,.vacio{color:var(--gris);font-size:.
 .l-h{color:var(--hilo)}
 .centro>.logo{position:static;display:block;width:100%;margin:20px 0}
 .tapa .lema{position:absolute;left:12px;bottom:14px;margin:0;max-width:92%;background:var(--blanco);color:var(--tinta);padding:7px 13px;font-size:.9rem;line-height:1.25;transform:rotate(-1.2deg);border-radius:var(--ra);outline:1.5px dashed var(--hilo);outline-offset:-4px;box-shadow:var(--som)}
-.cuatro{display:grid;align-items:start;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}.cuatro button{min-height:78px;border:0;background:none;padding:4px 0;font:700 1.06rem/1.02 var(--tit)}.cuatro svg{display:block;width:52px;height:52px;margin:0 auto 5px;border-radius:14px 10px 15px 9px;overflow:hidden;box-shadow:0 0 0 3px var(--blanco),var(--som)}
+.cuatro{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 10px}.cuatro button{min-height:78px;border:0;background:none;padding:4px 0;font:700 1.06rem/1.02 var(--tit)}.cuatro svg{display:block;width:52px;height:52px;margin:0 auto 5px;border-radius:14px 10px 15px 9px;overflow:hidden;box-shadow:0 0 0 3px var(--blanco),var(--som)}
 .ficha{display:flex;align-items:center;gap:10px;border-top:2px dashed var(--hilo);padding-top:12px}.ficha b{display:block;font:700 1.15rem/1.1 var(--tit)}
 /* retratos: bordados en su bastidor de madera */
 .retrato{position:relative;display:inline-grid;place-items:center;width:60px;height:60px;flex:none;border:5px solid #c08748;border-radius:50%;background:var(--cielo);box-shadow:0 0 0 1.5px #7b4a2e,inset 0 0 0 1.5px #7b4a2e,var(--som)}.retrato::before{content:"";position:absolute;top:-11px;left:calc(50% - 5px);width:10px;height:7px;border-radius:2px;background:#d6a53a;box-shadow:0 0 0 1.5px #7b4a2e}.retrato svg{width:40px;height:40px}.retrato svg.busto{border-radius:50%}.retrato.gr{width:88px;height:88px;border-width:6px}.retrato.gr svg{width:62px;height:62px}
@@ -58,7 +58,7 @@ p{margin:.5em 0}.lema{font-weight:600}.nota,.vacio{color:var(--gris);font-size:.
 .ilu-s{fill:none;stroke:var(--tz,var(--tinta));stroke-width:var(--tw,2.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--td,none)}
 .ilu-s .r{fill:var(--tz,var(--tinta));stroke:none}.hilo-v{stroke:var(--hilo)}
 .kf{stroke:none;transform:translate(1.3px,1.3px)}:is([data-trazo=neon],[data-trazo=sello],[data-trazo=tiza],[data-trazo=acuarela]) .ilu .kf,.mues:is([data-trazo=neon],[data-trazo=sello],[data-trazo=tiza],[data-trazo=acuarela]) .kf,.hilo:not(.btn) .kf{display:none}.carta .ilu{overflow:hidden}.busto{overflow:visible}.carta .ilu svg.busto{position:absolute;inset:0;width:100%;height:100%}.retrato svg.busto{overflow:hidden}.retrato svg.busto,.mues svg.busto{width:100%;height:100%;display:block}
-.vin{display:block;width:100%}.v-f{fill:var(--cielo)}.v-a{fill:var(--ac);opacity:.5}.v-s{fill:var(--ac)}.v-p{fill:none;stroke:var(--ac);stroke-width:2;stroke-dasharray:7 5}.v-q{stroke:var(--cielo)}
+.vin{display:block;width:100%}canvas.vin{object-fit:cover;height:auto}.carta .ilu canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}.v-f{fill:var(--cielo)}.v-a{fill:var(--ac);opacity:.5}.v-s{fill:var(--ac)}.v-p{fill:none;stroke:var(--ac);stroke-width:2;stroke-dasharray:7 5}.v-q{stroke:var(--cielo)}
 :where(.mues[data-trazo]){--tz:#1c1b3f;--tw:2.6;--td:none}[data-trazo=grueso]{--tw:4}[data-trazo=hilvan]{--td:4 3.4}[data-trazo=dorado]{--tz:#94660a}[data-trazo=tiza] .ilu.ilu,.mues[data-trazo=tiza]{background:#2c332f;--tz:#f4f1e4}[data-trazo=neon] .ilu.ilu,.mues[data-trazo=neon]{background:#160d24;--tz:#5cf2e3}
 :is(body[data-trazo=doble] :not(.mues)>.ilu-s,.mues[data-trazo=doble] .ilu-s){filter:drop-shadow(1.4px 1.4px 0 var(--hilo))}[data-trazo=acuarela] .ilu.ilu,.mues[data-trazo=acuarela]{background:radial-gradient(circle at 35% 40%,#f2a7a0,transparent 55%),radial-gradient(circle at 70% 62%,#8fc7dc,transparent 55%),radial-gradient(circle at 45% 80%,#f0d479,transparent 50%)}
 [data-trazo=sello] .ilu.ilu,.mues[data-trazo=sello]{background:var(--tinta);--tz:var(--blanco)}:is(body[data-trazo=sombra] :not(.mues)>.ilu-s,.mues[data-trazo=sombra] .ilu-s){filter:drop-shadow(3px 3px 0 rgba(0,0,0,.28))}[data-trazo=roto]{--td:15 1.6;--tw:3.4}
@@ -89,7 +89,7 @@ figcaption.globo::before{content:"";position:absolute;top:-15px;left:44px;border
 .pide{list-style:none;margin:10px 0;padding:0;counter-reset:p;text-align:left}.pide li{counter-increment:p;border-bottom:2px dashed var(--gris);padding:7px 0;font-weight:600}.pide li::before{content:counter(p);display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--tinta);color:var(--papel);font:700 1rem/1 var(--tit)}
 .reto{display:flex;gap:12px;align-items:center;text-align:left}.reto .globo,.hoja>.globo{border-radius:var(--ra);box-shadow:var(--som);flex:1;font-weight:600}.prem{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;font-size:.92rem}.prem b{display:block;font:700 1.2rem/1.1 var(--tit)}
 /* coser */
-.juego{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}.tres{display:flex;gap:5px}.tres i{width:16px;height:16px;border:2px solid var(--blanco);border-radius:50%}.tres .si{background:var(--ac)}.tres .ya{background:var(--cielo)}
+.juego{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}.tres{display:inline-flex;gap:5px}.van{margin-right:8px}.ocho{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;text-align:left}.ocho span{display:flex;align-items:center;gap:8px;font-weight:600}.tres i{width:16px;height:16px;border:2px solid var(--blanco);border-radius:50%}.tres .si{background:var(--ac)}.tres .ya{background:var(--cielo)}
 .pedido{background:var(--tinta);color:var(--papel);padding:11px 16px;border-radius:var(--ra);outline:1.5px dashed rgba(255,255,255,.4);outline-offset:-5px}.pedido span{display:flex;align-items:center;gap:8px}.pedido b{font:700 1.42rem/1.1 var(--tit)}.pedido small{display:block;opacity:.85}
 .sim{width:24px;height:24px;flex:none;padding:3px;border-radius:50%;background:var(--h);fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.sim .r{fill:#fff;stroke:none}
 .h-M{--h:#6a4fb0}.h-R{--h:#a86700}.h-S{--h:#4b5563}.h-V{--h:#1878a8}.h-G{--h:#b02a7a}.h-C{--h:#c62f2b}.h-I{--h:#23806a}.h-F{--h:#b84c12}
@@ -109,7 +109,7 @@ figcaption.globo::before{content:"";position:absolute;top:-15px;left:44px;border
 .carta .ilu{position:relative;flex:1 1 0;min-height:0;width:100%;background:var(--papel2);display:grid;place-items:center;border-radius:4px;overflow:hidden}.carta .ilu-s{width:62%;height:auto;max-height:92%}.carta b{display:flex;flex:none;align-items:center;justify-content:center;width:100%;min-height:46px;padding:4px 3px 3px;font:700 1.24rem/.98 var(--tit);text-align:center;hyphens:auto}
 .cartas>.carta{animation:cae .3s backwards}.cartas>.carta:nth-child(2){animation-delay:.07s}.cartas>.carta:nth-child(3){animation-delay:.14s}
 .cartas.peq .carta{width:98px;height:140px}.cartas.peq b{font-size:.98rem;min-height:38px}.cartas.peq .tipo{font-size:.76rem;padding:4px 7px 4px 5px}
-.carta.med{width:100%;height:auto;min-height:158px;border-width:5px}.carta.mini .tipo,.carta.med .tipo{font-size:0;width:13px;height:13px;padding:0;border-radius:0 0 9px 0}.carta.med b{font-size:1.04rem;min-height:36px;padding:3px 1px 1px}
+.carta.med{width:100%;height:auto;min-height:158px;border-width:5px}.carta.mini .tipo,.carta.med .tipo{font-size:.78rem;padding:2px 7px 3px 4px;border-radius:0 0 9px 0}.carta.mini .tipo{font-size:.7rem}.carta.med b{font-size:1.04rem;min-height:36px;padding:3px 1px 1px}
 .carta.mini{flex:none;width:88px;height:126px;border-width:5px}.carta.mini b{font-size:.84rem;min-height:32px;padding:3px 0 0}.carta.meta{background:var(--papel);border-color:var(--papel);outline:2px dashed var(--hilo);opacity:.94}.carta.nueva{animation:cose .26s cubic-bezier(.2,1.5,.4,1)}@keyframes cose{from{transform:translateY(46px) rotate(7deg) scale(1.12);opacity:.2}}
 .nudos{display:flex;gap:5px;padding:0 0 4px}.num{position:absolute;top:28px;left:4px;width:28px;height:28px;border-radius:50%;background:var(--tinta);color:var(--papel);font:700 1.1rem/28px var(--tit);text-align:center;z-index:1}
 .rev{display:block;width:100%;height:100%;fill:none;stroke:var(--blanco);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.rf{fill:var(--ac);stroke:none}.rb{stroke:var(--blanco);stroke-width:2.5}.carta-r{width:92px;height:129px;flex:none;border-radius:var(--ra);overflow:hidden;box-shadow:var(--som)}
@@ -122,7 +122,7 @@ figcaption.globo::before{content:"";position:absolute;top:-15px;left:44px;border
 .g-tinta .g-e{fill:#1c1b3f}.golpe.g-tinta text{fill:#fffaf0}.g-sello .g-e{fill:none;stroke:#c62f2b}.golpe.g-sello text{fill:#c62f2b;stroke:#fffaf0}.g-eco .g-e{fill:#9fd2c2;filter:drop-shadow(8px 8px 0 rgba(27,106,90,.6))}.g-raya .g-e{fill:#fffaf0;stroke-dasharray:14 9}.g-confeti .g-e{fill:#f59bc1;stroke:#1878a8;stroke-dasharray:3 13;stroke-width:12}.g-humo .g-e{fill:#b9bec6;stroke:#4b5563;stroke-width:16}.golpe.g-giro{animation-name:giro}.g-giro .g-e{fill:#c9aedb}@keyframes giro{0%{transform:scale(.2) rotate(-260deg);opacity:0}35%,70%{transform:scale(1) rotate(-5deg);opacity:1}to{transform:scale(1.1);opacity:0}}.g-rayo .g-e{fill:#5cf2e3}.g-polvo .g-e{fill:#ddd3bd;stroke:#8d8472;stroke-dasharray:2 9}
 /* colección y tienda */
 .prueba{display:flex;gap:12px;align-items:center;justify-content:center;background:var(--tj),var(--papel2);padding:14px 12px}.prueba .carta{width:92px}.prueba .marco{flex:1;min-width:0;max-width:190px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.tabs button{min-height:46px;padding:4px 3px;background:var(--blanco);font:700 1.05rem/1 var(--tit)}.tabs .on{--cos:rgba(255,255,255,.7);background:var(--tj),var(--ac);color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}.tabs button{min-height:46px;padding:4px 3px;background:var(--blanco);font:700 1.05rem/1 var(--tit)}.tabs .on{--cos:rgba(255,255,255,.7);background:var(--tj),var(--ac);color:#fff}
 .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}.obj{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 7px 9px;background:var(--blanco);min-width:0}.obj b{font:700 1.08rem/1.02 var(--tit);text-align:center;max-width:100%;hyphens:auto;overflow-wrap:anywhere}.obj small{margin-top:auto;font-size:.78rem;color:var(--gris)}.obj.on{background:var(--cielo);color:#1c1b3f}.obj.on small{color:#1c1b3f}.obj.cerrado .mues{opacity:.45;filter:grayscale(.8)}
 .mues{display:grid;place-items:center;width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--papel2);flex:none}.hoja>.mues{margin:0 auto;width:104px;height:104px}.mues svg{width:60px;height:60px}.mues .rev{width:50px;height:70px}.m-t{font:700 2.4rem/1 var(--tit);color:var(--ac)}.m-h{fill:none;stroke:var(--hilo);stroke-width:6;stroke-linecap:round;stroke-dasharray:var(--dash)}.m-p{width:100%;height:100%;background:var(--papel);border:7px solid var(--blanco);box-shadow:inset 0 0 0 9px var(--papel),inset 0 0 0 40px var(--tinta)}.m-m{width:58px;height:46px;background:var(--cielo)!important}
 .of{padding:12px 14px;margin:14px 0}.of h3{margin-top:0;color:var(--ac)}.cuatro-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px}.cuatro-b .btn{width:100%}.tds{list-style:none;margin:0;padding:0}.tds li{display:flex;justify-content:space-between;align-items:center;min-height:46px;border-bottom:2px dashed var(--gris)}.tienda-p>.vin{border:7px solid var(--blanco);border-radius:var(--ra);box-shadow:var(--som);height:180px}
@@ -163,10 +163,20 @@ body.contraste{--trama:transparent;--gris:var(--tinta);--papel2:var(--papel)}bod
 :lang(ru) .carta.mini b,:lang(de) .carta.mini b{font-size:.7rem;line-height:1}:lang(ru) .carta:not(.mini) b,:lang(ru) .obj b{font-size:.84rem}:lang(ru) .pie .btn{font-size:.86rem;letter-spacing:0;padding:8px 4px;overflow-wrap:anywhere}.pie .btn{min-width:0}
 @media (min-width:800px){.pag{max-width:860px;padding-top:20px}.tapa{margin:0;border-radius:18px 12px 0 0}.portada{max-width:1080px;display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:center;min-height:100vh}.tapa .vin{height:min(64vh,500px)}.mano{grid-template-columns:repeat(5,1fr)}.mapa{gap:16px}.niv{min-height:96px}.pagina:not(.historieta){grid-template-columns:repeat(2,1fr)}.pagina:not(.historieta) .marco:first-child{grid-column:span 2}.historieta{grid-template-columns:repeat(3,1fr)}.tabs{grid-template-columns:repeat(8,1fr)}.cab .vin{height:280px}.pagina:not(.historieta) .marco:first-child .vin{max-height:42vh}}
 @media (max-height:700px) and (max-width:799px){.tira{min-height:134px;padding:4px}.carta.med{min-height:114px}.tapa .vin{height:236px}.tapa .lema{bottom:14px;max-width:92%;font-size:.86rem;padding:7px 12px}}
-@media (max-height:520px) and (orientation:landscape){.juego{min-height:auto}.mano{grid-template-columns:repeat(6,1fr)}.tapa .vin{height:84vh}}
+@media (max-height:520px) and (orientation:landscape){.juego{min-height:auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto) 1fr;gap:0 14px;align-items:start;padding-top:6px;padding-bottom:6px}.juego>*{grid-column:1;min-width:0}.juego .barra{grid-column:1/-1;margin-bottom:6px;min-height:52px}.juego .mano{grid-column:2;grid-row:2/-1;grid-template-columns:repeat(4,1fr);gap:7px;padding:0;align-content:start}.juego .carta.med{min-height:122px}.juego .versus{margin-bottom:4px}.juego .pedido{padding:7px 14px}.juego .tira{margin:5px 0 2px}.tapa .vin{height:84vh}}
 @media (min-width:800px) and (min-height:700px){.carta.med{min-height:210px}.carta.med b{font-size:1.3rem}.carta.mini{width:104px;height:150px}.tira{min-height:178px}}
 /* puntadas secretas (2.2.1) */
 .secreto{display:block;margin:10px auto 0;padding:6px 16px}.secretas{text-align:left}.secretas li{opacity:.72}.secretas .si{opacity:1}
+/* 3.0: reglas de la casa, duelo con las cartas a la vista y ánimo de quien cuida el lugar */
+.casa{list-style:none;margin:7px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.88rem;font-weight:600}.casa li::before{content:'○ '}.casa .si{color:#ffcf5a}.casa .si::before{content:'● '}.toma.duerme .carta{opacity:.5;filter:saturate(.3)}
+.suya{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}.suya small{grid-column:1/-1;font-weight:700}.su{background:var(--blanco);border-radius:var(--ra);padding:3px 3px 5px;text-align:center;box-shadow:var(--som);min-width:0}.su>svg:first-child,.su>canvas{display:block;width:100%;height:44px;object-fit:cover}.su .nudos{position:static;display:flex;justify-content:center;gap:3px;margin-top:3px}.su .sim{width:21px;height:21px}
+.versus .gana .retrato{animation:salta .5s 3}.versus .pierde .retrato{animation:cabecea .7s 2;filter:saturate(.45)}@keyframes salta{50%{transform:translateY(-9px) rotate(-6deg)}}@keyframes cabecea{50%{transform:translateY(5px) rotate(9deg)}}.calma .versus .retrato{animation:none}
+.remate{grid-column:1/-1}.centro .marco .globo b{display:block}.hilo .n .busto{width:34px;height:34px;border-radius:50%}.guion .busto{width:32px;height:32px;border-radius:50%}
+.btn small{display:block}@media (max-width:799px){.juego .cinco{grid-template-columns:repeat(3,1fr)}}
+@media (max-height:520px) and (orientation:landscape){.juego .su>svg:first-child,.juego .su>canvas{height:26px}.juego .suya{margin-top:4px}.juego .suya small{display:none}}
+.su>svg,.hilo .n .busto,.guion .busto{overflow:hidden}.btn small{font:600 .92rem/1.25 var(--letra)}.versus{margin-bottom:5px}.versus .retrato{width:50px}.cuentas .btn{width:auto;min-height:44px;margin:0;padding:6px 16px;font-size:1rem}
+.historieta .marco:first-child:nth-last-child(odd):has(~.remate){grid-column:auto}.historieta .marco:first-child:nth-last-child(even):has(~.remate){grid-column:span 2}
+@media (max-width:799px) and (orientation:portrait){.juego .cinco .carta.med{min-height:128px}.juego .mano:has(>:nth-child(7)){grid-template-columns:repeat(4,1fr);gap:6px}.juego .mano:has(>:nth-child(7)) .carta{min-height:132px;border-width:4px}.juego .mano:has(>:nth-child(7)) .carta b{font-size:.84rem;line-height:1.02}.juego .mano:has(>:nth-child(7)) .tipo{font-size:.7rem}}
 
 :root,:root[data-theme]{color-scheme:light}body{min-height:0;overflow-x:clip;font-size:1.03rem}main{display:block}.t{position:relative;background:var(--cielo)}
 .t>.vin{height:clamp(215px,56vw,min(66vh,560px))}@media(max-width:700px){.t .dice.dice{position:static;max-width:none;transform:none;border-radius:0}}.t .logo{max-width:760px;left:50%;transform:translateX(-50%)}.t .dice{position:absolute;left:18px;bottom:22px;max-width:min(92%,620px);background:#fbfaf2;color:var(--tinta);padding:18px 24px;border-radius:var(--ra);outline:2px dashed var(--hilo);outline-offset:-7px;transform:rotate(-1deg);box-shadow:var(--som)}
@@ -306,7 +316,7 @@ window.HISTORIAS = {
   ]
 };
 
-/* HILVANA · Los hilos (2.0): el motor de la campaña. Sin interfaz: solo datos y cuentas.
+/* HILVANA · Los hilos (3.0): el motor de la campaña. Sin interfaz: solo datos y cuentas.
  * Cada carta lleva dos hilos de ocho. Dos cartas se cosen si comparten al menos uno. Coser con los dos hilos iguales es costura
  * doble, y seguir varias puntadas por el mismo hilo hace combo.
  * 10 tomos × 10 niveles × 3 viñetas. Todo sale de una semilla fija: el nivel 37 es el mismo para todos y siempre tiene solución. */
@@ -327,11 +337,13 @@ window.HISTORIAS = {
   function azar(s) { return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   const baraja = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+  // «v» puede ser la viñeta entera (con sus reglas de la casa) o solo el hilo mordido
+  const regla = v => v && typeof v === 'object' ? v : { corte: v };
   // Una puntada: qué hilo une a las dos cartas, cuánto vale y cómo queda el combo
-  function puntada(est, a, b, corte) {
-    const com = comunes(a, b).filter(h => h !== corte); if (!com.length) return null;
+  function puntada(est, a, b, v) {
+    const { corte, favor } = regla(v), com = comunes(a, b).filter(h => h !== corte); if (!com.length) return null;
     const sigue = com.filter(h => est.run.indexOf(h) >= 0), mult = sigue.length ? Math.min(5, est.mult + 1) : 1;
-    return { hilos: com, hilo: (sigue.length ? sigue : com)[0], doble: com.length > 1, mult, pts: (com.length > 1 ? 30 : 10) * mult, run: sigue.length ? sigue : com };
+    return { hilos: com, hilo: (sigue.length ? sigue : com)[0], doble: com.length > 1, mult, pts: (com.length > 1 ? 30 : 10) * mult * (favor && com.indexOf(favor) >= 0 ? 2 : 1), run: sigue.length ? sigue : com };
   }
   // Lee una cadena completa: puntos, puntadas y si trae personaje, objeto y lugar (historia completa: +20)
   function leer(cad, corte) {
@@ -342,15 +354,17 @@ window.HISTORIAS = {
   const SIG = { personaje: 'objeto', objeto: 'lugar', lugar: 'personaje' };
   // ¿Se puede poner esta carta al final? '' si sí; si no, por qué no
   function impide(v, cad, c) {
-    if (!cad.length) return '';
+    if (!cad.length) return v.duerme === c ? 'duerme' : '';
     const u = cad[cad.length - 1];
+    if (v.duerme === c && cad.length < 3) return 'duerme';
     if (!puntada({ run: [], mult: 0 }, u, c, v.corte)) return 'hilo';
     if (v.tipo === 'orden' && TIPO(c) !== SIG[TIPO(u)]) return 'orden';
+    if (v.alterna && TIPO(c) === TIPO(u)) return 'alterna';
     return '';
   }
   // ¿La cadena ya cumple lo que pide la viñeta?
   function cumple(v, cad) {
-    const L = leer(cad, v.corte); if (!L) return false;
+    const L = leer(cad, v); if (!L || v.piso && L.pts < v.piso || v.completa && !L.completa || v.acaba && TIPO(cad[cad.length - 1]) !== v.acaba) return false;
     if (v.tipo === 'hilo') return L.ps.filter(p => p.hilos.indexOf(v.hilo) >= 0).length >= v.meta;
     if (v.tipo === 'puente') return cad.length - 1 >= v.meta && !!puntada({ run: [], mult: 0 }, cad[cad.length - 1], v.fin, v.corte);
     if (v.tipo === 'puntos') return L.pts >= v.meta;
@@ -365,39 +379,49 @@ window.HISTORIAS = {
     (function anda(cad, resto) {
       if (++topes > 60000) return;
       largo = Math.max(largo, cad.length);
-      if (cad.length && cumple(v, cad)) { const p = leer(cerrar(v, cad), v.corte).pts; if (!mejor || p > mejor.pts) mejor = { pts: p, cad: cad.slice() }; }
+      if (cad.length && cumple(v, cad)) { const p = leer(cerrar(v, cad), v).pts; if (!mejor || p > mejor.pts) mejor = { pts: p, cad: cad.slice() }; }
       for (let i = 0; i < resto.length; i++) if (!impide(v, cad, resto[i])) anda(cad.concat(resto[i]), resto.slice(0, i).concat(resto.slice(i + 1)));
     })(ini, mano);
     return { mejor, largo };
   }
 
   // Qué se juega en cada nivel del tomo. El 10 es el duelo con quien cuida el lugar
-  const RITMO = ['largo', 'hilo', 'puente', 'orden', 'puntos', 'reloj', 'corte', 'puente', 'puntos', 'duelo'];
+  // y ningún tomo repite el orden del anterior
+  const TI = { l: 'largo', h: 'hilo', u: 'puente', o: 'orden', p: 'puntos', r: 'reloj', c: 'corte', d: 'duelo' };
+  const RITMO = ['lhuoprcupd', 'hlpurohcpd', 'luchprolud', 'orlupchrpd', 'chupolrhud', 'phoculprhd', 'rclhupocpd', 'prhopluhrd', 'uchlorpucd', 'cphrulocpd'].map(s => s.split('').map(q => TI[q]));
+  // La regla de la casa: cada tomo, desde el segundo, tiene la suya. favor: ese hilo vale el doble · duerme: una carta que despierta tras tres
+  // cosidas · sale: la primera carta ya viene puesta · alterna: nunca dos del mismo tipo seguidas · acaba: cierra un personaje · completa: los tres tipos
+  const CASA = [[], ['favor'], ['duerme'], ['sale'], ['alterna'], ['acaba'], ['favor', 'duerme'], ['favor', 'sale'], ['completa'], ['completa', 'alterna']];
   const HILO_TOMO = ['M', 'R', 'S', 'V', 'G', 'C', 'I', 'F', 'M', 'C'];
-  const NIVELES = []; for (let t = 0; t < 10; t++) for (let k = 0; k < 10; k++) NIVELES.push({ n: t * 10 + k + 1, t, k, tipo: RITMO[k] });
+  const NIVELES = []; for (let t = 0; t < 10; t++) for (let k = 0; k < 10; k++) NIVELES.push({ n: t * 10 + k + 1, t, k, tipo: RITMO[t][k] });
   const CACHE = {};
   // Semilla y mejor puntaje de cada viñeta, ya resueltos (node tools/semillas.js): abrir un nivel es inmediato
-  const TABLA = '0.80 0.120 0.130 0.240 0.150 0.90 0.130 3.150 3.200 0.40 0.110 0.100 0.150 0.150 0.210 0.70 0.40 0.230 0.50 0.50 0.60 2.130 4.110 1.190 0.150 0.150 0.90 0.0 0.0 0.0 0.150 0.60 0.90 0.70 0.90 1.130 1.120 1.210 2.190 4.40 0.90 0.50 1.130 0.90 0.130 0.150 0.80 0.160 0.60 0.20 1.70 2.140 2.130 1.110 0.70 0.150 0.90 0.0 0.0 0.0 0.210 0.60 0.180 1.80 1.80 1.220 1.200 1.160 0.170 0.60 1.80 4.70 0.80 0.200 0.110 0.210 0.160 0.110 0.40 0.70 0.50 1.210 0.120 3.150 3.80 0.120 0.150 0.0 0.0 0.0 0.100 0.150 0.80 1.80 0.110 7.400 1.170 1.180 2.320 0.40 0.120 0.150 1.130 0.140 2.230 0.90 0.130 0.150 0.60 0.80 0.40 1.90 3.140 0.260 0.120 0.250 0.190 0.0 0.0 0.0 0.100 0.100 0.80 4.60 45.120 39.180 1.360 0.130 0.150 0.70 0.90 1.120 0.100 1.160 2.180 0.120 0.280 0.290 0.50 1.70 1.70 1.110 1.150 4.140 0.100 2.140 0.180 0.0 0.0 0.0 0.220 0.150 0.240 4.120 9.170 17.210 0.190 0.170 4.150 0.50 0.100 0.210 1.140 0.230 1.170 0.90 0.140 0.240 0.70 1.70 0.60 0.210 1.150 2.140 0.110 1.160 0.170 0.0 0.0 0.0 0.90 0.140 0.210 33.110 30.190 77.240 0.120 1.200 1.190 0.120 1.60 1.60 0.180 1.250 0.150 0.130 0.190 0.320 3.90 0.80 0.80 1.240 1.200 0.180 3.130 0.160 1.190 0.0 0.0 0.0 0.210 0.110 0.130 9.130 31.160 18.260 0.150 0.230 5.200 0.70 0.90 0.130 0.130 0.240 0.180 0.110 0.160 0.180 0.130 1.120 1.100 0.210 0.200 0.190 0.150 1.160 0.260 0.0 0.0 0.0 0.110 0.280 0.410 4.280 8.270 6.200 0.170 0.320 0.210 1.190 0.100 2.260 0.260 0.250 1.200 0.140 0.180 0.120 0.100 0.60 0.120 0.230 0.330 1.220 0.240 1.260 0.240 0.0 0.0 0.0 0.200 0.170 0.260 1.190 18.270 158.180 0.240 0.320 1.220 2.210 0.140 0.90 0.170 0.200 0.270 0.200 0.130 0.210 0.80 0.120 0.120 3.360 0.240 3.200 0.200 0.350 0.190 0.0 0.0 0.0';
+  const TABLA = '0.80 0.120 0.130 0.240 0.150 0.90 0.130 3.150 3.200 0.40 0.110 0.100 0.150 0.150 0.210 0.70 0.40 0.230 0.50 0.50 0.60 2.130 4.110 1.190 0.150 0.150 0.90 0.0 0.0 0.0 0.270 0.90 2.120 0.100 0.150 0.90 0.80 0.140 0.160 11.220 1.180 0.170 0.60 0.90 0.200 0.40 2.60 0.90 0.110 1.120 0.130 1.30 0.20 1.60 0.80 0.150 0.100 0.0 0.0 0.0 0.210 0.60 0.160 1.120 2.170 2.110 0.30 0.60 0.80 6.60 2.110 3.100 0.80 0.200 0.110 0.210 0.140 0.110 0.70 0.70 1.80 0.110 0.80 0.120 0.110 0.140 0.110 0.0 0.0 0.0 0.80 0.100 1.140 0.130 0.120 0.110 1.150 0.130 0.150 1.140 3.160 2.150 0.90 0.150 0.130 0.80 0.120 0.130 1.160 2.140 0.170 0.120 0.120 0.170 0.170 0.290 0.200 0.0 0.0 0.0 1.100 2.80 1.70 4.60 16.90 0.50 1.360 0.130 0.150 1.180 0.110 1.180 1.50 0.60 2.80 0.110 0.270 0.290 1.160 0.70 1.90 3.150 15.40 3.90 0.130 1.130 0.260 0.0 0.0 0.0 0.220 0.150 0.240 4.120 9.170 17.210 0.110 0.100 0.80 7.90 0.90 1.70 1.150 0.320 0.190 0.80 0.140 0.240 1.120 1.120 0.190 0.160 2.140 0.260 2.100 24.180 17.180 0.0 0.0 0.0 0.100 0.140 0.210 0.80 0.130 0.110 0.70 0.130 0.230 37.290 4.310 42.300 0.230 1.300 1.170 0.140 0.310 0.320 0.90 0.160 1.90 0.70 0.100 0.90 3.130 0.170 0.140 0.0 0.0 0.0 0.250 0.150 0.150 0.260 0.140 0.180 5.330 26.230 13.270 0.70 0.90 0.130 0.190 0.260 0.200 0.140 0.210 0.220 1.250 0.240 0.180 9.270 6.190 0.230 0.190 0.130 0.300 0.0 0.0 0.0 0.150 2.270 0.410 1.100 0.120 1.130 8.160 2.220 1.180 2.130 0.220 0.150 0.150 0.170 0.90 1.110 1.190 1.200 0.190 0.310 0.160 0.230 0.330 1.220 2.90 0.110 3.100 0.0 0.0 0.0 2.140 5.140 11.120 0.150 2.190 1.230 0.90 8.220 18.210 2.250 0.190 0.190 1.200 0.230 2.240 0.180 0.130 0.180 0.90 3.140 2.120 3.120 2.120 5.100 0.190 0.330 4.180 0.0 0.0 0.0';
   const HECHAS = TABLA ? TABLA.split(' ').map(q => q.split('.').map(Number)) : null;
   function vineta(nivel, p) {
     const id = nivel + '.' + p; if (CACHE[id]) return CACHE[id];
     const x = NIVELES[nivel - 1], pool = cartasDe(x.t), dif = Math.min(5, (x.t + p) / 2), tam = Math.min(9, 5 + Math.round(dif * .8));
     const ya = HECHAS && HECHAS[(nivel - 1) * 3 + p];
-    for (let intento = ya ? ya[0] : 0; intento < 400; intento++) {
+    for (let intento = ya ? ya[0] : 0; intento < 4000; intento++) {
       const r = azar(nivel * 1009 + p * 131 + intento * 7919), m = baraja(pool, r), v = { nivel, p, tipo: x.tipo === 'reloj' || x.tipo === 'corte' ? 'largo' : x.tipo, mano: m.slice(0, tam), meta: 0 };
       const largoMeta = 3 + Math.floor(dif * .8);
       if (x.tipo === 'corte') { const cu = {}; v.mano.forEach(c => DE[c].split('').forEach(h => { cu[h] = (cu[h] || 0) + 1; })); v.corte = Object.keys(cu).sort((a, b) => cu[b] - cu[a])[0]; v.meta = largoMeta; }
       if (x.tipo === 'largo' || x.tipo === 'reloj') v.meta = largoMeta;
       if (x.tipo === 'orden') v.meta = 3 + Math.floor(dif * .6);
-      if (x.tipo === 'hilo') { v.hilo = HILO_TOMO[x.t]; v.meta = 2 + Math.floor(dif * .4); }
+      if (x.tipo === 'hilo') { v.hilo = HILO_TOMO[x.t]; v.meta = 2 + Math.floor(dif * (x.t === 4 || x.t === 9 ? .2 : .4)); }
       if (x.tipo === 'puente') { v.ini = m[tam]; v.fin = m[tam + 1]; v.meta = 2 + Math.floor(dif * .5); }
-      if (x.tipo === 'puntos') { v.meta = 1; const q = ya ? { mejor: { pts: ya[1] } } : resolver(v); if (!q.mejor || q.mejor.pts < 60 + dif * 20) continue; v.meta = Math.round(q.mejor.pts * (.5 + dif * .05) / 10) * 10; }
+      if (x.tipo === 'puntos') v.meta = 1;
       if (x.tipo === 'reloj') v.seg = 45 - Math.round(dif * 3);
-      if (ya) { v.mejor = ya[1]; return CACHE[id] = v; }
+      const casa = x.tipo === 'orden' || x.tipo === 'puente' ? [] : CASA[x.t];
+      if (casa.indexOf('favor') >= 0) v.favor = HILO_TOMO[x.t]; if (casa.indexOf('duerme') >= 0 && p) v.duerme = v.mano[0]; if (casa.indexOf('sale') >= 0) v.ini = m[tam]; if (casa.indexOf('acaba') >= 0) v.acaba = 'personaje';
+      if (casa.indexOf('alterna') >= 0) v.alterna = true; if (casa.indexOf('completa') >= 0) v.completa = true;
+      const piso = q => { if (x.t > 1 && x.tipo !== 'puntos') v.piso = Math.round(q * (.3 + .03 * x.t) / 10) * 10; };
+      if (x.tipo === 'puntos') { const q = ya ? { mejor: { pts: ya[1] } } : resolver(v); if (!q.mejor || q.mejor.pts < 60 + dif * 20) continue; v.meta = Math.round(q.mejor.pts * (.5 + dif * .05) / 10) * 10; }
+      if (ya) { v.mejor = ya[1]; piso(v.mejor); return CACHE[id] = v; }
       const q = resolver(v); if (!q.mejor) continue;
       // Que el puente no se resuelva solo y que haya que pensar
       if (x.tipo === 'puente' && !impide(v, [v.ini], v.fin) && intento < 200) continue;
-      v.mejor = q.mejor.pts; v.intento = intento; return CACHE[id] = v;
+      v.mejor = q.mejor.pts; piso(v.mejor); v.intento = intento; return CACHE[id] = v;
     }
     throw new Error('Sin viñeta para ' + id);
   }
@@ -430,7 +454,23 @@ window.HISTORIAS = {
     if (u != null && !mano.some(pega)) { const s = libres.find(pega); if (s != null) mano[Math.floor(r() * mano.length)] = s; }
     return mano;
   }
-  const API = { HILOS, LETRAS, DE, ENTRAN, NIVELES, HILO_TOMO, TIPO, cartasDe, comunes, azar, baraja, puntada, leer, impide, cumple, cerrar, resolver, vineta, estrellas, delDia, noche, manoViva };
+  // Duelo: cinco cartas para cada quien, a la vista. Pierde la hebra quien no pueda coser; la gana quien se quede sin cartas.
+  // Quien cuida el lugar mira varias jugadas adelante, y cada tomo mira más y se distrae menos
+  const DURO = [[0, .55], [1, .4], [1, .25], [2, .3], [2, .2], [3, .2], [3, .14], [4, .12], [5, .08], [6, .03]];
+  function reparto(pool, corte, r) {
+    for (;;) { const m = baraja(pool, r), a = m.slice(1, 6), b = m.slice(6, 11), u = m[0], va = x => x.filter(c => puntada({ run: [], mult: 0 }, u, c, corte)).length; if (va(a) > 1 && va(b) > 1) return { cad: [u], a, b }; }
+  }
+  const sale = (u, mano, corte) => mano.filter(c => comunes(u, c).some(h => h !== corte));
+  // Cuánto le conviene a quien juega: 1 gana, -1 pierde; si no se alcanza a ver el final, quien tenga más salidas
+  function mira(u, yo, el, corte, hondo) {
+    const op = sale(u, yo, corte); if (!op.length) return -1; if (yo.length === 1) return 1; if (!hondo) return Math.max(-.9, Math.min(.9, (op.length - sale(op[0], el, corte).length) * .15));
+    let m = -2; for (const c of op) { const v = -mira(c, el, yo.filter(x => x !== c), corte, hondo - 1); if (v > m) m = v; if (m >= 1) break; } return m;
+  }
+  function piensa(u, yo, el, corte, t, r) {
+    const op = sale(u, yo, corte); if (op.length < 2) return op.length ? op[0] : -1; const [hondo, des] = DURO[t]; if (r() < des) return op[Math.floor(r() * op.length)];
+    let m = -2, q = op[0]; for (const c of baraja(op, r)) { const v = yo.length === 1 ? 1 : -mira(c, el, yo.filter(x => x !== c), corte, hondo); if (v > m) { m = v; q = c; } } return q;
+  }
+  const API = { HILOS, LETRAS, DE, ENTRAN, NIVELES, HILO_TOMO, TIPO, cartasDe, comunes, azar, baraja, puntada, leer, impide, cumple, cerrar, resolver, vineta, estrellas, delDia, noche, manoViva, reparto, sale, piensa };
   raiz.Hilos = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -443,49 +483,49 @@ window.HILVANA_HISTORIA = {
     { t: 'La tienda que olvidó sus cuentos', lugar: 38, guarda: 1,
       abre: [['', 38, 'Retazo es un pueblo cosido con historias. Cada noche alguien cuenta una, y el pueblo aguanta otro día.'], ['', 25, 'Anoche nadie pudo terminar la suya. Las palabras tenían huecos, como un saco viejo.'], [1, 38, 'Esto no es olvido, es mordida. Toma esta aguja: tú vas a coser lo que falta.']],
       mitad: [[9, 35, 'Vi unas alas en el tren. O era mi bufanda. Anótalo como alas.'], ['', 27, 'En el mostrador queda un polvo gris. Huele a final de cuento.']],
-      reta: 'Antes de dejarte salir, demuéstrame que no coses por coser.', cierra: [[1, 38, 'Buena puntada. La que se comió los finales va para el circo. Siempre le gustaron los aplausos.']] },
+      duelo: ['Te falta calle. Pero se aprende.', 'Eso sí fue una puntada.'], reta: 'Antes de dejarte salir, demuéstrame que no coses por coser.', cierra: [[1, 38, 'Buena puntada. La que se comió los finales va para el circo. Siempre le gustaron los aplausos.']] },
     { t: 'El circo que no daba risa', lugar: 43, guarda: 0,
       abre: [['', 43, 'En el circo los payasos cuentan el chiste y se quedan callados. Nadie recuerda el remate.'], [6, 43, 'Le eché sal, le eché azúcar y lo eché de menos. Así no se cocina un chiste.'], [0, 43, 'Yo bailo porque una vez me contaron por qué. Ahora bailo y no sé por qué.']],
       mitad: [['', 18, 'La radio habla sola desde la carpa: «No me sigan. Tengo hambre, y no es de pan.»'], [0, 43, 'A mí me sonó triste. Y yo de tristeza sé bailar tres ritmos.']],
-      reta: 'Sígueme el paso. Si te tropiezas, que sea con gracia.', cierra: [[0, 43, '¡Ya me acordé! Bailaba para que alguien se riera en un mal día. Con eso me basta.']] },
+      duelo: ['¡Me toca bailar a mí!', '¡Uy! Me pisaste la cola con elegancia.'], reta: 'Sígueme el paso. Si te tropiezas, que sea con gracia.', cierra: [[0, 43, '¡Ya me acordé! Bailaba para que alguien se riera en un mal día. Con eso me basta.']] },
     { t: 'Turno de medianoche', lugar: 44, guarda: 7,
       abre: [['', 44, 'En el hospital los sustos también se enferman. Este ya no le da miedo ni a un niño.'], [7, 44, 'Perdón por aparecer. Se me perdió el final y llevo cien años en el pasillo.'], ['', 32, 'La linterna alumbra una sala vacía. En la pared, alguien mordió la palabra «descansa».']],
       mitad: [[11, 44, 'Estaba vigilando. Con los ojos cerrados se oye mejor.'], ['', 28, 'Suena un celular sin batería. Al otro lado, un aleteo.']],
       elige: ['El celular sigue sonando. ¿Qué haces?', [['Contestar', ['P', 44, 'No cuelgues. Solo quería oír cómo respira alguien que sí termina las cosas.'], ['', 44, 'Desde que contestaste, el hospital deja una línea abierta para quien no puede dormir.']],
         ['Dejarlo sonar', ['', 28, 'Sonó siete veces. En la última, una voz dijo «buenas noches» y colgó.'], [7, 44, 'El celular no volvió a sonar. Yo igual le digo buenas noches, por si acaso.']]]],
-      reta: 'Voy a tratar de asustarte. Si no me sale, finge un poquito.', cierra: [[7, 44, 'Así terminaba: alguien apaga la luz y dice buenas noches. Gracias. Buenas noches.']] },
+      duelo: ['¿Bu? ¿Funcionó? ¡Funcionó!', 'Qué susto. Y se supone que lo doy yo.'], reta: 'Voy a tratar de asustarte. Si no me sale, finge un poquito.', cierra: [[7, 44, 'Así terminaba: alguien apaga la luz y dice buenas noches. Gracias. Buenas noches.']] },
     { t: 'El tren que no llega', lugar: 35, guarda: 9,
       abre: [['', 35, 'El tren nocturno lleva tres días saliendo de la misma estación.'], [13, 19, 'El mapa está mordido. Se puede navegar sin tierra, pero no sin destino.'], ['', 36, 'En el último vagón hay arena, una maleta abierta y más polvo gris.']],
       mitad: [[4, 41, 'Vi el pueblo desde arriba. Tiene un roto enorme en la mitad.'], [9, 35, 'La encontré y la perdí en el mismo minuto. Soy un profesional muy completo.']],
-      reta: 'Te voy a interrogar. No sé cómo se hace. Empieza tú.', cierra: [[9, 35, 'Nombre en clave: la Polilla. No roba por maldad. Está buscando algo entre los cuentos.']] },
+      duelo: ['Lo anoté todo. Menos cómo lo hice.', 'Me descubriste. Era yo todo el tiempo.'], reta: 'Te voy a interrogar. No sé cómo se hace. Empieza tú.', cierra: [[9, 35, 'Nombre en clave: la Polilla. No roba por maldad. Está buscando algo entre los cuentos.']] },
     { t: 'El bosque de las frases cortadas', lugar: 45, guarda: 3,
       abre: [['', 45, 'El bosque susurra, pero solo la mitad de cada frase.'], [3, 45, 'Me jubilé para no dar explicaciones. Y mira: vengo a dar explicaciones.'], ['', 22, 'Un violín toca solo. La melodía se corta siempre en la misma nota.']],
       mitad: [['P', 45, '¿Tú también me vas a contar a medias?'], ['', 45, 'Fue la primera vez que le viste los ojos. No eran de ladrona.']],
-      reta: 'Un truco viejo: la magia es una historia que nadie interrumpió.', cierra: [[3, 45, 'Hace años empecé un cuento sobre una polilla. Nunca lo terminé. No pensé que ella se fuera a dar cuenta.']] },
+      duelo: ['Nada por aquí, y por allá un nudo.', 'Ese truco no lo conocía. Enséñamelo.'], reta: 'Un truco viejo: la magia es una historia que nadie interrumpió.', cierra: [[3, 45, 'Hace años empecé un cuento sobre una polilla. Nunca lo terminé. No pensé que ella se fuera a dar cuenta.']] },
     { t: 'El castillo de nadie', lugar: 37, guarda: 8,
       abre: [['', 37, 'Del castillo quedan una torre, una silla y un príncipe que barre.'], [8, 37, 'Todos lloraron el final de mi reino. Ahora no recuerdan cuál fue. Eso duele más.'], [14, 37, 'Yo no tengo poderes. Tengo tiempo. A veces es lo mismo.']],
       mitad: [['', 26, 'El espejo que miente dice que todo está bien. Por primera vez, alguien se lo agradece.'], [15, 37, 'Quise comprar el castillo. Me dijeron que lo que falta no tiene precio. Qué grosería tan bonita.'], [8, 37, 'Barro porque un reino limpio parece que fuera a volver.']],
       elige: ['El príncipe te ofrece la escoba. ¿Qué haces?', [['Barrer a su lado', [8, 37, 'Nunca me habían ayudado a limpiar lo que no volvió.'], [8, 37, 'Ahora barremos entre varios. Los domingos llega gente y cada quien trae su silla.']],
         ['Invitarlo a sentarse', [8, 37, 'Qué raro. El polvo se ve más bonito cuando uno no pelea con él.'], [8, 37, 'El castillo sigue lleno de polvo. Puse otra silla al lado de la mía.']]]],
-      reta: 'Pelearé con cortesía. Perder ya sé.', cierra: [[8, 37, 'El final era sencillo: la gente se fue, pero se fue junta. Cose eso. Lo demás es piedra.']] },
+      duelo: ['Perdón. Hace años que no ganaba nada.', 'Bien peleado. Yo barro los hilos.'], reta: 'Pelearé con cortesía. Perder ya sé.', cierra: [[8, 37, 'El final era sencillo: la gente se fue, pero se fue junta. Cose eso. Lo demás es piedra.']] },
     { t: 'Una nave con goteras', lugar: 41, guarda: 2,
       abre: [['', 41, 'El roto del pueblo ya se ve desde el espacio. Por ahí se escapan los nombres de las cosas.'], [2, 41, 'Calculé la tristeza del universo. Me dio fracción.'], ['', 24, 'La cámara del futuro saca una foto: el pueblo en blanco y una polilla en la mitad, llorando.']],
       mitad: [[2, 41, 'Según mis datos, ella no digiere los finales. Los prueba y no le quedan.'], [16, 41, 'Le puse alas al tractor y una canaleta a la gotera. Una de las dos funcionó, y no fue la canaleta.'], ['', 31, 'Alguien dejó un planeta de juguete en la ventana. Tiene un país que se llama Retazo.']],
-      reta: 'Iniciando duelo. Advertencia: me puedo oxidar de la emoción.', cierra: [[2, 41, 'Conclusión: no hay que detenerla. Hay que terminarla. Suena feo, pero es bonito.']] },
+      duelo: ['Victoria detectada. Sonrisa no encontrada.', 'Error 404: no encontré con qué coser.'], reta: 'Iniciando duelo. Advertencia: me puedo oxidar de la emoción.', cierra: [[2, 41, 'Conclusión: no hay que detenerla. Hay que terminarla. Suena feo, pero es bonito.']] },
     { t: 'El estadio sin goles', lugar: 47, guarda: 5,
       abre: [['', 47, 'Cuarenta mil sillas vacías y un loro narrando un partido que no existe.'], [5, 47, '¡Goool! Mentira. ¡Goool! Mentira también. Así no se puede vivir.'], [10, 47, 'Vine por la ensalada y me quedé por el silencio. Da más miedo que yo.']],
       mitad: [['', 33, 'El huevo dorado se abre en la cancha. Adentro hay una hoja: «Había una vez una polilla que…»'], [5, 47, 'Eso no lo dije yo. Y es la primera vez que eso es verdad.']],
-      reta: 'Te digo una verdad: vas a ganar. Ay, ya no sé si era mentira.', cierra: [[5, 47, 'La hoja es de ella. Es su primer renglón. No tiene más.']] },
+      duelo: ['¡Gooool! Este sí es verdad.', 'Me dejé ganar. Bueno, no. Ay.'], reta: 'Te digo una verdad: vas a ganar. Ay, ya no sé si era mentira.', cierra: [[5, 47, 'La hoja es de ella. Es su primer renglón. No tiene más.']] },
     { t: 'La biblioteca de los comienzos', lugar: 48, guarda: 12,
       abre: [['', 48, 'Los estantes están llenos de libros que empiezan muy bien.'], [12, 48, 'Aquí escondo los finales buenos. Me daba miedo contarlo. Me da miedo todo.'], ['', 21, 'Hay una caja que no se abre. Tiene tu nombre en la tapa.']],
       mitad: [[12, 48, 'La caja se abre cuando alguien termina lo que empezó. No la quemes: ya probé.'], ['', 20, 'El reloj de arena está roto. Aun así, algo se está acabando.']],
       elige: ['El dragón te muestra un final que no es tuyo. ¿Qué haces?', [['Leerlo', [12, 48, 'Ahora sabes cómo termina. Cuídalo: un final contado antes de tiempo se marchita.'], [12, 48, 'Leíste un final ajeno y no se lo contaste a nadie. Yo todavía presumo de tu silencio.']],
         ['Dejarlo cerrado', [12, 48, 'Lo dejaste cerrado. Eso también es valor, y del que a mí sí me sale.'], [12, 48, 'El libro que no abriste sigue aquí. Le puse una nota: «Reservado para quien le toque».']]]],
-      reta: 'Voy a tener valor durante tres minutos. Cuéntalos tú.', cierra: [[12, 48, 'Llévate los finales que quieras. Ella te espera arriba, donde se ve todo.']] },
+      duelo: ['¿Gané? ¿Yo? ¡Qué miedo!', 'Calma. Perder me asusta menos.'], reta: 'Voy a tener valor durante tres minutos. Cuéntalos tú.', cierra: [[12, 48, 'Llévate los finales que quieras. Ella te espera arriba, donde se ve todo.']] },
     { t: 'El último renglón', lugar: 49, guarda: 'P',
       abre: [['', 49, 'Desde la azotea se ve Retazo entero: la mitad cosida, la mitad en blanco.'], ['P', 49, 'Me inventaron una noche y se quedaron dormidos. ¿Sabes lo que es vivir en un «y entonces»?'], ['P', 49, 'Probé todos los finales del pueblo. Ninguno era de mi talla.']],
       mitad: [[1, 49, 'No subiste sin compañía. Todo el pueblo te está prestando hilo.'], [3, 49, 'Yo te empecé, Polilla, y me quedé dormido. Perdóname. Esta vez me quedo hasta el final.'], ['P', 49, 'Si me terminas mal, me quedo mal para siempre. Piénsalo.']],
-      reta: 'Cose, entonces. Voy a soltar cada puntada que no me crea.', cierra: [['P', 49, 'Espera… Esa puntada sí se siente mía.']] }
+      duelo: ['Otra historia que se queda a medias.', 'Esa no la vi venir. Ni con cuatro ojos.'], reta: 'Cose, entonces. Voy a soltar cada puntada que no me crea.', cierra: [['P', 49, 'Espera… Esa puntada sí se siente mía.']] }
   ],
   // El final lo decide quien juega: [título, qué pasa, qué había en la caja con tu nombre, la viñeta que cierra]
   pregunta: '¿Cómo termina la historia de la Polilla?',
@@ -509,6 +549,11 @@ window.HILVANA_HISTORIA = {
     ],
     cuento: [['', 32, '«Había una vez una polilla que nació en mitad de una frase. Buscó el resto en la luz, en la ropa y en la sopa.»'], ['', 43, '«Tenía hambre de finales. Se comió uno alegre, uno de miedo y uno de amor, y seguía vacía: eran de otra gente.»'], [3, 45, '«Un día supo quién la había empezado. Quiso enojarse, pero el mago lloraba como lloran quienes sí se acuerdan.»'], ['', 49, '«Entonces alguien subió a la azotea con una aguja. No traía un final. Traía tiempo, que es de lo que están hechos.»'], ['', 34, '«Y la polilla entendió que su cuento no estaba roto. Estaba abierto, como una puerta cuando esperan a alguien.»']],
     cierra: 'Ahora sí: fin. O, como decimos en Retazo, buenas noches.'
+  },
+  // Lo que comenta quien cuida el lugar al leer tu historieta, según el hilo que más usaste
+  remata: {
+    M: 'Me quedé pensando quién dejó esa pista.', R: 'Hacía días que nadie se reía así por aquí.', S: 'Voy a dormir con la luz prendida. Valió la pena.', V: 'Me hiciste viajar sin moverme de la silla.',
+    G: 'Eso no tiene explicación, y así está perfecto.', C: 'No estoy llorando. Es que se me metió un hilo.', I: 'Qué manera tan rara de resolverlo. Me gusta.', F: 'Con esa historia aquí se arma la fiesta.'
   },
   // Cómo entra cada carta en la historieta que arma el juego, según el hilo de la puntada
   empieza: ['Todo empezó así', 'Una noche cualquiera', 'Nadie lo esperaba'],
@@ -554,7 +599,7 @@ window.HILVANA_HISTORIA = {
   const POR = {}; CAMINO.forEach(o => { POR[o.clave] = o; });
   const RANGO_MAX = 50, cuesta = n => 40 + 20 * n;
   const ent = (x, a, b, d) => { x = Math.floor(Number(x)); return Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : d; };
-  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {}, dec: {}, noches: 0 });
+  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {}, dec: {}, noches: 0, abre: 0 });
   // Reconstruye el progreso solo con tipos y valores permitidos (sirve también para lo que se importa)
   function sanear(x) {
     const o = vacio(); if (!x || typeof x !== 'object') return o;
@@ -566,14 +611,15 @@ window.HILVANA_HISTORIA = {
     o.completo = x.completo === 'compra' ? 'compra' : ''; o.anuncios = ent(x.anuncios, 0, 100, 0); o.donante = ent(x.donante, 0, 1e4, 0); o.final = ent(x.final, -1, 2, -1);
     o.record = ent(x.record, 0, 1e7, 0); o.dia = ent(x.dia, 0, 99999999, 0); o.diaPts = ent(x.diaPts, 0, 1e6, 0); o.racha = ent(x.racha, 0, 1e5, 0);
     [2, 5, 8].forEach(t => { if (x.dec && x.dec[t] != null) o.dec[t] = ent(x.dec[t], 0, 1, 0); }); o.noches = ent(x.noches, 0, 5, 0);
+    o.abre = x.abre != null ? ent(x.abre, 0, 1, 0) : Object.keys(o.camp).length || Object.keys(o.equipo).length ? 1 : 0; // quien ya jugaba con todo abierto lo conserva
     if (Array.isArray(x.libro)) o.libro = x.libro.slice(-40).filter(h => h && Array.isArray(h.c)).map(h => ({ n: ent(h.n, 0, 100, 0), c: h.c.slice(0, 12).map(c => ent(c, 0, 49, 0)), h: String(h.h || '').replace(/[^MRSVGCIF]/g, '').slice(0, 12) }));
     return o;
   }
   let P = vacio(), graba = () => {};
   const cfg = () => raiz.HilvanaConfig || { canal: 'web' };
   const esPago = () => cfg().canal === 'pago';
-  // En la página y en las descargas gratis todo viene abierto; en Play y App Store se gana jugando o se compra
-  const todo = () => esPago() || cfg().canal === 'web' || !!P.completo;
+  // En la página y en las descargas gratis se gana jugando o se abre todo con un botón, sin pagar; en Play y App Store se gana o se compra
+  const todo = () => esPago() || cfg().canal === 'web' && !!P.abre || !!P.completo;
   const tiene = (tipo, id) => !!TIPOS[tipo] && (id === TIPOS[tipo].base || todo() && !!POR[tipo + ':' + id] || !!P.items[tipo + ':' + id]);
   const puesto = tipo => { const id = P.equipo[tipo]; return id && tiene(tipo, id) ? id : TIPOS[tipo].base; };
   const dar = k => { if (!POR[k] || P.items[k]) return false; P.items[k] = 1; return true; };
@@ -601,10 +647,12 @@ window.HILVANA_HISTORIA = {
     if (sku === 'completo') P.completo = 'compra'; else if ((q = /^item_(\d{1,3})$/.exec(sku)) && CAMINO[+q[1] - 1]) dar(CAMINO[+q[1] - 1].clave); else if ((q = /^donar_(1|3|5|10)$/.exec(sku))) P.donante += +q[1]; else return false;
     graba(); if (raiz.HilvanaTienda.alEntregar) raiz.HilvanaTienda.alEntregar(sku); return true;
   }
-  // Un anuncio la primera vez que se supera cada nivel: como mucho 100 por persona en toda la vida del juego
-  const tocaAnuncio = () => !esPago() && P.completo !== 'compra' && P.anuncios < 100;
+  // Solo en las tiendas. Con la red conectada, un anuncio la primera vez que se supera cada nivel (100 por persona como mucho). Sin red, la pausa
+  // del juego sale solo al cerrar cada tomo
+  const tocaAnuncio = n => (n % 10 === 0 || !!(puente() && puente().anuncio)) && !esPago() && cfg().canal !== 'web' && P.completo !== 'compra' && P.anuncios < 100;
+  const abrirTodo = v => { P.abre = v ? 1 : 0; graba(); };
   const API = { TIPOS, NOMBRES: N, CAMINO, POR, RANGO_MAX, cuesta, sanear, get P() { return P; }, cargar(x, f) { P = sanear(x); graba = () => f(P); }, guardar: () => graba(), sumar, nivel, siguiente, abierto, estrellas, tiene, puesto,
-    equipar(t, id) { if (!tiene(t, id)) return false; P.equipo[t] = id; graba(); return true; }, cambiar, todo, esPago, cobra, puente, entregar, tocaAnuncio, anuncioVisto() { P.anuncios = Math.min(100, P.anuncios + 1); graba(); } };
+    equipar(t, id) { if (!tiene(t, id)) return false; P.equipo[t] = id; graba(); return true; }, cambiar, todo, abrirTodo, esPago, cobra, puente, entregar, tocaAnuncio, anuncioVisto() { P.anuncios = Math.min(100, P.anuncios + 1); graba(); } };
   raiz.Coleccion = API; raiz.HilvanaTienda = Object.assign(raiz.HilvanaTienda || {}, { entregar });
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -671,10 +719,10 @@ window.HILVANA_HISTORIA = {
   const E = (x, y, a, b, c, w) => P(redondo(x, y, a, b), c, w);
   const C = (x, y, r, c, w, o) => o ? Z(redondo(x, y, r, r), c, o) : E(x, y, r, r, c, w);
   const rep = (n, g) => { let s = ''; for (let i = 0; i < n; i++) s += g(i); return s; };
-  const cielo = (a, b, y) => R(-10, -10, 380, 260, a) + (b ? P('M-10 ' + y + 'q70-26 130-4t120-6 130 4v' + (260 - y) + 'H-10z', b) : '');
-  const nube = (x, y, z, c) => '<g transform="translate(' + x + ' ' + y + ') scale(' + z + ')">' + P('M0 20c-14 0-14-18 0-18C4-12 26-12 30 0c14-4 20 20 4 20z', c || '#fffaf0', 3 / z) + '</g>';
-  const luna = (x, y, r) => C(x, y, r * 1.5, '#fff3c4', 0, .16) + C(x, y, r, '#fbe9a6') + C(x - r * .3, y - r * .2, r * .2, '#e6c96b', 0) + C(x + r * .3, y + r * .35, r * .14, '#e6c96b', 0);
-  const estre = (n, k, h) => rep(n, i => { const x = (i * 67 + k * 31) % 356, y = (i * 41 + k * 17) % (h || 100); return Z('M' + x + ' ' + (y - 3.500) + 'l1.200 2.300 2.300 1.200-2.300 1.200-1.200 2.300-1.200-2.300-2.300-1.200 2.300-1.200z', '#fff3c4'); });
+  const cielo = (a, b, y) => '<g class="ci">' + R(-10, -10, 380, 260, a) + '</g>' + (b ? P('M-10 ' + y + 'q70-26 130-4t120-6 130 4v' + (260 - y) + 'H-10z', b) : '');
+  const nube = (x, y, z, c) => '<g class="ci" transform="translate(' + x + ' ' + y + ') scale(' + z + ')">' + P('M0 20c-14 0-14-18 0-18C4-12 26-12 30 0c14-4 20 20 4 20z', c || '#fffaf0', 3 / z) + '</g>';
+  const luna = (x, y, r) => '<g class="lu">' + C(x, y, r * 1.5, '#fff3c4', 0, .16) + C(x, y, r, '#fbe9a6') + C(x - r * .3, y - r * .2, r * .2, '#e6c96b', 0) + C(x + r * .3, y + r * .35, r * .14, '#e6c96b', 0) + '</g>';
+  const estre = (n, k, h) => '<g class="ci">' + rep(n, i => { const x = (i * 67 + k * 31) % 356, y = (i * 41 + k * 17) % (h || 100); return Z('M' + x + ' ' + (y - 3.500) + 'l1.200 2.300 2.300 1.200-2.300 1.200-1.200 2.300-1.200-2.300-2.300-1.200 2.300-1.200z', '#fff3c4'); }) + '</g>';
   const pino = (x, y, h, c, d) => R(x - h * .05, y - h * .16, h * .1, h * .17, '#5a3a24') + P('M' + f(x) + ' ' + f(y - h) + 'l' + f(h * .17) + ' ' + f(h * .34) + 'h' + f(-h * .07) + 'l' + f(h * .15) + ' ' + f(h * .26) + 'h' + f(-h * .08) + 'l' + f(h * .14) + ' ' + f(h * .26) + 'h' + f(-h * .62) + 'l' + f(h * .14) + ' ' + f(-h * .26) + 'h' + f(-h * .08) + 'l' + f(h * .15) + ' ' + f(-h * .26) + 'h' + f(-h * .07) + 'z', c) + Z('M' + f(x) + ' ' + f(y - h * .94) + 'l' + f(h * .13) + ' ' + f(h * .27) + 'h' + f(-h * .06) + 'l' + f(h * .14) + ' ' + f(h * .26) + 'h' + f(-h * .08) + 'l' + f(h * .14) + ' ' + f(h * .23) + 'h' + f(-h * .27) + 'z', d);
   const libros = (x, y, w, h, k) => { const col = ['#c9402f', '#2f7f86', '#e2a33a', '#57429e', '#3f8f52', '#f1e0b8', '#a3243b']; let s = '', q = 0, i = k; while (q < w - 5) { const a = Math.min(w - q, 6 + (i * 5) % 7), b = h * (.66 + (i * 7 % 5) * .075); s += R(x + q, y + h - b, a, b, col[i % 7], 2); q += a; i++; } return s; };
   const ventana = (x, y, w, h, c) => R(x, y, w, h, c) + L('M' + (x + w / 2) + ' ' + y + 'v' + h + 'M' + x + ' ' + (y + h / 2) + 'h' + w, T, 2);
@@ -721,6 +769,8 @@ window.HILVANA_HISTORIA = {
     if (!X[i]) return ''; const v = (n | 0) % 7;
     return '<svg x="0" y="0" width="' + W + '" height="' + Y + '" viewBox="' + VISTA[v % 4] + '" preserveAspectRatio="xMidYMax slice"><g stroke-linejoin="round"' + (v > 3 ? ' transform="translate(360 0) scale(-1 1)"' : '') + '>' + lugar(i) + '</g></svg>';
   }
+  // Dónde queda en la viñeta un punto del lugar (lo usa luz.js para saber de dónde viene el sol)
+  const encuadre = (W, Y, n, [x, y]) => { const v = (n | 0) % 7, [a, b, w, h] = VISTA[v % 4].split(' ').map(Number), z = Math.max(W / w, Y / h); return [W / 2 + ((v > 3 ? 360 - x : x) - a - w / 2) * z, Y - (b + h - y) * z]; };
   // ---------- los 17 personajes y la Polilla en medio cuerpo (caja de 130 × 170, cortados por el borde de abajo) ----------
   // En Retazo todos tienen algo remendado, y ninguno tiene los mismos ojos ni la misma cabeza
   const ROJO = '#c62f2b';
@@ -832,17 +882,19 @@ window.HILVANA_HISTORIA = {
   // Cada figura se dibuja una vez. Alrededor lleva su recorte de tela clara con sombra y el hilván que la pega a la página
   const FIG = {};
   const fig = i => { if (!FIG[i]) { silu = ''; tela = false; const g = G[i](); FIG[i] = { g, s: silu }; } return FIG[i]; };
-  function figura(i, x, y, z, volteada) {
+  // Ánimo: 1 celebra (se empina y le saltan retazos), -1 se rinde (se ladea, con su nube y su gota)
+  const ANIMO = { '1': () => P('M14 26l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z', '#f9d35a', 2.4) + P('M112 6l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z', '#f9d35a', 2.4) + P('M120 52l8 4-4 8-8-4z', '#62ad62', 2) + P('M4 66l8-3 3 8-8 3z', '#4f8fc0', 2) + L('M38 8l-6-10M66 0v-11M94 6l6-10', ROJO, 4), '-1': () => P('M40 2c-12 0-12-15 0-15 4-13 24-13 28 0 13-3 18 15 4 15z', '#aab2bd', 2.6) + L('M46 9l-3 8M57 9l-3 8M68 9l-3 8', '#4f8fc0', 3) + P('M110 44c-8 13 9 13 0 0z', '#abdcec', 2.4) };
+  function figura(i, x, y, z, volteada, animo) {
     const { g, s } = fig(i), b = (c, w, m) => '<path d="' + s + '" fill="' + (m ? 'none' : c) + '" stroke="' + c + '" stroke-width="' + w + '"' + (m || '') + '/>';
-    return '<g transform="translate(' + f(volteada ? x + 130 * z : x) + ' ' + f(y) + ') scale(' + f(volteada ? -z * 100 : z * 100) / 100 + ' ' + f(z * 100) / 100 + ')" stroke-linejoin="round" stroke-linecap="round">' + b(T, 13, ' opacity=".38" transform="translate(' + (volteada ? -3 : 3) + ' 4)"') + b('#fbf0d6', 13) + '<path d="' + s + '" fill="none" stroke="' + ROJO + '" stroke-width="9" stroke-dasharray="6 5" stroke-linecap="butt"/>' + b('#fbf0d6', 6.4) + g + '</g>';
+    return '<g class="fi" transform="translate(' + f(volteada ? x + 130 * z : x) + ' ' + f(y) + ') scale(' + f(volteada ? -z * 100 : z * 100) / 100 + ' ' + f(z * 100) / 100 + ')" stroke-linejoin="round" stroke-linecap="round">' + (animo ? '<g transform="' + (animo > 0 ? 'rotate(-4 65 170) translate(0 -3)' : 'rotate(7 65 170) translate(0 11)') + '">' : '') + b(T, 13, ' opacity=".38" transform="translate(' + (volteada ? -3 : 3) + ' 4)"') + b('#fbf0d6', 13) + '<path d="' + s + '" fill="none" stroke="' + ROJO + '" stroke-width="9" stroke-dasharray="6 5" stroke-linecap="butt"/>' + b('#fbf0d6', 6.4) + g + (animo ? '</g>' + ANIMO[animo]() : '') + '</g>';
   }
   const busto = i => '<svg class="busto" viewBox="4 -2 122 122" aria-hidden="true"><g stroke-linejoin="round" stroke-linecap="round">' + fig(i).g + '</g></svg>';
   const cosa = i => i > 16 && i < 34 || i > 53 && i < 58;
   // Un trozo de tela detrás de la figura: así ninguna carta lleva fondo de plantilla
   const FONDO = ['#f0b48a', '#9ec9c4', '#f2cf7a', '#c4b1de', '#a9c4e4', '#e9a5a0', '#bcd19a'];
   function muestra(i) {
-    if (X[i]) return escena(i, 130, 130, 0).replace('<svg ', '<svg class="busto" '); const n = i === 'P' || i === 'Pf' ? 3 : +i, c = FONDO[(n * 3 + (n > 16 ? 2 : 0)) % 7];
-    return '<svg class="busto" viewBox="' + (cosa(n) ? '4 2 122 126' : '2 0 126 118') + '" preserveAspectRatio="xMidYMax" aria-hidden="true"><path fill="' + c + '" d="M-300-300h730v730h-730z"/><path fill="url(#te-' + ESTAMPA[n % 8] + 'n)" opacity=".13" d="M-300-300h730v730h-730z"/>' + (cosa(n) ? figura(i, 13, -23, .8) : figura(i, 0, 2, 1)) + '</svg>';
+    if (X[i]) return '<svg class="busto" data-luz="c|' + i + '" viewBox="0 0 130 130">' + escena(i, 130, 130, 0) + '</svg>'; const n = i === 'P' || i === 'Pf' ? 3 : +i, c = FONDO[(n * 3 + (n > 16 ? 2 : 0)) % 7];
+    return '<svg class="busto" data-luz="c|' + i + '" viewBox="' + (cosa(n) ? '4 2 122 126' : '2 0 126 118') + '" preserveAspectRatio="xMidYMax" aria-hidden="true"><path fill="' + c + '" d="M-300-300h730v730h-730z"/><path fill="url(#te-' + ESTAMPA[n % 8] + 'n)" opacity=".13" d="M-300-300h730v730h-730z"/>' + (cosa(n) ? figura(i, 13, -23, .8) : figura(i, 0, 2, 1)) + '</svg>';
   }
   // ---------- el nombre: siete letras de siete telas, y un hilo que las atraviesa por encima y por debajo ----------
   const LETRAS = [['M4 14l21-5 2 35 17-2-2-33 21-1 4 94-21 4-2-39-16 2 2 38-22 2z', '#dc4a36'], ['M80 11l22 2-3 95-23-2z', '#f2b63c'], ['M114 13l22-4 1 72 31-4 2 25-55 6z', '#4f8fc0'], ['M164 9l24-2 12 54 15-55 23 6-26 96-24-1z', '#62a862'], ['M232 106l23-97 28 1 22 94-23 4-4-20-19 1-4 19z', '#8a63b8'], ['M314 10l21-2 22 48-1-48 22 1 3 98-21 1-22-50 3 51-24 1z', '#ee8f3a'], ['M390 104l22-94 27-2 24 94-23 5-5-21-18 2-4 18z', '#2f8a8a']];
@@ -862,7 +914,7 @@ window.HILVANA_HISTORIA = {
     let n = 0; const s = (trazos.match(/<(path|circle|rect|ellipse)[^>]*\/>/g) || []).map(t => { const c = PAL[k[n++]]; return c && t.indexOf('class="r"') < 0 ? t.replace('/>', ' fill="' + c + '"/>') : ''; }).join('');
     return '<g class="kf">' + (MAS[i] ? '<path d="' + MAS[i] + '" fill="' + PAL.j + '"/>' : '') + s + '</g>';
   }
-  window.Escenas = { telas, mano, mezcla, claro, T, lugar, hay: i => !!X[i], persona: i => !!G[i], cosa, escena, figura, busto, muestra, logo, color };
+  window.Escenas = { telas, mano, mezcla, claro, T, lugar, hay: i => !!X[i], persona: i => !!G[i], cosa, escena, encuadre, figura, busto, muestra, logo, color };
 })();
 
 /* HILVANA · Cómic (2.2): viñetas, símbolos de los hilos, reversos, retratos, golpes y logotipo. Todo vectorial y propio.
@@ -885,13 +937,13 @@ window.HILVANA_HISTORIA = {
   const simbolo = h => '<svg class="sim h-' + h + '" viewBox="0 0 24 24" aria-hidden="true">' + SIM[h] + '</svg>';
   let uid = 0;
   // Una viñeta: el lugar atrás y alguien adelante. quien: carta, 'P' o '' (nadie). Si no hay lugar, detrás va un retazo de tela del color del tomo
-  function vineta(quien, escena, sem, an, al, tam) {
+  function vineta(quien, escena, sem, an, al, tam, animo) {
     const r = H.azar((sem || 1) * 97 + 13), W = an || 320, Y = al || 200, lugar = Es.hay(escena); r(); r(); let s = '<rect class="v-f" width="' + W + '" height="' + Y + '"/>';
     if (lugar) s += Es.escena(escena, W, Y, sem || 0);
     else { const q = W * (.3 + r() * .3), e = 'rvlfe'[Math.floor(r() * 5)], d = Es.mano('M' + f(q) + ' -8L' + (W + 8) + ' -8V' + (Y + 8) + 'L' + f(q - W * .18) + ' ' + (Y + 8) + 'z', 3).d, b = Es.mano('M-8 ' + f(Y * .84) + 'L' + (W + 8) + ' ' + f(Y * .8) + 'V' + (Y + 8) + 'H-8z', 3).d; s += '<rect width="' + W + '" height="' + Y + '" fill="url(#te-' + e + 'n)" opacity=".12"/><path class="v-a" d="' + d + '"/><path class="v-p" d="' + d + '"/><path class="v-s" d="' + b + '"/><path class="v-p v-q" d="' + b + '"/>'; }
-    const pinta = (q, medio) => { const z = Math.min(Y * (tam || .93) / 170, W * .86 / 130), a = 130 * z, zq = r() < .5; s += Es.figura(q, medio ? (W - a) / 2 : zq ? W * .04 : W * .96 - a, Y - 170 * z, z, q !== 'P' && !Es.cosa(q) && !zq); };
+    const pinta = (q, medio) => { const z = Math.min(Y * (tam || .93) / 170, W * .86 / 130), a = 130 * z, zq = r() < .5; s += Es.figura(q, medio ? (W - a) / 2 : zq ? W * .04 : W * .96 - a, Y - 170 * z, z, q !== 'P' && !Es.cosa(q) && !zq, animo); };
     if (quien !== '') pinta(quien); else if (Es.persona(escena)) pinta(escena, 1);
-    return '<svg class="vin" viewBox="0 0 ' + W + ' ' + Y + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg>';
+    return '<svg class="vin" data-luz="v|' + (lugar ? escena : -1) + '|' + (sem || 0) + '|' + quien + '|' + (tam || '') + '|' + (lugar ? '' : escena) + '|' + (animo || '') + '" viewBox="0 0 ' + W + ' ' + Y + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg>';
   }
   // Reversos: el mismo tamaño de la carta, con un motivo que se repite
   const MOT = {

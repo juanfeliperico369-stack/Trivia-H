@@ -1,10 +1,10 @@
 # HILVANA · Plan de lanzamiento por etapas
 
-*Versión 2.2.1 · 28 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
+*Versión 3.0.0 · 29 de diciembre de 2026. Quién hace qué: 👤 tú · 🤖 la IA. Cada etapa empieza cuando la anterior cumple su señal, no por fecha.*
 
 ## Lo esencial
 
-1. Probar la 2.0 con gente real y corregir.
+1. Probar la 3.0 con gente real y corregir.
 2. Página oficial y descargas gratis.
 3. Google Play, que tarda por la prueba cerrada.
 4. Steam, solo si la gente vuelve a jugar.
@@ -32,7 +32,7 @@
 
 ## Etapa 1 · Página oficial y comunidad (meses 1 y 2)
 
-- La página, la APK y los programas de Windows, Mac y Linux, gratis y con todo abierto.
+- La página, la APK y los programas de Windows, Mac y Linux, gratis y sin anuncios: todo se gana jugando, o se abre con un botón.
 - Subirlo también a itch.io.
 - Un enlace para donar. Se pone en `juego/config.js` y el botón aparece solo.
 - El plan de `docs/COMUNIDAD.md`.
@@ -46,7 +46,7 @@
 | Cuenta de desarrollador (25 USD, una vez) y verificación de identidad | 👤 |
 | Prueba cerrada: 12 personas inscritas durante 14 días seguidos, si la cuenta es personal | 👤 |
 | Cuenta de AdMob y de pagos, y crear los productos de la tabla de abajo | 👤 |
-| Paquete AAB (`bash tools/aab.sh`) | ✅ listo y firmado |
+| Paquete AAB (`bash tools/aab.sh`) | ✅ firmado y para Android 36 (3.0.0); falta probarlo en un celular |
 | Conectar anuncios y compras | 🤖 cuando existan las cuentas |
 | Ficha en 10 idiomas (`docs/FICHA-TIENDAS.md`), capturas (`node tools/capturas.js`) y política de privacidad | ✅ listas, 👤 sube |
 | Video corto | 🤖 cuando el autor diga |
@@ -57,6 +57,7 @@
 
 ## Etapa 3 · Steam (página en el mes 4 o 5, venta en el mes 7)
 
+- **Antes de abrir la ficha, declarar la IA.** 👤 Steam pide decir qué contenido que llega al jugador (dibujos, textos, traducciones, música) se hizo con IA. Las ayudas para programar no cuentan. Hay que decir la verdad: el repositorio muestra que se trabajó con IA. Epic, Google y Apple se revisan al llenar cada ficha.
 - Abrir la página «Próximamente» apenas haya video. Cuesta 100 USD.
 - Demo para un Steam Next Fest: los dos primeros tomos y el modo Clásico.
 - Salir con 10 % de descuento la primera semana.
@@ -96,7 +97,7 @@
 
 ## Texto corto para las fichas
 
-> **HILVANA.** Algo se está comiendo los finales de los cuentos. Toma la aguja y cose una carta con otra: perro bailarín, tren nocturno, carta sin remitente. Cien niveles en un cómic que cambia de color con cada tomo, y cinco modos para inventar historias con tu gente contra el reloj. Sin internet y sin cuenta.
+> **HILVANA.** Algo se está comiendo los finales de los cuentos. Toma la aguja y cose una carta con otra: perro bailarín, tren nocturno, carta sin remitente. Cien niveles en un cómic que cambia de color con cada tomo, y seis modos para inventar historias con tu gente contra el reloj. Sin internet y sin cuenta.
 
 ## Riesgos
 

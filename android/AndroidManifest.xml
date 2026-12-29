@@ -10,6 +10,7 @@
         android:fullBackupContent="false"
         android:usesCleartextTraffic="false"
         android:hardwareAccelerated="true"
+        android:enableOnBackInvokedCallback="true"
         android:appCategory="game"
         android:theme="@style/Tema">
         <activity
