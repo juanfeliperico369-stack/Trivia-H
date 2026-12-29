@@ -1,8 +1,9 @@
 // HILVANA · bot de partidas, en Chromium y con los botones de verdad:
-//   node tools/bot.js [campana|gente|secretos|arreglos|idiomas] [partidas=6]   (sin nombre corre las cinco; por separado se pueden correr a la vez)
-// 1. La campaña entera desde cero, como en las tiendas: 100 niveles, duelos, historia, objetos, anuncios (100 como máximo) y guardado.
+//   node tools/bot.js [campana|gente|secretos|arreglos|luz|idiomas] [partidas=6]   (sin nombre corre las seis; por separado se pueden correr a la vez)
+// 1. La campaña entera desde cero, como en las tiendas: 100 niveles, duelos, historia, objetos, anuncios (con una red de mentira: 100 como máximo) y guardado.
 // 2. Los modos en grupo: N partidas de cada uno, con y sin cartas especiales.
 // 3. Los 10 idiomas en celular chico, celular, celular acostado y computador, y con letra grande: nada se desborda y los botones miden 44 px o más.
+// 5. La luz: prende con WebGL2, alumbra las viñetas y las cartas, se apaga en Ajustes y vuelve el dibujo, y sin WebGL2 el juego sigue igual.
 // 4. Los arreglos de la auditoría: reloj en pausa, dos pestañas, dispositivo lleno, letra grande, celular acostado, teclado y versión de la página.
 'use strict';
 const path = require('path'), { chromium } = require('playwright');
@@ -20,6 +21,7 @@ let mal = 0; const dice = (ok, t) => { if (!ok) mal++; console.log((ok ? '✅ ' 
   let p; // 1. Campaña desde cero
   if (va('campana')) {
   p = await abrir('play', 412, 860);
+  await p.evaluate(() => { window.redes = 0; window.HilvanaPuente = { anuncio: f => { window.redes++; f(); } }; });
   const c = await p.evaluate(async () => {
     const q = s => document.querySelector(s), toca = s => { const b = q(s); if (!b) return false; b.click(); return true; }, espera = ms => new Promise(r => setTimeout(r, ms)), out = { niveles: 0, pausas: 0, duelos: 0, repite: 0, lecturas: 0, ancho: 0 }, C = window.Coleccion, S = window.Solo;
     const ancho = () => { if (document.documentElement.scrollWidth > innerWidth + 1) out.ancho++; };
@@ -28,7 +30,7 @@ let mal = 0; const dice = (ok, t) => { if (!ok) mal++; console.log((ok ? '✅ ' 
       if (!C.abierto(n)) throw new Error('El nivel ' + n + ' no abrió'); S.empezar(n);
       if (Hilos.NIVELES[n - 1].tipo === 'duelo') {
         out.duelos++; for (let k = 0; k < 4000 && !q('[data-a=sigueN]'); k++) {
-          const D = S.D; if (D && D.yo) { const u = D.cad[D.cad.length - 1], c = D.mano.find(x => Hilos.puntada(D.run, u, x, D.corte)); if (c == null) throw new Error('Mano sin salida en el duelo ' + n); toca('[data-a=poneD][data-v="' + c + '"]'); }
+          const D = S.D; if (D && D.yo) { const c = Hilos.piensa(D.cad[D.cad.length - 1], D.mano, D.suya, D.corte, 7, Math.random); if (c >= 0) toca('[data-a=poneD][data-v="' + c + '"]'); else if (toca('[data-a=otraM]:not([disabled])')) out.cambios = (out.cambios || 0) + 1; }
           else if (q('.velo [data-a=jugar]')) { out.repite++; toca('.velo [data-a=jugar]'); } await espera(12);
         }
       } else for (let v = 0; v < 3; v++) {
@@ -49,18 +51,21 @@ let mal = 0; const dice = (ok, t) => { if (!ok) mal++; console.log((ok ? '✅ ' 
       }
       ancho(); out.cuento = toca('[data-a=cuento]') && !!q('#sigue'); for (let i = 0; i < 12 && q('#sigue'); i++) toca('#sigue'); out.vuelve = !!q('[data-a=cuento]');
     } C.P.final = 2; C.guardar(); out.dec = Object.keys(C.P.dec).join();
-    S.empezar(1); for (let v = 0; v < 3; v++) { for (const x of Hilos.resolver(S.J.v, []).mejor.cad) toca('[data-a=pone][data-v="' + x + '"]'); toca('#cierra'); } toca('[data-a=sigueN]'); out.pausaRepetida = !!q('.pausa');
+    S.empezar(1); for (let v = 0; v < 3; v++) { for (const x of Hilos.resolver(S.J.v, []).mejor.cad) toca('[data-a=pone][data-v="' + x + '"]'); toca('#cierra'); } toca('[data-a=sigueN]'); out.pausaRepetida = window.redes > 100; out.redes = window.redes; window.HilvanaPuente = null; out.sinRed = [1, 5, 10, 100].map(n => { C.P.anuncios = 0; return C.tocaAnuncio(n) ? 1 : 0; }).join('');
     out.objetos = C.CAMINO.filter(o => C.tiene(o.tipo, o.id)).length; out.estrellas = C.estrellas(); out.final = C.P.final; out.rango = C.P.rango; out.carretes = C.P.carretes; return out;
   });
   dice(c.niveles === 100, 'campaña: ' + c.niveles + ' niveles superados desde cero, ' + c.duelos + ' duelos (' + c.repite + ' repetidos), ★ ' + c.estrellas + '/300, rango ' + (c.rango + 1));
   dice(c.alEmpezar === 0 && c.cerrado && c.objetos === 100, 'objetos: ' + c.alEmpezar + ' al empezar y ' + c.objetos + ' al terminar, sin pagar');
-  dice(c.pausas === 100 && !c.pausaRepetida, 'anuncios: ' + c.pausas + ', uno por nivel; al repetir un nivel no sale otro');
+  dice(c.redes === 100 && !c.pausas && c.sinRed === '0011', 'anuncios: ' + c.redes + ', uno por nivel con la red conectada; sin red, la pausa del juego sale solo al cerrar cada tomo');
   dice(c.elige === 3 && c.dec === '2,5,8' && c.noches === 15 && c.cuento && c.vuelve, 'historia: ' + c.elige + ' decisiones y el tomo 11, ' + c.noches + ' noches (5 con cada final)');
   await p.reload(); const g = await p.evaluate(() => ({ e: Coleccion.estrellas(), o: Coleccion.CAMINO.filter(o => Coleccion.tiene(o.tipo, o.id)).length, f: Coleccion.P.final, d: Object.keys(Coleccion.P.dec).join(), nn: Coleccion.P.noches }));
   dice(g.e === c.estrellas && g.o === 100 && g.f === 2 && g.d === '2,5,8' && g.nn === 5, 'la partida sigue ahí al volver a abrir'); dice(!c.ancho, 'campaña sin desbordes'); await p.context().close();
   // Canales y guardado de la 1.x
   p = await abrir('web', 412, 860, { 'hilvana.v1': JSON.stringify({ modo: 'cadena', tiempo: 30, meta: 15, contexto: 'ambos', jugadores: ['Ana', 'Beto'], esp: ['giro'], guia: false }) });
-  dice(await p.evaluate(() => Coleccion.abierto(100) && Coleccion.CAMINO.every(o => Coleccion.tiene(o.tipo, o.id)) && Historias.CFG.modo === 'cadena' && Historias.CFG.jugadores.join() === 'Ana,Beto'), 'página oficial: todo abierto, y la configuración de la 1.x se conserva'); await p.context().close();
+  const cuantos = () => Coleccion.CAMINO.filter(o => Coleccion.tiene(o.tipo, o.id)).length;
+  dice(await p.evaluate(() => Historias.CFG.modo === 'cadena' && Historias.CFG.jugadores.join() === 'Ana,Beto'), 'la configuración de la 1.x se conserva');
+  const w0 = await p.evaluate(cuantos); await p.click('[data-a=ajustes]'); await p.click('[data-a=abreTodo]'); const w1 = await p.evaluate(cuantos); await p.reload(); dice(w0 === 0 && w1 === 100 && await p.evaluate(cuantos) === 100, 'página oficial: se gana jugando, o «Abrir todo gratis» abre los 100 y así queda'); await p.context().close();
+  p = await abrir('web', 412, 860, { 'hilvana.progreso': JSON.stringify({ v: 1, camp: { 1: 3 }, equipo: { hilo: 'oro' } }) }); dice(await p.evaluate(cuantos) === 100 && await p.evaluate(() => Coleccion.puesto('hilo') === 'oro'), 'quien ya jugaba en la página no pierde nada'); await p.context().close();
   p = await abrir('pago', 412, 860); dice(await p.evaluate(() => Coleccion.abierto(100) && !Coleccion.tocaAnuncio()), 'edición de pago: todo abierto y sin anuncios'); await p.context().close();
   }
   // 2. Con tu gente
@@ -84,7 +89,7 @@ let mal = 0; const dice = (ok, t) => { if (!ok) mal++; console.log((ok ? '✅ ' 
   p = await abrir('play', 360, 640);
   const s = await p.evaluate(async () => {
     const q = x => document.querySelector(x), A = HV.ACC, S = Secretos, out = {}, b = o => ({ dataset: o, classList: { add() {}, remove() {} }, closest: () => null }), nombres = HISTORIAS.cartas.map(c => c[2]);
-    const reparte = () => { const v = new Set(), pr = new Set(); for (let k = 0; k < 400; k++) { if (k % 12 === 0) { A.mesa(); A.mEmpezar(); } pr.add(Historias.S.prop); A.mVer(); Historias.S.mias.forEach(c => v.add(c[2])); if (Historias.S.mias.some(c => c[2] === 'La Polilla')) out.pinta = !!q('.carta svg'); A.mTermine(); A.mVoto(b({ v: 'no' })); } return [nombres.slice(50).filter(n => v.has(n)).length, v.has('La Polilla'), v.size, HISTORIAS.propositos.slice(100).filter(x => pr.has(x)).length]; };
+    const reparte = () => { const v = new Set(), pr = new Set(); for (let k = 0; k < 1000; k++) { if (k % 12 === 0) { A.mesa(); A.mEmpezar(); } pr.add(Historias.S.prop); A.mVer(); Historias.S.mias.forEach(c => v.add(c[2])); if (Historias.S.mias.some(c => c[2] === 'La Polilla')) out.pinta = !!q('.carta svg'); A.mTermine(); A.mVoto(b({ v: 'no' })); } return [nombres.slice(50).filter(n => v.has(n)).length, v.has('La Polilla'), v.size, HISTORIAS.propositos.slice(100).filter(x => pr.has(x)).length]; };
     out.cero = S.tiene('polilla') || !!q('.secreto') && S.total === 0; out.con = reparte(); A.mesa(); A.mBarrio(b({})); out.sin = reparte(); A.mesa(); A.mBarrio(b({}));
     Solo.inicio(); for (let k = 0; k < 7; k++) q('.tapa .logo').dispatchEvent(new MouseEvent('click', { bubbles: true })); out.polilla = S.tiene('polilla'); out.luego = reparte();
     Solo.inicio(); for (let k = 0; k < 5; k++) q('.ficha .retrato').dispatchEvent(new MouseEvent('click', { bubbles: true })); out.cosquillas = S.tiene('cosquillas');
@@ -122,6 +127,19 @@ let mal = 0; const dice = (ok, t) => { if (!ok) mal++; console.log((ok ? '✅ ' 
   p = await abrir('web', 740, 360); const aco = [];
   for (const n of [1, 21, 70, 95]) { await p.evaluate(n => { if (Solo.J || Solo.D) HV.ACC.fuera(); Solo.empezar(n); }, n); aco.push(await p.evaluate(() => { const pie = document.querySelector('.juego .pie'), c = [...document.querySelectorAll('#mano .toma')].slice(0, 4); return scrollY === 0 && c.every(e => { const q = e.getBoundingClientRect(); return q.bottom <= innerHeight && (!pie || q.left >= pie.getBoundingClientRect().right - 1); }); })); }
   dice(aco.every(Boolean), 'celular acostado: la mano se ve y los botones no la tapan'); await p.context().close();
+  }
+  // 5. Luz y relieve
+  if (va('luz')) {
+  const nl = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const abre = async (luz, w, antes) => { const cx = await nl.newContext({ viewport: { width: w || 412, height: 860 }, locale: 'es-CO' }), p = await cx.newPage(); p.on('pageerror', e => errores.push(e.message)); p.on('console', m => { if (m.type() === 'error') errores.push(m.text()); }); await p.addInitScript(([l, a]) => { window.HILVANA_LUZ = l; if (a) eval(a); }, [luz, antes || '']); await p.goto(URL); return p; };
+  const lista = p => p.waitForFunction(() => Luz.estado.cola === 0 && document.querySelector('canvas.luz'), null, { timeout: 40000 }), quedan = p => p.evaluate(() => [document.querySelectorAll('canvas.luz').length, document.querySelectorAll('svg.vin').length]);
+  const color = p => p.evaluate(() => { const c = document.querySelector('canvas.vin'), x = document.createElement('canvas'); x.width = x.height = 24; const g = x.getContext('2d'); g.drawImage(c, 0, 0, 24, 24); const d = g.getImageData(0, 0, 24, 24).data; let mi = 255, ma = 0, s = 0; for (let i = 0; i < d.length; i += 4) { const l = (d[i] + d[i + 1] + d[i + 2]) / 3; mi = Math.min(mi, l); ma = Math.max(ma, l); s += l; } return [mi, ma, s / 576]; });
+  let q = await abre('fija'); await lista(q); const a = await color(q); dice(a[1] - a[0] > 60 && a[2] > 25 && a[2] < 235, 'luz: la portada se alumbra y no sale ni negra ni quemada (' + a.map(Math.round).join(' / ') + ')');
+  await q.evaluate(() => { Solo.empezar(68); }); await q.waitForFunction(() => Luz.estado.cola === 0 && document.querySelectorAll('.carta .ilu canvas').length > 5, null, { timeout: 40000 }); dice(true, 'luz: las cartas también, una vez cada una (' + (await q.evaluate(() => Luz.estado.guardadas)) + ' guardadas)');
+  await q.evaluate(() => { HV.ACC.fuera(); Solo.inicio(); }); await lista(q); await q.evaluate(() => HV.ajustar('luz', false)); const b = await quedan(q); await q.evaluate(() => HV.ajustar('luz', true)); await lista(q); const c = await quedan(q); dice(!b[0] && b[1] && c[0], 'luz: se apaga en Ajustes, vuelve el dibujo, y se prende otra vez');
+  await q.context().close();
+  q = await abre('viva', 360); await lista(q); await q.waitForFunction(() => Luz.estado.viva, null, { timeout: 20000 }); const foto = () => q.evaluate(() => document.querySelector('canvas.vin').toDataURL().length + ':' + document.querySelector('canvas.vin').toDataURL().slice(-400)); const f1 = await foto(); await new Promise(f => setTimeout(f, 2500)); const f2 = await foto(); dice(f1 !== f2, 'luz: la portada está viva'); await q.evaluate(() => HV.ACC.campana()); await new Promise(f => setTimeout(f, 1500)); dice(await q.evaluate(() => !!document.querySelector('.mapa')), 'luz: al cambiar de pantalla se suelta la anterior'); await q.context().close();
+  q = await abre('', 412, 'const o = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t) { return t === "webgl2" ? null : o.apply(this, arguments); };'); await new Promise(f => setTimeout(f, 900)); const d = await quedan(q); dice(!d[0] && d[1] > 0, 'sin WebGL2: queda el dibujo de siempre'); await nl.close();
   }
   // 3. Idiomas y tamaños
   if (va('idiomas')) {

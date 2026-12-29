@@ -27,7 +27,7 @@
   function tienda() {
     const web = G.canal === 'web', pago = C.esPago(), lista = Object.entries(G.tiendas);
     ver('<div class="pag tienda-p">' + barra(T('Tienda'), U.carretes()) + K.vineta(1, 38, 6, 360, 180) +
-      (web ? '<section class="marco of"><h3>' + esc(T('Aquí todo está abierto')) + '</h3><p>' + esc(T('En la página oficial y en sus descargas el juego es gratis y completo. Los cien objetos ya son tuyos.')) + '</p>' + btn('abrir', esc(T('Descargar para Windows, Mac o Linux')), 'hilo', G.descargas) + '</section>' :
+      (web ? '<section class="marco of"><h3>' + esc(T('Aquí todo es gratis')) + '</h3><p>' + esc(C.todo() ? T('En la página oficial y en sus descargas el juego es gratis y completo. Tienes todo abierto.') : T('Cada nivel de la campaña te da un objeto. Si prefieres no esperar, abre todo de una vez: no cuesta nada.')) + '</p>' + (C.todo() ? '' : btn('abreTodo', esc(T('Abrir todo gratis')), '')) + btn('abrir', esc(T('Descargar para Windows, Mac o Linux')), 'hilo', G.descargas) + '</section>' :
         pago || C.P.completo ? '<section class="marco of"><h3>' + esc(T('Tienes el juego completo')) + '</h3><p>' + esc(T('Todo abierto, sin anuncios, para siempre. Gracias.')) + '</p></section>' :
           '<section class="marco of"><h3>' + esc(T('Todo abierto')) + ' · ' + esc(G.precio) + '</h3><p>' + esc(T('Los cien objetos, los diez tomos y sin anuncios. Se paga una sola vez.')) + '</p>' + btn('compra', esc(T('Abrir todo')) + ' · ' + esc(G.precio), 'hilo', 'completo') + btn('restaura', esc(T('Ya lo compré')), 'sec') + '</section><section class="marco of"><h3>' + esc(T('O gánalo jugando')) + '</h3><p>' + esc(T('Cada nivel de la campaña da un objeto. Al terminarla lo tienes todo sin pagar nada.')) + '</p>' + btn('coleccion', esc(T('Ver la colección')), '') + '</section>') +
       (pago ? '' : G.canal !== 'web' ? '<section class="marco of"><h3>' + esc(T('Donar')) + '</h3><p>' + esc(T('Es opcional y no cambia el juego.')) + '</p><div class="cuatro-b">' + [1, 3, 5, 10].map(n => btn('compra', n + ' USD', 'chico', 'donar_' + n)).join('') + '</div></section>' :
@@ -37,14 +37,16 @@
   ACC.tienda = tienda;
 
   // ---------- ajustes ----------
-  const SI = [['musica', 'Música'], ['efectos', 'Efectos de sonido'], ['vibra', 'Vibración'], ['calma', 'Menos movimiento'], ['grande', 'Letra grande'], ['contraste', 'Alto contraste']];
+  const SI = [['musica', 'Música'], ['efectos', 'Efectos de sonido'], ['vibra', 'Vibración'], ['calma', 'Menos movimiento'], ['grande', 'Letra grande'], ['contraste', 'Alto contraste'], ['luz', 'Luz y relieve en los dibujos']];
   function ajustes() {
     ver('<div class="pag">' + barra(T('Ajustes'), '') + '<label class="campo" for="idi">' + esc(T('Idioma')) + '</label><select id="idi">' + ID.LISTA.map(x => '<option value="' + x[0] + '"' + (x[0] === ID.id ? ' selected' : '') + ' lang="' + x[0] + '">' + x[1] + '</option>').join('') + '</select>' +
       '<div class="llaves">' + SI.map(x => '<button role="switch" aria-checked="' + AJ[x[0]] + '" data-a="llave" data-v="' + x[0] + '"><span>' + esc(T(x[1])) + '</span><i></i></button>').join('') + '</div>' +
+      (G.canal === 'web' && !C.todo() ? '<h3>' + esc(T('Aquí todo es gratis')) + '</h3><p class="nota">' + esc(T('Cada nivel de la campaña te da un objeto. Si prefieres no esperar, abre todo de una vez: no cuesta nada.')) + '</p>' + btn('abreTodo', esc(T('Abrir todo gratis')), '') : '') +
       '<h3>' + esc(T('Tu partida es tuya')) + '</h3><p class="nota">' + esc(T('Se guarda solo en este dispositivo. Copia este texto para llevarla a otro.')) + '</p><textarea id="copia" rows="4" spellcheck="false" aria-label="' + esc(T('Copia de la partida')) + '"></textarea><div class="dos">' + btn('saca', esc(T('Sacar copia')), '') + btn('mete', esc(T('Cargar copia')), '') + '</div>' + btn('borra', esc(T('Borrar mi partida')), 'sec') +
       '<p class="creditos">' + esc(T('Un juego de OneZero por Infinite Tree')) + ' · v' + window.HV.VERSION + '</p></div>', U.clase('', U.tomoHoy()), U.inicio);
     $('#idi').addEventListener('change', e => { window.HV.ajustar('idioma', e.target.value); ajustes(); });
   }
+  ACC.abreTodo = () => { if (G.canal !== 'web') return; C.abrirTodo(1); S.fx('logro'); aviso(T('Todo quedó abierto')); $('#idi') ? ajustes() : tienda(); };
   ACC.ajustes = ajustes; ACC.llave = b => { const k = b.dataset.v; window.HV.ajustar(k, !AJ[k]); b.setAttribute('aria-checked', AJ[k]); S.fx('toca'); };
   ACC.saca = () => { const a = $('#copia'); a.value = 'HILVANA2:' + btoa(JSON.stringify(Object.assign({}, C.P, { completo: '' }))); a.select(); try { navigator.clipboard.writeText(a.value).then(() => aviso(T('Texto copiado')), () => {}); } catch (e) {} };
   ACC.mete = () => {

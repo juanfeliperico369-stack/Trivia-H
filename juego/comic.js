@@ -18,13 +18,13 @@
   const simbolo = h => '<svg class="sim h-' + h + '" viewBox="0 0 24 24" aria-hidden="true">' + SIM[h] + '</svg>';
   let uid = 0;
   // Una viñeta: el lugar atrás y alguien adelante. quien: carta, 'P' o '' (nadie). Si no hay lugar, detrás va un retazo de tela del color del tomo
-  function vineta(quien, escena, sem, an, al, tam) {
+  function vineta(quien, escena, sem, an, al, tam, animo) {
     const r = H.azar((sem || 1) * 97 + 13), W = an || 320, Y = al || 200, lugar = Es.hay(escena); r(); r(); let s = '<rect class="v-f" width="' + W + '" height="' + Y + '"/>';
     if (lugar) s += Es.escena(escena, W, Y, sem || 0);
     else { const q = W * (.3 + r() * .3), e = 'rvlfe'[Math.floor(r() * 5)], d = Es.mano('M' + f(q) + ' -8L' + (W + 8) + ' -8V' + (Y + 8) + 'L' + f(q - W * .18) + ' ' + (Y + 8) + 'z', 3).d, b = Es.mano('M-8 ' + f(Y * .84) + 'L' + (W + 8) + ' ' + f(Y * .8) + 'V' + (Y + 8) + 'H-8z', 3).d; s += '<rect width="' + W + '" height="' + Y + '" fill="url(#te-' + e + 'n)" opacity=".12"/><path class="v-a" d="' + d + '"/><path class="v-p" d="' + d + '"/><path class="v-s" d="' + b + '"/><path class="v-p v-q" d="' + b + '"/>'; }
-    const pinta = (q, medio) => { const z = Math.min(Y * (tam || .93) / 170, W * .86 / 130), a = 130 * z, zq = r() < .5; s += Es.figura(q, medio ? (W - a) / 2 : zq ? W * .04 : W * .96 - a, Y - 170 * z, z, q !== 'P' && !Es.cosa(q) && !zq); };
+    const pinta = (q, medio) => { const z = Math.min(Y * (tam || .93) / 170, W * .86 / 130), a = 130 * z, zq = r() < .5; s += Es.figura(q, medio ? (W - a) / 2 : zq ? W * .04 : W * .96 - a, Y - 170 * z, z, q !== 'P' && !Es.cosa(q) && !zq, animo); };
     if (quien !== '') pinta(quien); else if (Es.persona(escena)) pinta(escena, 1);
-    return '<svg class="vin" viewBox="0 0 ' + W + ' ' + Y + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg>';
+    return '<svg class="vin" data-luz="v|' + (lugar ? escena : -1) + '|' + (sem || 0) + '|' + quien + '|' + (tam || '') + '|' + (lugar ? '' : escena) + '|' + (animo || '') + '" viewBox="0 0 ' + W + ' ' + Y + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg>';
   }
   // Reversos: el mismo tamaño de la carta, con un motivo que se repite
   const MOT = {

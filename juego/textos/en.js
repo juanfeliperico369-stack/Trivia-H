@@ -102,12 +102,12 @@ Fools' day: one of these stories is a lie.
 Secret stitch: {0}
 Secret stitches
 Make it up fast. Make it make sense.
+With your people
+Make up stories together, on a single phone
 Campaign
 Level {0} · {1}
 Volume {0}
 Finished
-With your people
-2 to 10 people, one phone
 Thread of the day
 Done
 Same hand for everyone
@@ -130,6 +130,8 @@ Continue the story
 Your story is in volume {0}
 Read this volume
 Choose the ending again
+In duels you can swap your hand one more time
+In duels you get three more seconds per turn
 Stitch cards that share a thread.
 Stitch along the thread you're asked for.
 Get from the first card to the last.
@@ -137,7 +139,14 @@ Stitch in order: character, object, place.
 Score points: stay on one thread to build a combo.
 Same thing, but against the clock.
 The Moth ate a thread: that one won't stitch.
-Take turns. Whoever can't stitch loses a life.
+Take turns with all cards in view. Whoever can't sew loses a life. Whoever runs out of cards wins the strand.
+The {0} thread counts double
+One card is asleep: it wakes once you sew three
+The first card is already in place
+Never two of the same type in a row
+End with a character
+Use a character, an object and a place
+{0} points or more
 Stitching
 Follow the thread
 The bridge
@@ -152,6 +161,7 @@ Duel
 {0} points
 {0} cards stitched
 This level has three panels:
+Here we sew like this:
 Beat it to win
 Play
 The eight threads
@@ -167,6 +177,7 @@ You can close it now
 No way out from here: unpick a stitch
 They share no thread
 In order: character, object, place
+That card is asleep: sew three first
 Leave the game?
 You'll lose this level's progress. Everything else is saved.
 Keep playing
@@ -175,6 +186,7 @@ Time's up
 The story was left half told. That's exactly what she's looking for.
 Again
 Skip this level
+You won the duel!
 Well stitched!
 For three stars: join cards that share both threads and stay on one thread, no hints.
 Use
@@ -198,19 +210,25 @@ Read the whole tale
 Use the cards in that order. Make it make sense. Nobody is recording.
 I'm done
 Good story
+{0}'s cards
+Swap my hand
 Every stitch buys time
 Your turn
 {0}'s turn
+Nothing to sew with: swap your hand
+You have nothing to sew with
 The Moth ate another thread: {0}
 That thread is bitten
+You're out of cards: the strand is yours!
+{0} ran out of cards
 Your thread snapped
 {0} ran out of thread
 You ran out of thread
-Again, no rush. Look at the symbols: one match is enough.
+Look at their cards before you sew: leave one they can't follow.
 New record!
 Home
-The best possible story is worth {0}.
 Streak: {0}
+The best possible story is worth {0}.
 Improve my story
 The comics you build in the campaign are kept here.
 The needle
@@ -223,8 +241,10 @@ Purchases open once the game is in the store
 Couldn't open the purchase
 Looking for your purchases
 Thank you. Truly.
-Everything is open here
-On the official site and in its downloads the game is free and complete. All one hundred items are already yours.
+Everything here is free
+On the official page and its downloads the game is free and complete. You have everything unlocked.
+Each campaign level gives you an item. If you'd rather not wait, unlock everything at once: it costs nothing.
+Unlock everything for free
 Download for Windows, Mac or Linux
 You have the full game
 Everything open, no ads, forever. Thank you.
@@ -247,6 +267,7 @@ Vibration
 Less motion
 Large text
 High contrast
+Light and depth in the art
 Language
 Your game is yours
 It's saved only on this device. Copy this text to take it to another one.
@@ -254,6 +275,7 @@ Copy of the game
 Export copy
 Load copy
 Delete my game
+Everything is unlocked
 That text isn't a saved game
 Game loaded
 Delete your game?
@@ -267,9 +289,11 @@ Like Classic, but cards must be used in the order they came out. Harder, more po
 Chain
 One story for everyone: draw a card and continue what's being told.
 Fast
-Chain at full speed. If you can't say something with your card, you lose a point.
+The chain at full speed. If you can't say something with your card in time, you miss the point.
 Knockout
 Chain with 3 lives. Fail to continue the story and you lose one. Last one standing wins.
+Together
+Nobody competes: one story and three lives for the whole group. You win if you reach the goal together.
 Random purpose
 The group writes it
 Both
@@ -287,6 +311,7 @@ Mode
 What the story is about
 Time per turn
 First to reach
+Nobody loses points
 Special cards
 Extra deck
 From the barrio
@@ -305,7 +330,7 @@ The clock runs. Your story must use your cards and make sense with the purpose a
 Specials.
 Sometimes a special card shows up (twist, flashback, lie or wild) or a challenge. Pull it off for +1 extra.
 The group decides.
-Was it believable and did it use the cards? “Yes” scores, “Halfway” scores a little and “No” takes a point away.
+Was it believable and did it use the cards? “Yes” scores, “Halfway” scores a little and “No” scores nothing. For extra spice, “No” can take a point away.
 Golden rule:
 if it makes no sense, it doesn't count. No random ideas just to fill in.
 Play a guided game
@@ -316,6 +341,7 @@ And the random purpose
 Ready
 Write a short context
 A free story that respects the group's context
+The whole group
 goal {0}
 The story so far
 Pass the phone to
@@ -323,12 +349,12 @@ Draw my card
 See my cards
 Change purpose
 Undo the last vote
-{0}'s cards
 Change {0}
 Continue the story with your card. Make it fit what's been told.
 Start the story with your card and the purpose.
 Use the 3 cards in this order: 1, 2 and 3.
 Use the 3 cards in a believable story.
+I'll pass this time
 3 seconds left
 Time!
 {0} is done
@@ -342,6 +368,10 @@ No, it made no sense
 {0} is out
 You know the game now: the guide turns off
 Vote undone: vote again
+You told it together!
+The thread broke
+Retazo has a new story.
+So close. You'll get the next one.
 Last one standing
 Reached the goal
 Best stitcher of the night!
@@ -349,6 +379,7 @@ The full story
 The stories that counted
 Share the story
 Another game
+No problem. The story goes on
 Card changed
 Threads
 Card backs
@@ -488,6 +519,8 @@ This isn't forgetting, it's a bite mark. Take this needle: you're going to sew w
 I saw wings on the train. Or it was my scarf. Put it down as wings.
 There's gray dust on the counter. It smells like the end of a tale.
 Good stitch. Whoever ate the endings is heading for the circus. She always did like applause.
+You need more street sense. It can be learned.
+Now that was a stitch.
 Before I let you out, prove you don't sew just to sew.
 The circus that wasn't funny
 At the circus the clowns tell the joke and then go quiet. Nobody remembers the punchline.
@@ -496,6 +529,8 @@ I dance because someone once told me why. Now I dance and I don't know why.
 The radio talks to itself in the tent: “Don't follow me. I'm hungry, and not for bread.”
 It sounded sad to me. And I know three dances for sadness.
 Now I remember! I danced so someone would laugh on a bad day. That's enough for me.
+My turn to dance!
+Oops! You stepped on my tail with style.
 Follow my steps. If you trip, trip with style.
 The midnight shift
 At the hospital even frights get sick. This one couldn't scare a child anymore.
@@ -504,6 +539,8 @@ The flashlight finds an empty room. On the wall, someone bit into the word “re
 I was on watch. You hear better with your eyes closed.
 A phone with no battery rings. On the other end, a flutter.
 So that's how it ended: someone turns off the light and says good night. Thank you. Good night.
+Boo? Did it work? It worked!
+What a fright. And that's supposed to be my job.
 I'm going to try to scare you. If it doesn't work, pretend a little.
 The phone keeps ringing. What do you do?
 Answer it
@@ -519,6 +556,8 @@ In the last car there's sand, an open suitcase and more gray dust.
 I saw the town from above. There's a huge tear right in the middle.
 I found her and lost her in the same minute. I'm a very thorough professional.
 Code name: the Moth. She doesn't steal out of spite. She's looking for something among the tales.
+I wrote it all down. Except how I did it.
+You found me out. It was me all along.
 I'm going to interrogate you. I don't know how it's done. You start.
 The forest of broken sentences
 The forest whispers, but only half of every sentence.
@@ -527,6 +566,8 @@ A violin plays by itself. The melody always breaks off on the same note.
 Are you going to leave me half told too?
 It was the first time you saw her eyes. They weren't a thief's eyes.
 Years ago I started a tale about a moth. I never finished it. I didn't think she'd ever notice.
+Nothing here, and over there a knot.
+I didn't know that trick. Teach me.
 An old trick: magic is a story nobody interrupted.
 Nobody's castle
 All that's left of the castle is a tower, a chair and a prince who sweeps.
@@ -536,6 +577,8 @@ The lying mirror says everything is fine. For the first time, someone thanks it.
 I tried to buy the castle. They said what's missing has no price. What a lovely insult.
 I sweep because a clean kingdom looks like it might come back.
 The ending was simple: the people left, but they left together. Sew that. The rest is stone.
+Sorry. I hadn't won anything in years.
+Well fought. I'll sweep up the threads.
 I shall fight with courtesy. Losing I already know.
 The prince offers you the broom. What do you do?
 Sweep beside him
@@ -552,6 +595,8 @@ According to my data, she can't digest endings. She tries them on and they don't
 I gave the tractor wings and the leak a gutter. One of the two worked, and it wasn't the gutter.
 Someone left a toy planet by the window. It has a country called Retazo.
 Conclusion: she must not be stopped. She must be finished. It sounds awful, but it's lovely.
+Victory detected. Smile not found.
+Error 404: nothing to sew with.
 Starting duel. Warning: I may rust with emotion.
 The stadium with no goals
 Forty thousand empty seats and a parrot calling a match that doesn't exist.
@@ -560,6 +605,8 @@ I came for the salad and stayed for the silence. It's scarier than I am.
 The golden egg cracks open on the field. Inside there's a page: “Once upon a time there was a moth who…”
 I didn't say that. And it's the first time that's been true.
 The page is hers. It's her first line. She has no more.
+Goooal! This one's for real.
+I let you win. Well, no. Ouch.
 I'll tell you a truth: you're going to win. Oh dear, was that a lie? I can't tell anymore.
 The library of beginnings
 The shelves are full of books that start very well.
@@ -568,6 +615,8 @@ There's a box that won't open. It has your name on the lid.
 The box opens when someone finishes what they started. Don't burn it: I already tried.
 The hourglass is broken. Even so, something is running out.
 Take all the endings you want. She's waiting up there, where you can see everything.
+I won? Me? How scary!
+Relax. Losing scares me less.
 I'm going to be brave for three minutes. You count them.
 The dragon shows you an ending that isn't yours. What do you do?
 Read it
@@ -584,6 +633,8 @@ You didn't come up here alone. The whole town is lending you thread.
 I started you, Moth, and I fell asleep. Forgive me. This time I'm staying to the end.
 If you end me badly, I stay that way forever. Think about it.
 Wait… That stitch does feel like mine.
+Another story left half-told.
+I didn't see that coming. Not even with four eyes.
 Sew, then. I'll undo every stitch I don't believe.
 How does the Moth's story end?
 She stays in Retazo
@@ -624,6 +675,14 @@ You close this seam. I'll hold the cloth.
 “Then someone climbed to the rooftop with a needle. They didn't bring an ending. They brought time, which is what endings are made of.”
 “And the moth understood that her tale wasn't broken. It was open, like a door when someone is expected.”
 Now, yes: the end. Or, as we say in Retazo, good night.
+I keep wondering who left that clue.
+Nobody had laughed like that around here in days.
+I'm sleeping with the light on. It was worth it.
+You took me travelling without leaving my chair.
+There's no explaining that, and it's perfect that way.
+I'm not crying. I just got a thread in my eye.
+What an odd way to solve it. I like it.
+With a story like that, we've got a party.
 It all began like this
 One night like any other
 Nobody saw it coming

@@ -32,7 +32,7 @@
   const POR = {}; CAMINO.forEach(o => { POR[o.clave] = o; });
   const RANGO_MAX = 50, cuesta = n => 40 + 20 * n;
   const ent = (x, a, b, d) => { x = Math.floor(Number(x)); return Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : d; };
-  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {}, dec: {}, noches: 0 });
+  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {}, dec: {}, noches: 0, abre: 0 });
   // Reconstruye el progreso solo con tipos y valores permitidos (sirve también para lo que se importa)
   function sanear(x) {
     const o = vacio(); if (!x || typeof x !== 'object') return o;
@@ -44,14 +44,15 @@
     o.completo = x.completo === 'compra' ? 'compra' : ''; o.anuncios = ent(x.anuncios, 0, 100, 0); o.donante = ent(x.donante, 0, 1e4, 0); o.final = ent(x.final, -1, 2, -1);
     o.record = ent(x.record, 0, 1e7, 0); o.dia = ent(x.dia, 0, 99999999, 0); o.diaPts = ent(x.diaPts, 0, 1e6, 0); o.racha = ent(x.racha, 0, 1e5, 0);
     [2, 5, 8].forEach(t => { if (x.dec && x.dec[t] != null) o.dec[t] = ent(x.dec[t], 0, 1, 0); }); o.noches = ent(x.noches, 0, 5, 0);
+    o.abre = x.abre != null ? ent(x.abre, 0, 1, 0) : Object.keys(o.camp).length || Object.keys(o.equipo).length ? 1 : 0; // quien ya jugaba con todo abierto lo conserva
     if (Array.isArray(x.libro)) o.libro = x.libro.slice(-40).filter(h => h && Array.isArray(h.c)).map(h => ({ n: ent(h.n, 0, 100, 0), c: h.c.slice(0, 12).map(c => ent(c, 0, 49, 0)), h: String(h.h || '').replace(/[^MRSVGCIF]/g, '').slice(0, 12) }));
     return o;
   }
   let P = vacio(), graba = () => {};
   const cfg = () => raiz.HilvanaConfig || { canal: 'web' };
   const esPago = () => cfg().canal === 'pago';
-  // En la página y en las descargas gratis todo viene abierto; en Play y App Store se gana jugando o se compra
-  const todo = () => esPago() || cfg().canal === 'web' || !!P.completo;
+  // En la página y en las descargas gratis se gana jugando o se abre todo con un botón, sin pagar; en Play y App Store se gana o se compra
+  const todo = () => esPago() || cfg().canal === 'web' && !!P.abre || !!P.completo;
   const tiene = (tipo, id) => !!TIPOS[tipo] && (id === TIPOS[tipo].base || todo() && !!POR[tipo + ':' + id] || !!P.items[tipo + ':' + id]);
   const puesto = tipo => { const id = P.equipo[tipo]; return id && tiene(tipo, id) ? id : TIPOS[tipo].base; };
   const dar = k => { if (!POR[k] || P.items[k]) return false; P.items[k] = 1; return true; };
@@ -79,10 +80,12 @@
     if (sku === 'completo') P.completo = 'compra'; else if ((q = /^item_(\d{1,3})$/.exec(sku)) && CAMINO[+q[1] - 1]) dar(CAMINO[+q[1] - 1].clave); else if ((q = /^donar_(1|3|5|10)$/.exec(sku))) P.donante += +q[1]; else return false;
     graba(); if (raiz.HilvanaTienda.alEntregar) raiz.HilvanaTienda.alEntregar(sku); return true;
   }
-  // Solo en las tiendas. Un anuncio la primera vez que se supera cada nivel: como mucho 100 por persona en toda la vida del juego
-  const tocaAnuncio = () => !esPago() && cfg().canal !== 'web' && P.completo !== 'compra' && P.anuncios < 100;
+  // Solo en las tiendas. Con la red conectada, un anuncio la primera vez que se supera cada nivel (100 por persona como mucho). Sin red, la pausa
+  // del juego sale solo al cerrar cada tomo
+  const tocaAnuncio = n => (n % 10 === 0 || !!(puente() && puente().anuncio)) && !esPago() && cfg().canal !== 'web' && P.completo !== 'compra' && P.anuncios < 100;
+  const abrirTodo = v => { P.abre = v ? 1 : 0; graba(); };
   const API = { TIPOS, NOMBRES: N, CAMINO, POR, RANGO_MAX, cuesta, sanear, get P() { return P; }, cargar(x, f) { P = sanear(x); graba = () => f(P); }, guardar: () => graba(), sumar, nivel, siguiente, abierto, estrellas, tiene, puesto,
-    equipar(t, id) { if (!tiene(t, id)) return false; P.equipo[t] = id; graba(); return true; }, cambiar, todo, esPago, cobra, puente, entregar, tocaAnuncio, anuncioVisto() { P.anuncios = Math.min(100, P.anuncios + 1); graba(); } };
+    equipar(t, id) { if (!tiene(t, id)) return false; P.equipo[t] = id; graba(); return true; }, cambiar, todo, abrirTodo, esPago, cobra, puente, entregar, tocaAnuncio, anuncioVisto() { P.anuncios = Math.min(100, P.anuncios + 1); graba(); } };
   raiz.Coleccion = API; raiz.HilvanaTienda = Object.assign(raiz.HilvanaTienda || {}, { entregar });
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

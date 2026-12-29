@@ -23,3 +23,4 @@ jobs:
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.63.0 && npx playwright install --with-deps chromium
       - run: node tools/bot.js arreglos
       - run: node tools/bot.js gente
+      - run: node tools/bot.js luz

@@ -3,7 +3,7 @@
 # Variables: ANDROID_BT (build-tools 36), ANDROID_JAR (android.jar de la plataforma 36),
 #            HILVANA_KS (llave .p12, NUNCA en el repositorio) y HILVANA_KS_PASS (su contraseña).
 # bash tools/apk.sh --prueba   → APK de prueba: llave desechable (fuera del repositorio) y otro nombre de paquete, se instala al lado de la publicada.
-# HILVANA_CANAL (web por defecto, la de la página): web = todo abierto, gratis y sin pausas · play = se gana jugando · pago = todo abierto.
+# HILVANA_CANAL (web por defecto, la de la página): web = gratis y sin anuncios: se gana jugando o se abre todo con un botón · play = se gana jugando · pago = todo abierto.
 set -euo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd)
 BT=${ANDROID_BT:?Falta ANDROID_BT}; JAR=${ANDROID_JAR:?Falta ANDROID_JAR}; CANAL=${HILVANA_CANAL:-web}; PRUEBA=$([ "${1:-}" = --prueba ] && echo 1 || echo '')

@@ -102,12 +102,12 @@ Dia da mentira: uma destas histórias é falsa.
 Ponto secreto: {0}
 Pontos secretos
 Invente rápido. Com lógica.
+Com a sua turma
+Inventem histórias juntos, num só celular
 Campanha
 Nível {0} · {1}
 Tomo {0}
 Terminada
-Com a sua turma
-De 2 a 10 pessoas, um só celular
 Fio do dia
 Feito
 A mesma mão para todos
@@ -130,6 +130,8 @@ Continuar a história
 Sua história está no tomo {0}
 Ler este tomo
 Decidir o final de novo
+Nos duelos você poderá trocar de mão mais uma vez
+Nos duelos você terá três segundos a mais por turno
 Costure as cartas que têm um fio em comum.
 Costure passando pelo fio pedido.
 Chegue da primeira carta à última.
@@ -137,7 +139,14 @@ Costure em ordem: personagem, objeto, lugar.
 Junte pontos: siga o mesmo fio para fazer combo.
 A mesma coisa, mas contra o relógio.
 A Mariposa comeu um fio: esse não costura.
-Um de cada vez. Quem não conseguir costurar perde uma vida.
+Por turnos, com as cartas à vista. Quem não puder costurar perde uma vida. Quem ficar sem cartas ganha a linha.
+O fio {0} vale o dobro
+Uma carta dorme: acorda quando você costurar três
+A primeira carta já vem posta
+Nunca duas do mesmo tipo seguidas
+Termine com um personagem
+Use personagem, objeto e lugar
+{0} pontos ou mais
 Alinhavar
 Seguir o fio
 A ponte
@@ -152,6 +161,7 @@ Duelo
 {0} pontos
 {0} cartas costuradas
 Este nível tem três quadrinhos:
+Aqui se costura assim:
 Ao vencer você ganha
 Jogar
 Os oito fios
@@ -167,6 +177,7 @@ Já dá para fechar
 Por aqui não sai: desfaça um ponto
 Não têm fio em comum
 É em ordem: personagem, objeto, lugar
+Essa carta dorme: costure três antes
 Sair da partida?
 O deste nível se perde. O resto fica salvo.
 Continuar jogando
@@ -175,6 +186,7 @@ Acabou o tempo
 A história ficou pela metade. É justo o que ela procura.
 Outra vez
 Pular este nível
+Você ganhou o duelo!
 Bem alinhavada!
 Três estrelas: una cartas que tenham os dois fios em comum e siga o mesmo fio, sem dicas.
 Usar
@@ -198,19 +210,25 @@ Ler o conto completo
 Use as cartas nessa ordem. Com lógica. Ninguém está gravando.
 Terminei
 Boa história
+Cartas de {0}
+Trocar minha mão
 Cada ponto dá tempo
 Sua vez
 Vez de {0}
+Você não tem com que costurar: troque sua mão
+Você não tem com que costurar
 A Mariposa comeu outro fio: {0}
 Esse fio está mordido
+Você ficou sem cartas: a linha é sua!
+{0} ficou sem cartas
 Seu fio arrebentou
 {0} ficou sem fio
 Acabou o seu fio
-Outra vez, sem pressa. Olhe os símbolos: um igual já basta.
+Olhe as cartas do rival antes de costurar: deixe uma que não dê para seguir.
 Novo recorde!
 Início
-A melhor história possível vale {0}.
 Sequência: {0}
+A melhor história possível vale {0}.
 Melhorar minha história
 Aqui ficam os quadrinhos que você montar na campanha.
 A agulha
@@ -223,8 +241,10 @@ As compras abrem quando o jogo estiver na loja
 Não foi possível abrir a compra
 Procurando suas compras
 Obrigado. De verdade.
-Aqui tudo está aberto
-Na página oficial e nos downloads dela o jogo é grátis e completo. Os cem objetos já são seus.
+Aqui tudo é grátis
+Na página oficial e nos downloads o jogo é grátis e completo. Você tem tudo aberto.
+Cada nível da campanha dá um objeto. Se preferir não esperar, abra tudo de uma vez: não custa nada.
+Abrir tudo grátis
 Baixar para Windows, Mac ou Linux
 Você tem o jogo completo
 Tudo aberto, sem anúncios, para sempre. Obrigado.
@@ -247,6 +267,7 @@ Vibração
 Menos movimento
 Letra grande
 Alto contraste
+Luz e relevo nos desenhos
 Idioma
 Sua partida é sua
 Fica salva só neste aparelho. Copie este texto para levá-la a outro.
@@ -254,6 +275,7 @@ Cópia da partida
 Tirar cópia
 Carregar cópia
 Apagar minha partida
+Tudo ficou aberto
 Esse texto não é uma partida
 Partida carregada
 Apagar sua partida?
@@ -267,9 +289,11 @@ Como o clássico, mas as cartas são usadas na ordem em que saíram. Mais difíc
 Corrente
 Uma só história entre todos: você tira uma carta e continua o que vem sendo contado.
 Rápido
-A corrente a toda velocidade. Se não conseguir dizer algo com sua carta, perde um ponto.
+A corrente a toda velocidade. Se não conseguir dizer algo com a sua carta, você fica sem o ponto.
 Eliminatória
 A corrente com 3 vidas. Se não conseguir seguir a história, perde uma. Ganha quem ficar de pé.
+Juntos
+Ninguém compete: uma só história e três vidas para o grupo todo. Vencem se chegarem à meta juntos.
 Propósito ao acaso
 O grupo escreve
 Os dois
@@ -287,6 +311,7 @@ Modo
 Sobre o que é a história
 Tempo por turno
 Ganha quem chegar a
+Ninguém perde pontos
 Cartas especiais
 Baralho extra
 Do bairro
@@ -305,7 +330,7 @@ O relógio corre. Sua história deve usar suas cartas e ter lógica com o propó
 Especiais.
 Às vezes sai uma carta especial (virada, flashback, mentira ou curinga) ou um desafio. Se cumprir, +1 extra.
 O grupo decide.
-Foi verossímil e usou as cartas? “Sim” soma, “Mais ou menos” soma pouco e “Não” tira um ponto.
+Foi verossímil e usou as cartas? «Sim» soma, «Mais ou menos» soma pouco e «Não» não soma. Se quiserem mais pimenta, o «Não» pode tirar um ponto.
 Regra de ouro:
 se não tem lógica, não vale. Nada de ideias soltas só para completar.
 Jogar uma partida guiada
@@ -316,6 +341,7 @@ E o propósito ao acaso
 Pronto
 Escrevam um contexto curto
 Uma história livre que respeite o contexto do grupo
+O grupo todo
 meta {0}
 A história até aqui
 Passe o celular para
@@ -323,12 +349,12 @@ Tirar minha carta
 Ver minhas cartas
 Mudar o propósito
 Desfazer o último voto
-Cartas de {0}
 Trocar {0}
 Continue a história com sua carta. Que tenha lógica com o que já foi contado.
 Comece a história com sua carta e o propósito.
 Use as 3 cartas nesta ordem: 1, 2 e 3.
 Use as 3 cartas numa história verossímil.
+Passo desta vez
 Faltam 3 segundos
 Tempo!
 {0} terminou
@@ -342,6 +368,10 @@ Não, sem lógica
 {0} está fora
 Já conhecem o jogo: o guia se desliga
 Voto desfeito: votem de novo
+Contaram juntos!
+O fio arrebentou
+Retazo tem uma história nova.
+Faltou pouco. Na próxima sai.
 O último de pé
 Chegou à meta
 A melhor alinhavada da noite!
@@ -349,6 +379,7 @@ A história completa
 As histórias que valeram
 Compartilhar a história
 Outra partida
+Sem problema. A história continua
 Carta trocada
 Fios
 Versos
@@ -488,6 +519,8 @@ Isto não é esquecimento, é mordida. Pegue esta agulha: você vai costurar o q
 Vi umas asas no trem. Ou era o meu cachecol. Anote como asas.
 No balcão ficou um pó cinza. Tem cheiro de final de conto.
 Bom ponto. Quem comeu os finais foi para o circo. Ela sempre gostou de aplausos.
+Falta malandragem. Mas se aprende.
+Isso sim foi um ponto.
 Antes de deixar você sair, prove que não costura por costurar.
 O circo que não fazia rir
 No circo os palhaços contam a piada e ficam calados. Ninguém lembra como ela acaba.
@@ -496,6 +529,8 @@ Eu danço porque uma vez me contaram por quê. Agora danço e não sei por quê.
 O rádio fala sozinho na lona: “Não me sigam. Tenho fome, e não é de pão.”
 Para mim soou triste. E de tristeza eu sei dançar três ritmos.
 Lembrei! Eu dançava para alguém rir num dia ruim. Isso me basta.
+Agora danço eu!
+Ui! Você pisou no meu rabo com elegância.
 Siga o meu passo. Se tropeçar, que seja com graça.
 Plantão da meia-noite
 No hospital os sustos também adoecem. Este já não assusta nem uma criança.
@@ -504,6 +539,8 @@ A lanterna ilumina uma sala vazia. Na parede, alguém mordeu a palavra “descan
 Eu estava vigiando. De olhos fechados se ouve melhor.
 Toca um celular sem bateria. Do outro lado, um bater de asas.
 Era assim que terminava: alguém apaga a luz e diz boa noite. Obrigado. Boa noite.
+Bu? Funcionou? Funcionou!
+Que susto. E era para eu dar o susto.
 Vou tentar assustar você. Se não der certo, finja um pouquinho.
 O celular continua tocando. O que você faz?
 Atender
@@ -519,6 +556,8 @@ No último vagão há areia, uma mala aberta e mais pó cinza.
 Vi a cidade lá de cima. Tem um rasgo enorme no meio.
 Encontrei-a e perdi-a no mesmo minuto. Sou um profissional muito completo.
 Codinome: a Mariposa. Ela não rouba por maldade. Está procurando algo entre os contos.
+Anotei tudo. Menos como fiz.
+Você me descobriu. Era eu o tempo todo.
 Vou interrogar você. Não sei como se faz. Comece você.
 O bosque das frases cortadas
 O bosque sussurra, mas só a metade de cada frase.
@@ -527,6 +566,8 @@ Um violino toca sozinho. A melodia se corta sempre na mesma nota.
 Você também vai me contar pela metade?
 Foi a primeira vez que você viu os olhos dela. Não eram de ladra.
 Há anos comecei um conto sobre uma mariposa. Nunca terminei. Não pensei que ela fosse perceber.
+Nada aqui, e ali um nó.
+Esse truque eu não conhecia. Me ensina.
 Um truque velho: a magia é uma história que ninguém interrompeu.
 O castelo de ninguém
 Do castelo sobraram uma torre, uma cadeira e um príncipe que varre.
@@ -536,6 +577,8 @@ O espelho que mente diz que está tudo bem. Pela primeira vez, alguém agradece.
 Quis comprar o castelo. Me disseram que o que falta não tem preço. Que grosseria mais bonita.
 Varro porque um reino limpo parece que vai voltar.
 O final era simples: as pessoas foram embora, mas foram juntas. Costure isso. O resto é pedra.
+Desculpe. Fazia anos que eu não ganhava nada.
+Bem lutado. Eu varro os fios.
 Lutarei com cortesia. Perder eu já sei.
 O príncipe oferece a vassoura a você. O que você faz?
 Varrer ao lado dele
@@ -552,6 +595,8 @@ Segundo meus dados, ela não digere os finais. Ela prova e nenhum serve.
 Pus asas no trator e uma calha na goteira. Um dos dois funcionou, e não foi a calha.
 Alguém deixou um planeta de brinquedo na janela. Tem um país que se chama Retazo.
 Conclusão: não é preciso detê-la. É preciso terminá-la. Soa feio, mas é bonito.
+Vitória detectada. Sorriso não encontrado.
+Erro 404: não achei com que costurar.
 Iniciando duelo. Aviso: posso enferrujar de emoção.
 O estádio sem gols
 Quarenta mil cadeiras vazias e um papagaio narrando um jogo que não existe.
@@ -560,6 +605,8 @@ Vim pela salada e fiquei pelo silêncio. Dá mais medo do que eu.
 O ovo dourado se abre no campo. Dentro há uma folha: “Era uma vez uma mariposa que…”
 Isso não fui eu que disse. E é a primeira vez que isso é verdade.
 A folha é dela. É a sua primeira linha. Não tem mais.
+Goool! Este é de verdade.
+Eu deixei você ganhar. Bom, não. Ai.
 Vou dizer uma verdade: você vai ganhar. Ai, já não sei se era mentira.
 A biblioteca dos começos
 As estantes estão cheias de livros que começam muito bem.
@@ -568,6 +615,8 @@ Há uma caixa que não abre. Tem o seu nome na tampa.
 A caixa abre quando alguém termina o que começou. Não queime: eu já tentei.
 A ampulheta está quebrada. Mesmo assim, algo está acabando.
 Leve os finais que quiser. Ela espera você lá em cima, de onde se vê tudo.
+Ganhei? Eu? Que medo!
+Calma. Perder me assusta menos.
 Vou ter coragem por três minutos. Conte você.
 O dragão mostra um final que não é seu. O que você faz?
 Ler
@@ -584,6 +633,8 @@ Você não subiu sem companhia. A cidade inteira está emprestando fio.
 Eu comecei você, Mariposa, e peguei no sono. Me perdoe. Desta vez fico até o final.
 Se você me terminar mal, fico mal para sempre. Pense nisso.
 Espera… Esse ponto, sim, parece meu.
+Outra história que fica pela metade.
+Essa eu não vi chegar. Nem com quatro olhos.
 Costure, então. Vou soltar cada ponto em que eu não acreditar.
 Como termina a história da Mariposa?
 Ela fica em Retazo
@@ -624,6 +675,14 @@ Esta costura quem fecha é você. Eu seguro o pano.
 “Então alguém subiu ao terraço com uma agulha. Não trazia um final. Trazia tempo, que é do que os finais são feitos.”
 “E a mariposa entendeu que o seu conto não estava quebrado. Estava aberto, como uma porta quando se espera alguém.”
 Agora sim: fim. Ou, como dizemos em Retazo, boa noite.
+Fiquei pensando em quem deixou essa pista.
+Fazia dias que ninguém ria assim por aqui.
+Vou dormir de luz acesa. Valeu a pena.
+Você me fez viajar sem sair da cadeira.
+Isso não tem explicação, e assim está perfeito.
+Não estou chorando. É que entrou um fio no meu olho.
+Que jeito estranho de resolver. Gostei.
+Com essa história, aqui sai festa.
 Tudo começou assim
 Uma noite qualquer
 Ninguém esperava

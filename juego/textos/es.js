@@ -102,12 +102,12 @@ Día de inocentes: una de estas historias es mentira.
 Puntada secreta: {0}
 Puntadas secretas
 Inventa rápido. Que tenga lógica.
+Con tu gente
+Inventen historias entre todos, en un solo celular
 Campaña
 Nivel {0} · {1}
 Tomo {0}
 Terminada
-Con tu gente
-De 2 a 10 personas, un solo celular
 Hilo del día
 Hecho
 Una mano igual para todos
@@ -130,6 +130,8 @@ Seguir la historia
 Tu historia va en el tomo {0}
 Leer este tomo
 Volver a decidir el final
+En los duelos podrás cambiar de mano una vez más
+En los duelos tendrás tres segundos más por turno
 Cose las cartas que comparten un hilo.
 Cose pasando por el hilo que se pide.
 Llega de la primera carta a la última.
@@ -137,7 +139,14 @@ Cose en orden: personaje, objeto, lugar.
 Junta puntos: sigue el mismo hilo para hacer combo.
 Lo mismo, pero contra el reloj.
 La Polilla se comió un hilo: ese no cose.
-Por turnos. Quien no pueda coser pierde una vida.
+Por turnos, con las cartas a la vista. Pierde una vida quien no pueda coser. Gana la hebra quien se quede sin cartas.
+El hilo {0} vale el doble
+Una carta duerme: despierta cuando cosas tres
+La primera carta ya viene puesta
+Nunca dos del mismo tipo seguidas
+Cierra con un personaje
+Usa personaje, objeto y lugar
+{0} puntos o más
 Hilvanar
 Seguir el hilo
 El puente
@@ -152,6 +161,7 @@ Duelo
 {0} puntos
 {0} cartas cosidas
 Este nivel son tres viñetas:
+Aquí se cose así:
 Al superarlo ganas
 Jugar
 Los ocho hilos
@@ -167,6 +177,7 @@ Ya puedes cerrarla
 Por aquí no sale: descose una puntada
 No comparten hilo
 Va en orden: personaje, objeto, lugar
+Esa carta duerme: cose tres primero
 ¿Dejar la partida?
 Lo de este nivel se pierde. Lo demás queda guardado.
 Seguir jugando
@@ -175,6 +186,7 @@ Se acabó el tiempo
 La historia quedó a medias. Eso es justo lo que ella busca.
 Otra vez
 Saltar este nivel
+¡Ganaste el duelo!
 ¡Bien hilada!
 Tres estrellas: une cartas que compartan sus dos hilos y sigue el mismo hilo, sin pistas.
 Usar
@@ -198,19 +210,25 @@ Leer el cuento completo
 Usa las cartas en ese orden. Que tenga lógica. Nadie graba.
 Terminé
 Buena historia
+Cartas de {0}
+Cambiar mi mano
 Cada puntada da tiempo
 Te toca
 Turno de {0}
+No tienes con qué coser: cambia tu mano
+No tienes con qué coser
 La Polilla se comió otro hilo: {0}
 Ese hilo está mordido
+¡Te quedaste sin cartas: la hebra es tuya!
+{0} se quedó sin cartas
 Se te rompió el hilo
 {0} se quedó sin hilo
 Se te acabó el hilo
-Otra vez, sin prisa. Mira los símbolos: con uno igual alcanza.
+Mira sus cartas antes de coser: déjale una que no pueda seguir.
 ¡Nuevo récord!
 Inicio
-La mejor historia posible vale {0}.
 Racha: {0}
+La mejor historia posible vale {0}.
 Mejorar mi historia
 Aquí quedan las historietas que armes en la campaña.
 La aguja
@@ -223,8 +241,10 @@ Las compras se abren cuando el juego esté en la tienda
 No se pudo abrir la compra
 Buscando tus compras
 Gracias. De verdad.
-Aquí todo está abierto
-En la página oficial y en sus descargas el juego es gratis y completo. Los cien objetos ya son tuyos.
+Aquí todo es gratis
+En la página oficial y en sus descargas el juego es gratis y completo. Tienes todo abierto.
+Cada nivel de la campaña te da un objeto. Si prefieres no esperar, abre todo de una vez: no cuesta nada.
+Abrir todo gratis
 Descargar para Windows, Mac o Linux
 Tienes el juego completo
 Todo abierto, sin anuncios, para siempre. Gracias.
@@ -247,6 +267,7 @@ Vibración
 Menos movimiento
 Letra grande
 Alto contraste
+Luz y relieve en los dibujos
 Idioma
 Tu partida es tuya
 Se guarda solo en este dispositivo. Copia este texto para llevarla a otro.
@@ -254,6 +275,7 @@ Copia de la partida
 Sacar copia
 Cargar copia
 Borrar mi partida
+Todo quedó abierto
 Ese texto no es una partida
 Partida cargada
 ¿Borrar tu partida?
@@ -267,9 +289,11 @@ Como el clásico, pero las cartas se usan en el orden en que salieron. Más dif�
 Cadena
 Una sola historia entre todos: sacas una carta y continúas lo que se viene contando.
 Rápido
-La cadena a toda velocidad. Si no alcanzas a decir algo con tu carta, pierdes un punto.
+La cadena a toda velocidad. Si no alcanzas a decir algo con tu carta, te quedas sin el punto.
 Clasificatoria
 La cadena con 3 vidas. Si no logras seguir la historia, pierdes una. Gana quien quede en pie.
+Juntos
+Nadie compite: una sola historia y tres vidas para todo el grupo. Ganan si llegan a la meta entre todos.
 Propósito al azar
 El grupo lo escribe
 Los dos
@@ -287,6 +311,7 @@ Modo
 De qué trata la historia
 Tiempo por turno
 Gana quien llegue a
+Nadie pierde puntos
 Cartas especiales
 Mazo extra
 Del barrio
@@ -305,7 +330,7 @@ Corre el reloj. Tu historia debe usar tus cartas y tener lógica con el propósi
 Especiales.
 A veces sale una carta especial (giro, flashback, mentira o comodín) o un reto. Si lo cumples, +1 extra.
 El grupo decide.
-¿Fue verosímil y usó las cartas? «Sí» suma, «A medias» suma poco y «No» quita un punto.
+¿Fue verosímil y usó las cartas? «Sí» suma, «A medias» suma poco y «No» no suma. Si quieren más picante, el «No» puede quitar un punto.
 Regla de oro:
 si no tiene lógica, no vale. Nada de ideas al azar solo por completar.
 Jugar una partida guiada
@@ -316,6 +341,7 @@ Y el propósito al azar
 Listo
 Escriban un contexto corto
 Una historia libre que respete el contexto del grupo
+Todo el grupo
 meta {0}
 La historia va así
 Pasa el celular a
@@ -323,12 +349,12 @@ Sacar mi carta
 Ver mis cartas
 Cambiar propósito
 Deshacer el último voto
-Cartas de {0}
 Cambiar {0}
 Continúa la historia con tu carta. Que tenga lógica con lo que ya se contó.
 Empieza la historia con tu carta y el propósito.
 Usa las 3 cartas en este orden: 1, 2 y 3.
 Usa las 3 cartas en una historia verosímil.
+Paso esta vez
 Quedan 3 segundos
 ¡Tiempo!
 {0} terminó
@@ -342,6 +368,10 @@ No, sin lógica
 {0} queda fuera
 Ya conocen el juego: la guía se apaga
 Voto deshecho: vuelve a votar
+¡La contaron entre todos!
+Se rompió el hilo
+Retazo tiene una historia nueva.
+Faltó poco. La próxima sale.
 El último en pie
 Llegó a la meta
 ¡La mejor hilada de la noche!
@@ -349,6 +379,7 @@ La historia completa
 Las historias que valieron
 Compartir la historia
 Otra partida
+Sin problema. Sigue la historia
 Carta cambiada
 Hilos
 Reversos
@@ -488,6 +519,8 @@ Esto no es olvido, es mordida. Toma esta aguja: tú vas a coser lo que falta.
 Vi unas alas en el tren. O era mi bufanda. Anótalo como alas.
 En el mostrador queda un polvo gris. Huele a final de cuento.
 Buena puntada. La que se comió los finales va para el circo. Siempre le gustaron los aplausos.
+Te falta calle. Pero se aprende.
+Eso sí fue una puntada.
 Antes de dejarte salir, demuéstrame que no coses por coser.
 El circo que no daba risa
 En el circo los payasos cuentan el chiste y se quedan callados. Nadie recuerda el remate.
@@ -496,6 +529,8 @@ Yo bailo porque una vez me contaron por qué. Ahora bailo y no sé por qué.
 La radio habla sola desde la carpa: «No me sigan. Tengo hambre, y no es de pan.»
 A mí me sonó triste. Y yo de tristeza sé bailar tres ritmos.
 ¡Ya me acordé! Bailaba para que alguien se riera en un mal día. Con eso me basta.
+¡Me toca bailar a mí!
+¡Uy! Me pisaste la cola con elegancia.
 Sígueme el paso. Si te tropiezas, que sea con gracia.
 Turno de medianoche
 En el hospital los sustos también se enferman. Este ya no le da miedo ni a un niño.
@@ -504,6 +539,8 @@ La linterna alumbra una sala vacía. En la pared, alguien mordió la palabra «d
 Estaba vigilando. Con los ojos cerrados se oye mejor.
 Suena un celular sin batería. Al otro lado, un aleteo.
 Así terminaba: alguien apaga la luz y dice buenas noches. Gracias. Buenas noches.
+¿Bu? ¿Funcionó? ¡Funcionó!
+Qué susto. Y se supone que lo doy yo.
 Voy a tratar de asustarte. Si no me sale, finge un poquito.
 El celular sigue sonando. ¿Qué haces?
 Contestar
@@ -519,6 +556,8 @@ En el último vagón hay arena, una maleta abierta y más polvo gris.
 Vi el pueblo desde arriba. Tiene un roto enorme en la mitad.
 La encontré y la perdí en el mismo minuto. Soy un profesional muy completo.
 Nombre en clave: la Polilla. No roba por maldad. Está buscando algo entre los cuentos.
+Lo anoté todo. Menos cómo lo hice.
+Me descubriste. Era yo todo el tiempo.
 Te voy a interrogar. No sé cómo se hace. Empieza tú.
 El bosque de las frases cortadas
 El bosque susurra, pero solo la mitad de cada frase.
@@ -527,6 +566,8 @@ Un violín toca solo. La melodía se corta siempre en la misma nota.
 ¿Tú también me vas a contar a medias?
 Fue la primera vez que le viste los ojos. No eran de ladrona.
 Hace años empecé un cuento sobre una polilla. Nunca lo terminé. No pensé que ella se fuera a dar cuenta.
+Nada por aquí, y por allá un nudo.
+Ese truco no lo conocía. Enséñamelo.
 Un truco viejo: la magia es una historia que nadie interrumpió.
 El castillo de nadie
 Del castillo quedan una torre, una silla y un príncipe que barre.
@@ -536,6 +577,8 @@ El espejo que miente dice que todo está bien. Por primera vez, alguien se lo ag
 Quise comprar el castillo. Me dijeron que lo que falta no tiene precio. Qué grosería tan bonita.
 Barro porque un reino limpio parece que fuera a volver.
 El final era sencillo: la gente se fue, pero se fue junta. Cose eso. Lo demás es piedra.
+Perdón. Hace años que no ganaba nada.
+Bien peleado. Yo barro los hilos.
 Pelearé con cortesía. Perder ya sé.
 El príncipe te ofrece la escoba. ¿Qué haces?
 Barrer a su lado
@@ -552,6 +595,8 @@ Según mis datos, ella no digiere los finales. Los prueba y no le quedan.
 Le puse alas al tractor y una canaleta a la gotera. Una de las dos funcionó, y no fue la canaleta.
 Alguien dejó un planeta de juguete en la ventana. Tiene un país que se llama Retazo.
 Conclusión: no hay que detenerla. Hay que terminarla. Suena feo, pero es bonito.
+Victoria detectada. Sonrisa no encontrada.
+Error 404: no encontré con qué coser.
 Iniciando duelo. Advertencia: me puedo oxidar de la emoción.
 El estadio sin goles
 Cuarenta mil sillas vacías y un loro narrando un partido que no existe.
@@ -560,6 +605,8 @@ Vine por la ensalada y me quedé por el silencio. Da más miedo que yo.
 El huevo dorado se abre en la cancha. Adentro hay una hoja: «Había una vez una polilla que…»
 Eso no lo dije yo. Y es la primera vez que eso es verdad.
 La hoja es de ella. Es su primer renglón. No tiene más.
+¡Gooool! Este sí es verdad.
+Me dejé ganar. Bueno, no. Ay.
 Te digo una verdad: vas a ganar. Ay, ya no sé si era mentira.
 La biblioteca de los comienzos
 Los estantes están llenos de libros que empiezan muy bien.
@@ -568,6 +615,8 @@ Hay una caja que no se abre. Tiene tu nombre en la tapa.
 La caja se abre cuando alguien termina lo que empezó. No la quemes: ya probé.
 El reloj de arena está roto. Aun así, algo se está acabando.
 Llévate los finales que quieras. Ella te espera arriba, donde se ve todo.
+¿Gané? ¿Yo? ¡Qué miedo!
+Calma. Perder me asusta menos.
 Voy a tener valor durante tres minutos. Cuéntalos tú.
 El dragón te muestra un final que no es tuyo. ¿Qué haces?
 Leerlo
@@ -584,6 +633,8 @@ No subiste sin compañía. Todo el pueblo te está prestando hilo.
 Yo te empecé, Polilla, y me quedé dormido. Perdóname. Esta vez me quedo hasta el final.
 Si me terminas mal, me quedo mal para siempre. Piénsalo.
 Espera… Esa puntada sí se siente mía.
+Otra historia que se queda a medias.
+Esa no la vi venir. Ni con cuatro ojos.
 Cose, entonces. Voy a soltar cada puntada que no me crea.
 ¿Cómo termina la historia de la Polilla?
 Se queda en Retazo
@@ -624,6 +675,14 @@ Esta costura la cierras tú. Yo sostengo la tela.
 «Entonces alguien subió a la azotea con una aguja. No traía un final. Traía tiempo, que es de lo que están hechos.»
 «Y la polilla entendió que su cuento no estaba roto. Estaba abierto, como una puerta cuando esperan a alguien.»
 Ahora sí: fin. O, como decimos en Retazo, buenas noches.
+Me quedé pensando quién dejó esa pista.
+Hacía días que nadie se reía así por aquí.
+Voy a dormir con la luz prendida. Valió la pena.
+Me hiciste viajar sin moverme de la silla.
+Eso no tiene explicación, y así está perfecto.
+No estoy llorando. Es que se me metió un hilo.
+Qué manera tan rara de resolverlo. Me gusta.
+Con esa historia aquí se arma la fiesta.
 Todo empezó así
 Una noche cualquiera
 Nadie lo esperaba

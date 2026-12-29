@@ -1,3 +1,5 @@
+> **Historia (19‑dic‑2026).** Se guarda por la idea del autor y las reglas de la casa. El estado de hoy está en `docs/RELEVO.md`.
+
 # Prompt para la sesión de HILVANA (nombre provisional) · Cartas para Historias
 
 > Cópialo entero en la sesión nueva (Claude, Codex, Gemini u otra IA) que se encargará de este juego.

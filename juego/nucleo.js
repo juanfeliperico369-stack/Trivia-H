@@ -1,7 +1,7 @@
-/* HILVANA · Núcleo (2.0): lo que comparten todas las pantallas. Ajustes, idioma, avisos, ventanas, cartas y acciones de los botones. */
+/* HILVANA · Núcleo (3.0): lo que comparten todas las pantallas. Ajustes, idioma, avisos, ventanas, cartas y acciones de los botones. */
 (function () {
   'use strict';
-  const VERSION = '2.2.2', ID = window.Idiomas, T = ID.T, C = window.Coleccion, S = window.Sonido, K = window.Comic, H = window.Hilos, CA = window.HISTORIAS.cartas;
+  const VERSION = '3.0.0', ID = window.Idiomas, T = ID.T, C = window.Coleccion, S = window.Sonido, K = window.Comic, H = window.Hilos, CA = window.HISTORIAS.cartas;
   const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const limpiar = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 16);
   const leer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, escribir = (k, v) => { try { const s = JSON.stringify(v); localStorage.setItem(k, s); return s; } catch (e) { return ''; } };
@@ -18,13 +18,13 @@
   }
   addEventListener('storage', e => { if (e.key === PROG || e.key === null) alDia(); }); addEventListener('pageshow', alDia); addEventListener('focus', alDia); document.addEventListener('visibilitychange', () => { if (!document.hidden) alDia(); });
   // Ajustes
-  const AJ = Object.assign({ idioma: '', musica: true, efectos: true, vibra: true, calma: false, grande: false, contraste: false }, (a => { const o = {}; if (a && typeof a === 'object') { ['musica', 'efectos', 'vibra', 'calma', 'grande', 'contraste'].forEach(k => { if (typeof a[k] === 'boolean') o[k] = a[k]; }); if (ID.LISTA.some(x => x[0] === a.idioma)) o.idioma = a.idioma; } return o; })(leer('hilvana.ajustes')));
+  const AJ = Object.assign({ idioma: '', musica: true, efectos: true, vibra: true, calma: false, grande: false, contraste: false, luz: true }, (a => { const o = {}; if (a && typeof a === 'object') { ['musica', 'efectos', 'vibra', 'calma', 'grande', 'contraste', 'luz'].forEach(k => { if (typeof a[k] === 'boolean') o[k] = a[k]; }); if (ID.LISTA.some(x => x[0] === a.idioma)) o.idioma = a.idioma; } return o; })(leer('hilvana.ajustes')));
   function vestir() { // lo que está puesto se vuelve atributos de <body>; los estilos están en estilo.css
     const b = document.body; ['hilo', 'papel', 'trazo', 'marco'].forEach(t => b.setAttribute('data-' + t, C.puesto(t)));
     b.classList.toggle('calma', AJ.calma); document.documentElement.classList.toggle('grande', AJ.grande); b.classList.toggle('contraste', AJ.contraste);
     S.V.musica = AJ.musica; S.V.efectos = AJ.efectos; S.V.vibra = AJ.vibra;
   }
-  const ajustar = (k, v) => { AJ[k] = v; escribir('hilvana.ajustes', AJ); if (k === 'idioma') ID.poner(v); vestir(); S.musica(); };
+  const ajustar = (k, v) => { AJ[k] = v; escribir('hilvana.ajustes', AJ); if (k === 'idioma') ID.poner(v); vestir(); S.musica(); if (window.Luz && (k === 'luz' || k === 'contraste' || k === 'calma')) window.Luz.cambia(); };
   ID.poner(AJ.idioma || ID.delEquipo());
 
   document.body.insertAdjacentHTML('afterbegin', window.Escenas.telas);
@@ -53,7 +53,7 @@
   const POLILLA = ['personaje', '', 'La Polilla']; // la carta secreta
   // o: { n: número de orden, hilos: mostrar los hilos, extra: clases }
   function carta(i, o) {
-    o = o || {}; const c = CA[i] || POLILLA; return '<div class="carta ' + c[0] + ' ' + (o.extra || '') + '" role="img" aria-label="' + esc(T(TIPO[c[0]]) + ': ' + nombre(i) + (o.hilos ? '. ' + H.DE[i].split('').map(h => T(H.HILOS[h].n)).join(', ') : '')) + '">' + (o.n ? '<span class="num">' + o.n + '</span>' : '') + '<span class="tipo">' + esc(T(TIPO[c[0]])) + '</span><span class="ilu">' + (C.puesto('trazo') === 'linea' ? K.cabeza(i) : K.svg(i)) + '</span><b>' + esc(nombre(i)) + '</b>' + (o.hilos ? nudos(i) : '') + '</div>';
+    o = o || {}; const c = CA[i] || POLILLA; return '<div class="carta ' + c[0] + ' ' + (o.extra || '') + '" role="img" aria-label="' + esc(T(TIPO[c[0]]) + ': ' + nombre(i) + (o.hilos ? '. ' + H.DE[i].split('').map(h => T(H.HILOS[h].n)).join(', ') : '')) + '">' + (o.n ? '<span class="num">' + o.n + '</span>' : '') + '<span class="tipo">' + esc(T(TIPO[c[0]])) + '</span><span class="ilu">' + (C.puesto('trazo') === 'linea' ? K.cabeza(i) : K.svg(i)) + '</span><b>' + esc(nombre(i)) + '</b>' + (o.hilos ? nudos(i) : '') + (o.pie || '') + '</div>';
   }
   // Para quien usa teclado o lector de pantalla: al redibujar la mano, el foco sigue en la carta de al lado y se dice qué pasó
   const enMano = () => { const b = document.activeElement; return b && b.parentNode && b.parentNode.id === 'mano' ? [...b.parentNode.children].indexOf(b) : -1; };

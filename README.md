@@ -3,7 +3,7 @@
 **Inventa rápido. Que tenga lógica.** Algo se está comiendo los finales de los cuentos, y tú tienes la aguja.
 
 - **Solo:** una campaña de 100 niveles en un cómic que cambia de color con cada tomo. Coses una carta con otra, armas combos y decides el final. También hay Hilo del día e Hilo infinito.
-- **Con tu gente:** cinco modos para contar historias en voz alta contra el reloj, de 2 a 10 personas y con un solo celular.
+- **Con tu gente:** seis modos para contar historias en voz alta contra el reloj, uno de ellos en equipo, de 2 a 10 personas y con un solo celular.
 
 62 cartas, 112 propósitos, 100 objetos que se ganan jugando y 10 idiomas. Sin internet, sin cuenta y sin recoger datos.
 
