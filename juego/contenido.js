@@ -1,4 +1,5 @@
-/* Cartas para Historias — contenido: 50 cartas (personajes, objetos, lugares) y 100 papelitos de propósito. */
+/* Cartas para Historias — contenido: 50 cartas (personajes, objetos, lugares) y 100 papelitos de propósito.
+ * Del 50 en adelante, el mazo «Del barrio» (2.2.1): 12 cartas y 12 propósitos que solo salen en «Con tu gente». La campaña usa las primeras 50. */
 window.HISTORIAS = {
   cartas: [
     // 17 personajes
@@ -13,15 +14,19 @@ window.HISTORIAS = {
     ['objeto', '🎩', 'Sombrero mágico'], ['objeto', '🧭', 'Brújula al revés'], ['objeto', '🪐', 'Planeta de juguete'], ['objeto', '🔦', 'Linterna eterna'], ['objeto', '🥚', 'Huevo dorado'],
     // 16 lugares
     ['lugar', '🏔️', 'Casa en la montaña'], ['lugar', '🚂', 'Tren nocturno'], ['lugar', '🏝️', 'Isla desierta'], ['lugar', '🏰', 'Castillo en ruinas'],
-    ['lugar', '🏪', 'Tienda de barrio'], ['lugar', '🌋', 'Volcán dormido'], ['lugar', '🏫', 'Colegio abandonado'], ['lugar', '🛸', 'Nave espacial'],
+    ['lugar', '🏪', 'Miscelánea de la esquina'], ['lugar', '🌋', 'Volcán dormido'], ['lugar', '🏫', 'Colegio abandonado'], ['lugar', '🛸', 'Nave espacial'],
     ['lugar', '🌊', 'Fondo del mar'], ['lugar', '🎪', 'Circo ambulante'], ['lugar', '🏥', 'Hospital a medianoche'], ['lugar', '🌳', 'Bosque que susurra'],
-    ['lugar', '🚌', 'Bus intermunicipal'], ['lugar', '🏟️', 'Estadio vacío'], ['lugar', '📚', 'Biblioteca secreta'], ['lugar', '🌆', 'Azotea de la ciudad']
+    ['lugar', '🚌', 'Bus intermunicipal'], ['lugar', '🏟️', 'Estadio vacío'], ['lugar', '📚', 'Biblioteca secreta'], ['lugar', '🌆', 'Azotea de la ciudad'],
+    // Del barrio: 4 personajes, 4 objetos y 4 lugares
+    ['personaje', '💐', 'Silletero con afán'], ['personaje', '☕', 'Señora del tinto'], ['personaje', '🚕', 'Taxista filósofo'], ['personaje', '🔊', 'Vecino del parlante'],
+    ['objeto', '☂️', 'Paraguas prestado'], ['objeto', '🍲', 'Olla del sancocho'], ['objeto', '🧣', 'Ruana remendada'], ['objeto', '🪁', 'Cometa rebelde'],
+    ['lugar', '🚡', 'Cabina del cable'], ['lugar', '🌫️', 'Mirador con neblina'], ['lugar', '🕯️', 'Patio de las velitas'], ['lugar', '🪜', 'Escalera de mil pasos']
   ],
   propositos: [
     'Un misterio: alguien perdió algo muy importante', 'Una historia de amor imposible', 'Un cuento para que un niño se duerma', 'Una noticia de última hora',
     'Una leyenda de tu pueblo', 'Un comercial de televisión', 'La peor primera cita', 'Una historia de terror (sin sangre)', 'Una carta de disculpa',
     'El origen de un superhéroe', 'Un robo perfecto que salió mal', 'Una receta de cocina muy extraña', 'Un día normal que se volvió épico', 'Una venganza muy educada',
-    'Un viaje en el tiempo', 'Un juicio en un tribunal', 'Una fábula con moraleja', 'Una entrevista de trabajo', 'La final de un campeonato',
+    'Un día que se repite', 'Un juicio en un tribunal', 'Una fábula con moraleja', 'Una entrevista de trabajo', 'La final de un campeonato',
     'Una boda que nadie olvidará', 'Un invento que cambió el mundo', 'Una mentira que creció demasiado', 'El último día en la Tierra', 'Un rescate heroico',
     'Una competencia de talentos', 'Un sueño que se hizo realidad', 'Una pesadilla divertida', 'Un concurso de cocina', 'Una mudanza caótica',
     'Una aventura en vacaciones', 'Un secreto de familia', 'Una profecía antigua', 'Un malentendido gigante', 'Una carrera contra el reloj',
@@ -37,6 +42,10 @@ window.HISTORIAS = {
     'Una isla que aparece y desaparece', 'Una persecución en cámara lenta', 'Un premio inmerecido', 'Una venta de garaje mágica', 'Un pacto entre enemigos',
     'Una inundación en la cocina', 'Un día sin internet', 'Un robot aprende a sentir', 'La verdad sobre el ratón Pérez', 'Un viaje a la Luna en bicicleta',
     'Una telenovela en 1 minuto', 'Un cuento de hadas moderno', 'Un apagón en el estadio', 'La primera vez que llovió', 'Un tren que viaja al pasado',
-    'Un pueblo donde nadie miente', 'Un mapa que dibuja el futuro', 'Un concurso de mentiras', 'Una despedida feliz', 'La historia que nadie se atrevía a contar', 'Un héroe que llega tarde a todo'
+    'Un pueblo donde nadie miente', 'Un mapa que dibuja el futuro', 'Un concurso de mentiras', 'Una despedida feliz', 'La historia que nadie se atrevía a contar', 'Un héroe que llega tarde a todo',
+    // Del barrio, con guiños a cuentos y leyendas
+    'Un sancocho que se salió de control', 'La noche en que la Llorona perdió la voz', 'Un aguacero que duró cuatro años', 'Un sombrero que no era un sombrero',
+    'El gigante resultó ser un molino', 'Alguien amanece convertido en bicho', 'Un hilo para salir del laberinto', 'La vuelta al barrio en ochenta minutos',
+    'Una casa que camina con patas de gallina', 'Un zapato que solo le sirve a una persona', 'La trasnochada número mil y uno', 'Todos en la cuadra saben el final, menos la víctima'
   ]
 };

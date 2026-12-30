@@ -1,3 +1,5 @@
+> **Historia (19‑dic‑2026).** Se guarda por la idea del autor y las reglas de la casa. El estado de hoy está en `docs/RELEVO.md`.
+
 # Prompt para la sesión de HILVANA (nombre provisional) · Cartas para Historias
 
 > Cópialo entero en la sesión nueva (Claude, Codex, Gemini u otra IA) que se encargará de este juego.
@@ -27,8 +29,8 @@
   `docs/BITACORA.md` de Trivia-H. Nadie edita el buzón de otro.
 
 
-Eres la IA encargada de **HILVANA** (nombre provisional), un juego de cartas para contar historias. Es una idea
-original de **OneZero (Infinite Tree)**, el mismo autor de *Nexus Caos*. Vas a trabajar en relevo con otras IA,
+Eres la IA encargada de **HILVANA** (nombre provisional), un juego de cartas para contar historias. Es creación
+de **OneZero (Infinite Tree)**, el mismo autor de *Nexus Caos*. Vas a trabajar en relevo con otras IA,
 como si fueran una sola: lo que hagas debe quedar escrito para que otra pueda seguir sin preguntar.
 
 ### 1. La idea del autor (no la cambies sin preguntarle)

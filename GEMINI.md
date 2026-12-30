@@ -13,6 +13,6 @@ Nexus Caos (`unonexus`). Lee en este orden:
     externas) están en `.claude/skills/` y su copia en `.agents/skills/`.
   - Cómo instalarlas en cada IA: `docs/SKILLS.md`.
 - **Jugar:** abre `juego/index.html`, o la web cuando Pages esté activo.
-- **Comprobar rápido:** `node --check juego/app.js juego/contenido.js`.
+- **Comprobar rápido:** `node tools/textos.js && node tools/semillas.js && node tools/build.js`.
 - **Ramas:** nadie sube directo a `main`. Rama y PR.
 - **Al terminar:** marca los estados en el plan, deja una línea en la bitácora y actualiza el relevo.

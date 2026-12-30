@@ -17,6 +17,7 @@ import android.webkit.WebViewClient;
 /** HILVANA — contenedor Android: una WebView con el juego (assets/index.html), sin internet ni permisos de datos. */
 public class MainActivity extends Activity {
     WebView web;
+    android.window.OnBackInvokedCallback atras;
 
     /** Puente mínimo: solo compartir el texto de la historia con el menú de Android. */
     public class Puente {
@@ -25,7 +26,7 @@ public class MainActivity extends Activity {
             if (texto == null) return;
             if (texto.length() > 4000) texto = texto.substring(0, 4000);
             final Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texto);
-            runOnUiThread(() -> { try { startActivity(Intent.createChooser(i, "Compartir la historia")); } catch (Exception e) { } });
+            runOnUiThread(() -> { try { startActivity(Intent.createChooser(i, null)); } catch (Exception e) { } });
         }
     }
 
@@ -33,7 +34,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#f4eee1"));
+        web.setBackgroundColor(Color.parseColor("#d6e2da"));
         setContentView(web);
         if (Build.VERSION.SDK_INT >= 30) {
             web.setOnApplyWindowInsetsListener((View v, WindowInsets in) -> {
@@ -42,6 +43,8 @@ public class MainActivity extends Activity {
                 return WindowInsets.CONSUMED;
             });
         }
+        // Desde Android 16 (target 36) el sistema ya no llama a onBackPressed: el gesto atrás llega por aquí
+        if (Build.VERSION.SDK_INT >= 33) { atras = this::volver; getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, atras); }
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -74,10 +77,14 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
 
     @Override
-    public void onBackPressed() {
+    public void onBackPressed() { volver(); }
+
+    void volver() {
         web.evaluateJavascript("window.HilvanaAtras ? HilvanaAtras() : false", v -> { if (!"true".equals(v)) finish(); });
     }
 
     @Override
-    protected void onDestroy() { web.destroy(); super.onDestroy(); }
+    protected void onDestroy() {
+        if (Build.VERSION.SDK_INT >= 33 && atras != null) getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(atras);
+        web.destroy(); super.onDestroy(); }
 }
