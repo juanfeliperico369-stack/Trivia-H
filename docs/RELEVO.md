@@ -1,5 +1,6 @@
 # Relevo de HILVANA (nombre provisional) · Cartas para Historias
 
+> **Para la IA central:** empieza por `docs/ENTREGA-IA-CENTRAL.md`, con lo hecho, cómo verificarlo y lo que nadie ha comprobado.
 > **Estado (29‑dic‑2026): versión 3.0.0, la definitiva, completa y firmada.** Suma la capa de luz y aplica lo que quedaba de la auditoría. Publicada en la página oficial (`gh-pages` `04fbdec`) y unida a `main` el 29‑dic, con permiso del autor.
 > **Lo nuevo (3.0.0):** `juego/luz.js` (la luz, en WebGL2 propio; si falta o se apaga, queda el dibujo de siempre), reglas de la casa y puntaje mínimo por tomo (`hilos.js`), duelos con las cartas del rival a la vista, el modo «Juntos», «Abrir todo gratis» en la página y una melodía por tomo.
 > **No muevas:** las cartas 0 a 49 de `contenido.js` (la campaña sale de ellas); las del mazo «Del barrio» van de la 50 en adelante. Si tocas `hilos.js`, corre `semillas.js` y `medir.js`.
