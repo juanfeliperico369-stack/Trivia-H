@@ -1,6 +1,6 @@
 # HILVANA · Negocio y simulación de ganancias
 
-*Versión 3.0.0 · 29 de diciembre de 2026. Son estimaciones para decidir, no promesas. Los pesos van a 4.000 COP por dólar, solo como referencia. Corregido con la auditoría externa (`docs/auditoria/07-NEGOCIO.md`).*
+*Versión 4.0.0 · 31 de diciembre de 2026. Son estimaciones para decidir, no promesas. Los pesos van a 4.000 COP por dólar, solo como referencia. Corregido con la auditoría externa (`docs/auditoria/07-NEGOCIO.md`).*
 
 ## Lo esencial
 

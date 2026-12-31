@@ -24,3 +24,6 @@ jobs:
       - run: node tools/bot.js arreglos
       - run: node tools/bot.js gente
       - run: node tools/bot.js luz
+      - run: node tools/bot.js controles
+      - run: node tools/bot.js telar
+      - run: node tools/bot.js secretos

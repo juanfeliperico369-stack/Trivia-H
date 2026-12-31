@@ -1,4 +1,4 @@
-/* HILVANA · Con tu gente (3.0): el juego de siempre, pasando el celular. Clásico, En orden, Cadena, Rápido, Clasificatoria y Juntos.
+/* HILVANA · Con tu gente (3.0): el juego de siempre, pasando el celular. Clásico, En orden, Cadena, Rápido, Clasificatoria, Juntos y la Polilla infiltrada.
  * El grupo decide si la historia fue verosímil. Sin internet y sin datos personales: los nombres se quedan en este dispositivo. */
 (function () {
   'use strict';
@@ -9,7 +9,8 @@
     cadena: { n: 'Cadena', d: 'Una sola historia entre todos: sacas una carta y continúas lo que se viene contando.', t: 20, cadena: true, tiempos: [15, 20, 30, 45] },
     rapido: { n: 'Rápido', d: 'La cadena a toda velocidad. Si no alcanzas a decir algo con tu carta, te quedas sin el punto.', t: 10, cadena: true, tiempos: [5, 10] },
     clasificatoria: { n: 'Clasificatoria', d: 'La cadena con 3 vidas. Si no logras seguir la historia, pierdes una. Gana quien quede en pie.', t: 20, cadena: true, vidas: 3, tiempos: [10, 15, 20, 30] },
-    juntos: { n: 'Juntos', d: 'Nadie compite: una sola historia y tres vidas para todo el grupo. Ganan si llegan a la meta entre todos.', t: 30, cadena: true, equipo: 3, tiempos: [20, 30, 45, 60] }
+    juntos: { n: 'Juntos', d: 'Nadie compite: una sola historia y tres vidas para todo el grupo. Ganan si llegan a la meta entre todos.', t: 30, cadena: true, equipo: 3, tiempos: [20, 30, 45, 60] },
+    infiltrada: { n: 'Polilla infiltrada', d: 'Todos saben de qué trata la historia, menos una persona: la Polilla. Cada quien suma una parte y al final señalan quién fingía. De 3 personas en adelante.', t: 20, cadena: true, infil: true, tiempos: [15, 20, 30, 45] }
   };
   const CONTEXTOS = { azar: 'Propósito al azar', grupo: 'El grupo lo escribe', ambos: 'Los dos' };
   const CLAVE = 'hilvana.v1', IX = new Map(H.cartas.map((c, i) => [c[2], i])), POL = ['personaje', '', 'La Polilla']; IX.set(POL[2], 'P');
@@ -36,7 +37,7 @@
   const carta = (c, n, x) => window.HV.carta(IX.get(c[2]), { n, extra: x });
   const nodo = c => '<span class="n">' + K.cabeza(IX.get(c[2])) + esc(T(c[2])) + '</span>', hilo = () => '<div class="hilo">' + S.hilo.map(x => nodo(x.c)).join('<span class="s">┄</span>') + '</div>';
   const campo = t => '<p class="campo">' + esc(T(t)) + '</p>', activos = () => S.jug.filter(j => !j.fuera);
-  const papel = () => '<div class="papel">' + esc(T(S.prop)) + (S.ctx ? '<span class="ctx">' + esc(T('Contexto del grupo: {0}', S.ctx)) + '</span>' : '') + '</div>';
+  const papel = () => S.inf && !S.inf.fin ? '<div class="papel">' + esc(T('El propósito es secreto. Que la Polilla no lo descubra.')) + '</div>' : '<div class="papel">' + esc(T(S.prop)) + (S.ctx ? '<span class="ctx">' + esc(T('Contexto del grupo: {0}', S.ctx)) + '</span>' : '') + '</div>';
   const poner = (h, cl) => { if (cta) { cta.parar(); cta = null; } ver('<div class="pag ' + (cl || '') + '">' + h + '</div>', U.clase('mesa', S ? S.turno % 10 : U.tomoHoy()), S ? salir : U.inicio); };
   // La carta especial o el reto del turno (especiales.js)
   const espDe = () => S.esp ? E.CARTAS[S.esp] : null, bonus = () => (espDe() || S.reto) ? 1 : 0;
@@ -55,8 +56,8 @@
   function inicio() {
     S = null; const M = MODOS[CFG.modo], y = $('.config') ? scrollY : 0;
     poner(barra(T('Con tu gente'), '') + campo('Modo') + chips('mModo', Object.keys(MODOS).map(k => [k, T(MODOS[k].n)]), k => CFG.modo === k) + '<p class="nota">' + esc(T(M.d)) + '</p>' +
-      campo('De qué trata la historia') + chips('mContexto', Object.keys(CONTEXTOS).map(k => [k, T(CONTEXTOS[k])]), k => CFG.contexto === k) + campo('Tiempo por turno') + chips('mTiempo', M.tiempos.map(t => [t, t + ' s']), t => CFG.tiempo === t) +
-      (M.vidas ? '' : campo('Gana quien llegue a') + chips('mMeta', [5, 10, 15].map(m => [m, T('{0} puntos', m)]), m => CFG.meta === m)) + (M.vidas || M.equipo ? '' : chips('mSuave', [['si', T('Nadie pierde puntos')]], () => CFG.suave)) + (CFG.modo === 'rapido' ? '' : campo('Cartas especiales') + chips('mEsp', Object.keys(E.OPCIONES).map(k => [k, T(E.OPCIONES[k])]), k => CFG.esp.indexOf(k) >= 0)) +
+      (M.infil ? '' : campo('De qué trata la historia') + chips('mContexto', Object.keys(CONTEXTOS).map(k => [k, T(CONTEXTOS[k])]), k => CFG.contexto === k)) + campo('Tiempo por turno') + chips('mTiempo', M.tiempos.map(t => [t, t + ' s']), t => CFG.tiempo === t) +
+      (M.vidas || M.infil ? '' : campo('Gana quien llegue a') + chips('mMeta', [5, 10, 15].map(m => [m, T('{0} puntos', m)]), m => CFG.meta === m)) + (M.vidas || M.equipo || M.infil ? '' : chips('mSuave', [['si', T('Nadie pierde puntos')]], () => CFG.suave)) + (CFG.modo === 'rapido' || M.infil ? '' : campo('Cartas especiales') + chips('mEsp', Object.keys(E.OPCIONES).map(k => [k, T(E.OPCIONES[k])]), k => CFG.esp.indexOf(k) >= 0)) +
       campo('Mazo extra') + chips('mBarrio', [['si', T('Del barrio')]], () => CFG.barrio) + '<p class="nota">' + esc(T('12 cartas y 12 propósitos con sabor a barrio de montaña.')) + '</p>' +
       campo('Jugadores') + CFG.jugadores.map((n, i) => '<div class="fila"><input type="text" data-i="' + i + '" value="' + esc(n) + '" maxlength="16" aria-label="' + esc(T('Jugador {0}', i + 1)) + '" autocomplete="off"><button class="mini" data-a="mQuitar" data-i="' + i + '" aria-label="' + esc(T('Quitar')) + '"' + (CFG.jugadores.length <= 2 ? ' disabled' : '') + '>✕</button></div>').join('') +
       '<button class="btn sec" data-a="mMas"' + (CFG.jugadores.length >= 10 ? ' disabled' : '') + '>+ ' + esc(T('Agregar jugador')) + '</button>' + btn('mEmpezar', esc(T('Empezar')), 'hilo') + btn('mComo', esc(T('Cómo se juega')), 'sec'), 'config'); window.scrollTo(0, y);
@@ -68,9 +69,9 @@
       '<div class="cartas peq">' + [0, 17, 34].map(i => window.HV.carta(i)).join('') + '</div>' + btn('mGuiar', esc(T('Jugar una partida guiada')), 'hilo') + '</div>', U.clase('mesa', U.tomoHoy()), inicio);
   }
   function empezar() {
-    guardar(); const M = MODOS[CFG.modo], pol = [POL[2], T(POL[2])].map(x => x.toLowerCase()); if (CFG.jugadores.some(n => pol.indexOf(limpiar(n).toLowerCase()) >= 0 || /^polilla$/i.test(limpiar(n)))) SEC.halla('invitada', true);
+    guardar(); const M = MODOS[CFG.modo]; if (M.infil && CFG.jugadores.length < 3) return aviso(T('Para este modo hacen falta 3 personas o más')); const pol = [POL[2], T(POL[2])].map(x => x.toLowerCase()); if (CFG.jugadores.some(n => pol.indexOf(limpiar(n).toLowerCase()) >= 0 || /^polilla$/i.test(limpiar(n)))) SEC.halla('invitada', true);
     S = { guia: CFG.guia, modo: CFG.modo, M, eq: M.equipo ? { pts: 0, vidas: M.equipo } : null, resta: !CFG.suave && !M.equipo, t: CFG.tiempo, meta: CFG.meta, mazo: mazo(), props: papeles(), turno: 0, hilo: [], historias: [], prev: null, ctx: '', prop: '', jug: CFG.jugadores.map((n, i) => ({ nombre: limpiar(n) || T('Jugador {0}', i + 1), pts: 0, vidas: M.vidas || 0, fuera: false })) };
-    S.prop = proposito(); if (CFG.contexto === 'azar') return cubierta();
+    S.prop = proposito(); if (M.infil) return infiltra(); if (CFG.contexto === 'azar') return cubierta();
     poner('<h2>' + esc(T('El contexto del grupo')) + '</h2><p class="lema">' + esc(T('Pónganse de acuerdo: ¿dónde, cuándo o con qué tono pasa la historia?')) + '</p><input type="text" id="ctx" maxlength="90" placeholder="' + esc(T('Ej.: en un pueblo, en Navidad')) + '" aria-label="' + esc(T('El contexto del grupo')) + '" autocomplete="off">' +
       (CFG.contexto === 'ambos' ? campo('Y el propósito al azar') + papel() : '') + btn('mCtx', esc(T('Listo')), 'hilo') + btn('mesa', esc(T('Volver')), 'sec'), 'centro'); $('#ctx').focus();
   }
@@ -79,11 +80,11 @@
   // Pasa el celular a quien sigue
   function cubierta() {
     const j = S.jug[S.turno], h = S.M.cadena && S.hilo.length;
-    poner(barra(T(MODOS[S.modo].n), S.M.vidas ? '' : T('meta {0}', S.meta), 'mSalir') + marcador() + campo('De qué trata la historia') + papel() + (h ? campo('La historia va así') + hilo() : '') + '<div class="pasa"><div class="carta-r">' + K.reverso(C.puesto('reverso')) + '</div><div>' + campo('Pasa el celular a') + '<h2>' + esc(j.nombre) + '</h2></div></div>' + guia('cubierta') +
-      btn('mVer', esc(S.M.cadena ? T('Sacar mi carta') : T('Ver mis cartas')), 'ocre') + (h || CFG.contexto === 'grupo' ? '' : btn('mProp', esc(T('Cambiar propósito')), 'sec')) + (S.prev ? btn('mDeshacer', esc(T('Deshacer el último voto')), 'sec') : ''), 'centro');
+    poner(barra(T(MODOS[S.modo].n), S.M.vidas ? '' : S.inf ? T('Vuelta {0} de {1}', Math.floor(S.inf.k / S.jug.length) + 1, S.inf.vueltas) : T('meta {0}', S.meta), 'mSalir') + (S.inf ? '' : marcador()) + campo('De qué trata la historia') + papel() + (h ? campo('La historia va así') + hilo() : '') + '<div class="pasa"><div class="carta-r">' + K.reverso(C.puesto('reverso')) + '</div><div>' + campo('Pasa el celular a') + '<h2>' + esc(j.nombre) + '</h2></div></div>' + guia('cubierta') +
+      btn('mVer', esc(S.M.cadena ? T('Sacar mi carta') : T('Ver mis cartas')), 'ocre') + (h || S.inf || CFG.contexto === 'grupo' ? '' : btn('mProp', esc(T('Cambiar propósito')), 'sec')) + (S.prev ? btn('mDeshacer', esc(T('Deshacer el último voto')), 'sec') : ''), 'centro');
   }
   function verCartas() {
-    S.mias = S.M.cadena ? [sacar()] : barajar([sacar('personaje'), sacar('objeto'), sacar('lugar')]); const t = E.tirar(CFG.esp, S.modo); S.esp = t.esp; S.reto = t.reto; S.cambio = false; SON.fx('pasa'); pintarVer();
+    S.mias = S.M.cadena ? [sacar()] : barajar([sacar('personaje'), sacar('objeto'), sacar('lugar')]); const t = S.inf ? { esp: null, reto: null } : E.tirar(CFG.esp, S.modo); S.esp = t.esp; S.reto = t.reto; S.cambio = false; SON.fx('pasa'); pintarVer();
   }
   function pintarVer() {
     const j = S.jug[S.turno], c = espDe(), cambia = c && c.comodin && !S.cambio, num = i => S.modo === 'orden' ? i + 1 : 0;
@@ -96,6 +97,7 @@
   }
   const puntosSi = () => S.M.cadena ? 1 : S.modo === 'orden' ? 3 : 2;
   function votar(agotado) {
+    if (S.inf) return sigueInf(true);
     const j = S.jug[S.turno], b = (t, v, x, cl) => '<button class="btn ' + cl + '" data-a="mVoto" data-v="' + v + '"' + (x ? ' data-x="1"' : '') + '>' + t + '</button>';
     poner('<h2>' + esc(agotado ? T('¡Tiempo!') : T('{0} terminó', j.nombre)) + '</h2><p class="lema">' + esc(T('El grupo decide: ¿fue verosímil y usó sus cartas?')) + '</p><div class="cartas peq">' + S.mias.map(c => carta(c)).join('') + '</div>' + especial(true) + guia('votar') +
       (espDe() && espDe().mentira ? b(esc(T('Sí, y nadie halló la mentira')) + ' · +' + (puntosSi() + 1), 'si', 1, 'musgo') + b(esc(T('Sí, pero la descubrieron')) + ' · +' + puntosSi(), 'si', 0, 'musgo') : b(esc(T('Sí, ¡bien hilada!')) + ' · +' + (puntosSi() + bonus()), 'si', bonus(), 'musgo')) +
@@ -110,7 +112,7 @@
   }
   // Le toca a quien sigue. «Paso» llega aquí sin votar: no cuesta nada y no hay que dar explicaciones
   function sigue() {
-    const antes = S.turno; do { S.turno = (S.turno + 1) % S.jug.length; } while (S.jug[S.turno].fuera);
+    if (S.inf) return sigueInf(false); const antes = S.turno; do { S.turno = (S.turno + 1) % S.jug.length; } while (S.jug[S.turno].fuera);
     if (S.guia && S.turno <= antes) finGuia(); if (!S.M.cadena && CFG.contexto !== 'grupo') S.prop = proposito(); cubierta();
   }
   function finGuia() { S.guia = false; if (CFG.guia) { CFG.guia = false; guardar(); aviso(T('Ya conocen el juego: la guía se apaga')); } }
@@ -124,6 +126,26 @@
     const gan = S.eq && S.eq.pts >= S.meta, tm = window.HILVANA_HISTORIA.tomos[S.turno % 10];
     poner((S.eq ? '<h1>' + esc(gan ? T('¡La contaron entre todos!') : T('Se rompió el hilo')) + '</h1><p class="lema">' + esc(gan ? T('Retazo tiene una historia nueva.') : T('Faltó poco. La próxima sale.')) + '</p>' : campo(S.M.vidas ? 'El último en pie' : 'Llegó a la meta') + '<h1>' + esc(orden[0].nombre) + '</h1><p class="lema">' + esc(T('¡La mejor hilada de la noche!')) + '</p>') + '<div class="marco">' + K.vineta(tm.guarda, tm.lugar, S.hilo.length, 340, 170, null, S.eq && !gan ? -1 : 1) + '</div>' + marcador(true) + '<p class="suma">+25 ' + esc(T('experiencia')) + ' · +5 <span class="carr"><i></i></span></p>' + (S.hilo.length ? campo('La historia completa') + hilo() : '') +
       (buenas.length ? campo('Las historias que valieron') + '<ul class="historias">' + buenas.slice(-8).map(h => '<li><b>' + esc(h.j) + '</b>: ' + h.cartas.map(c => esc(T(c))).join(', ') + '</li>').join('') + '</ul>' : '') + btn('mCompartir', esc(T('Compartir la historia')), 'ocre') + btn('mEmpezar', esc(T('Otra partida')), 'hilo') + btn('mesa', esc(T('Volver')), 'sec'), 'centro final');
+  }
+  // ---------- la Polilla infiltrada: todos ven el propósito menos una persona, que tiene que disimular ----------
+  const MARCAS = {}; // puntos de la noche, por nombre
+  function infiltra() { const n = S.jug.length; S.guia = false; S.ctx = ''; S.inf = { quien: Math.floor(Math.random() * n), k: 0, ve: 0, vueltas: n > 6 ? 1 : 2, fin: false }; S.jug.forEach(j => { j.pts = MARCAS[j.nombre] || 0; }); S.turno = Math.floor(Math.random() * n); secreto(); }
+  function secreto() {
+    const j = S.jug[S.inf.ve]; poner(barra(T(S.M.n), (S.inf.ve + 1) + '/' + S.jug.length, 'mSalir') + '<div class="pasa"><div class="carta-r">' + K.reverso(C.puesto('reverso')) + '</div><div>' + campo('Pasa el celular a') + '<h2>' + esc(j.nombre) + '</h2></div></div><p class="nota">' + esc(T('Mira tu secreto sin que nadie más lo vea.')) + '</p>' + btn('mSecreto', esc(T('Ver mi secreto')), 'ocre'), 'centro');
+  }
+  ACC.mSecreto = () => { const p = S.inf.ve === S.inf.quien; SON.fx('pasa'); poner((p ? '<div class="marco">' + K.vineta('P', 49, 4, 340, 200) + '</div><h2>' + esc(T('Eres la Polilla')) + '</h2><p>' + esc(T('No sabes de qué trata la historia. Escucha, disimula y descúbrelo.')) + '</p>' : campo('La historia trata de') + '<div class="papel">' + esc(T(S.prop)) + '</div><p>' + esc(T('Cuenta tu parte sin decirlo con todas las letras: la Polilla está escuchando.')) + '</p>') + btn('mYaVi', esc(T('Ya lo vi')), 'hilo'), 'centro'); };
+  ACC.mYaVi = () => { S.inf.ve++; S.inf.ve < S.jug.length ? secreto() : cubierta(); };
+  function sigueInf(conto) { if (conto) { S.hilo.push({ c: S.mias[0], j: S.jug[S.turno].nombre }); SON.fx('cose', 2); } S.inf.k++; S.turno = (S.turno + 1) % S.jug.length; S.inf.k >= S.jug.length * S.inf.vueltas ? acusa() : cubierta(); }
+  function acusa() { poner(barra(T(S.M.n), '', 'mSalir') + '<h2>' + esc(T('¿Quién es la Polilla?')) + '</h2><p>' + esc(T('Hablen un minuto. A la cuenta de tres, todos señalan a la vez. Toquen a quien tenga más dedos encima.')) + '</p>' + hilo() + S.jug.map((j, i) => btn('mAcusa', esc(j.nombre), 'ocre', i)).join('') + btn('mAcusa', esc(T('Hubo empate')), 'sec', -1), 'centro'); }
+  ACC.mAcusa = b => {
+    const n = +b.dataset.v, I = S.inf, p = S.jug[I.quien].nombre; if (n !== I.quien) { SON.fx('no'); return finInf(true, T('Se les escapó: la Polilla era {0}.', p)); }
+    const op = barajar([S.prop].concat(barajar(papeles().filter(x => x !== S.prop)).slice(0, 3))); SON.fx('listo');
+    poner('<h1>' + esc(T('¡La atraparon!')) + '</h1><p>' + esc(T('{0}, te queda una salida: ¿de qué trataba la historia?', p)) + '</p>' + op.map(x => btn('mAdivina', esc(T(x)), '', x)).join(''), 'centro');
+  };
+  ACC.mAdivina = b => { const si = b.dataset.v === S.prop; finInf(si, si ? T('La atraparon, pero descubrió el propósito. Gana la Polilla.') : T('La atraparon y no supo de qué trataba. Gana el grupo.')); };
+  function finInf(pol, txt) {
+    if (S.inf.fin) return; S.inf.fin = true; S.jug.forEach((j, i) => { if (i === S.inf.quien ? pol : !pol) j.pts += i === S.inf.quien ? 2 : 1; MARCAS[j.nombre] = j.pts; }); S.turno = S.inf.quien; C.sumar(25, 5); SON.fx('logro'); SON.vibrar([60, 40, 60]);
+    poner('<h1>' + esc(pol ? T('Gana la Polilla') : T('Gana el grupo')) + '</h1><p class="lema">' + esc(txt) + '</p><div class="marco">' + K.vineta('P', 49, 3, 340, 180, null, pol ? 1 : -1) + '</div>' + campo('La historia trataba de') + papel() + marcador() + '<p class="suma">+25 ' + esc(T('experiencia')) + ' · +5 <span class="carr"><i></i></span></p>' + campo('La historia completa') + hilo() + btn('mCompartir', esc(T('Compartir la historia')), 'ocre') + btn('mEmpezar', esc(T('Otra ronda')), 'hilo') + btn('mesa', esc(T('Volver')), 'sec'), 'centro final');
   }
   function salir() { if ($('.final')) return inicio(); cuenta.pausa = true; capa('<h2>' + esc(T('¿Dejar la partida?')) + '</h2>' + btn('cerrar', esc(T('Seguir jugando')), 'hilo') + btn('mFuera', esc(T('Salir')), 'sec'), () => { cuenta.pausa = false; }); }
   const cfg = f => b => { f(b); guardar(); SON.fx('toca'); inicio(); };

@@ -177,6 +177,19 @@ body.contraste{--trama:transparent;--gris:var(--tinta);--papel2:var(--papel)}bod
 .su>svg,.hilo .n .busto,.guion .busto{overflow:hidden}.btn small{font:600 .92rem/1.25 var(--letra)}.versus{margin-bottom:5px}.versus .retrato{width:50px}.cuentas .btn{width:auto;min-height:44px;margin:0;padding:6px 16px;font-size:1rem}
 .historieta .marco:first-child:nth-last-child(odd):has(~.remate){grid-column:auto}.historieta .marco:first-child:nth-last-child(even):has(~.remate){grid-column:span 2}
 @media (max-width:799px) and (orientation:portrait){.juego .cinco .carta.med{min-height:128px}.juego .mano:has(>:nth-child(7)){grid-template-columns:repeat(4,1fr);gap:6px}.juego .mano:has(>:nth-child(7)) .carta{min-height:132px;border-width:4px}.juego .mano:has(>:nth-child(7)) .carta b{font-size:.84rem;line-height:1.02}.juego .mano:has(>:nth-child(7)) .tipo{font-size:.7rem}}
+/* 4.0 · la aguja, el telar y los remiendos */
+.aguja{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;overflow:visible}.aguja path{fill:none;stroke-linecap:round;stroke-linejoin:round}.aguja .som{stroke:rgba(28,27,63,.28);stroke-width:9;transform:translate(2px,5px)}.aguja .hil{stroke:var(--hilo);stroke-width:6}.aguja .met{fill:#dfe6ea;stroke:#1c1b3f;stroke-width:2}.aguja .ojo{fill:#1c1b3f}
+.toma{position:relative;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.toma .carta{transition:transform .1s,opacity .12s}.toma.apaga .carta{opacity:.42;filter:saturate(.4)}.toma.cosida .carta{transform:translateY(-5px) rotate(-1.5deg);outline:4px solid var(--hilo);outline-offset:0}.toma.hermana .carta{transform:scale(1.03);outline:4px solid var(--ac);outline-offset:0}
+.toma.cosida[data-k]::after{content:attr(data-k);position:absolute;right:-3px;top:-9px;min-width:28px;height:28px;border-radius:50%;background:var(--hilo);color:#fff;font:700 1.1rem/28px var(--tit);text-align:center;z-index:2}.quieta{pointer-events:none}#tira [data-a]{cursor:pointer}.guiaA{margin:4px 0;text-align:center;font-weight:700;background:var(--papel2);border-radius:var(--ra);padding:7px 12px}
+.zurda .pie{flex-direction:row-reverse}.mando button:focus{outline:4px solid var(--ac);outline-offset:2px}
+.llena{position:relative;height:14px;margin:8px 0 3px;border-radius:7px;background:rgba(255,255,255,.18);overflow:hidden}.llena i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);transition:transform .18s}.llena #ll{background:#ffcf5a}.llena #lp{background:rgba(255,207,90,.42)}
+.rems{display:flex;gap:7px;justify-content:center;margin:8px 0 0}.rem{--c:#c62f2b;position:relative;display:grid;place-items:center;width:50px;height:50px;flex:none;padding:0;border:0;border-radius:11px 8px 12px 9px;background:var(--c);color:#fff;outline:2px dashed rgba(255,255,255,.75);outline-offset:-5px;box-shadow:var(--som)}.rem.r-1{--c:#23806a}.rem.r-2{--c:#6a4fb0}.rem.r-3{--c:#9a5b00}.rem.r-4{--c:#1a6a94}.rem:nth-child(odd){transform:rotate(-2.5deg)}.rem:nth-child(even){transform:rotate(2deg)}
+.rem>svg{width:33px;height:33px;fill:none;stroke:#fffaf0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.rem .sim{width:32px;height:32px;stroke-width:initial;fill:initial;stroke:initial;background:#fffaf0;border-radius:50%}.rem.vac{background:none;box-shadow:none;outline:2px dashed var(--cos)}.rem.salta{animation:salta .36s}@keyframes salta{40%{transform:scale(1.28) rotate(8deg)}}
+.oferta{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px}.oferta b{display:block;font-size:1.28rem}.oferta .rem{width:58px;height:58px}.remG{display:grid;place-items:center;margin:4px 0 10px}.remG .rem{width:92px;height:92px}.remG .rem>svg{width:60px;height:60px}
+.nudo.ciego{background:var(--papel2)}.ciego .sim{fill:none;stroke:var(--tinta);stroke-width:5}.nudo.brinca{animation:salta .3s}.nudo[data-p]:not([data-p=""])::after{content:attr(data-p);position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);background:var(--tinta);color:#ffcf5a;font:700 1rem/1 var(--tit);padding:4px 7px;border-radius:8px;z-index:3}
+.telar .tira{margin:7px 0 2px}.telar .barra .der{font:700 1.3rem/1 var(--tit)}.calma .rem.salta,.calma .nudo.brinca{animation:none}
+@media (max-height:520px) and (orientation:landscape){.telar .rem{width:47px;height:47px}.telar .rem>svg{width:29px;height:29px}.telar .rem.vac{display:none}.telar .rems{margin:4px 0 0}}
+.guiaA.calla{visibility:hidden}.pasos li{text-align:left}
 
 :root,:root[data-theme]{color-scheme:light}body{min-height:0;overflow-x:clip;font-size:1.03rem}main{display:block}.t{position:relative;background:var(--cielo)}
 .t>.vin{height:clamp(215px,56vw,min(66vh,560px))}@media(max-width:700px){.t .dice.dice{position:static;max-width:none;transform:none;border-radius:0}}.t .logo{max-width:760px;left:50%;transform:translateX(-50%)}.t .dice{position:absolute;left:18px;bottom:22px;max-width:min(92%,620px);background:#fbfaf2;color:var(--tinta);padding:18px 24px;border-radius:var(--ra);outline:2px dashed var(--hilo);outline-offset:-7px;transform:rotate(-1deg);box-shadow:var(--som)}
@@ -599,7 +612,7 @@ window.HILVANA_HISTORIA = {
   const POR = {}; CAMINO.forEach(o => { POR[o.clave] = o; });
   const RANGO_MAX = 50, cuesta = n => 40 + 20 * n;
   const ent = (x, a, b, d) => { x = Math.floor(Number(x)); return Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : d; };
-  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {}, dec: {}, noches: 0, abre: 0 });
+  const vacio = () => ({ v: 1, xp: 0, rango: 0, carretes: 0, items: {}, equipo: {}, camp: {}, vistos: {}, completo: '', anuncios: 0, donante: 0, final: -1, record: 0, dia: 0, diaPts: 0, racha: 0, libro: [], contadas: {}, dec: {}, noches: 0, abre: 0, telar: 0, telarG: 0 });
   // Reconstruye el progreso solo con tipos y valores permitidos (sirve también para lo que se importa)
   function sanear(x) {
     const o = vacio(); if (!x || typeof x !== 'object') return o;
@@ -610,7 +623,7 @@ window.HILVANA_HISTORIA = {
     for (let t = 0; t < 10; t++) ['a', 'm', 'c'].forEach(q => { if (x.vistos && x.vistos[t + q]) o.vistos[t + q] = 1; });
     o.completo = x.completo === 'compra' ? 'compra' : ''; o.anuncios = ent(x.anuncios, 0, 100, 0); o.donante = ent(x.donante, 0, 1e4, 0); o.final = ent(x.final, -1, 2, -1);
     o.record = ent(x.record, 0, 1e7, 0); o.dia = ent(x.dia, 0, 99999999, 0); o.diaPts = ent(x.diaPts, 0, 1e6, 0); o.racha = ent(x.racha, 0, 1e5, 0);
-    [2, 5, 8].forEach(t => { if (x.dec && x.dec[t] != null) o.dec[t] = ent(x.dec[t], 0, 1, 0); }); o.noches = ent(x.noches, 0, 5, 0);
+    [2, 5, 8].forEach(t => { if (x.dec && x.dec[t] != null) o.dec[t] = ent(x.dec[t], 0, 1, 0); }); o.noches = ent(x.noches, 0, 5, 0); o.telar = ent(x.telar, 0, 999, 0); o.telarG = ent(x.telarG, 0, 1e5, 0);
     o.abre = x.abre != null ? ent(x.abre, 0, 1, 0) : Object.keys(o.camp).length || Object.keys(o.equipo).length ? 1 : 0; // quien ya jugaba con todo abierto lo conserva
     if (Array.isArray(x.libro)) o.libro = x.libro.slice(-40).filter(h => h && Array.isArray(h.c)).map(h => ({ n: ent(h.n, 0, 100, 0), c: h.c.slice(0, 12).map(c => ent(c, 0, 49, 0)), h: String(h.h || '').replace(/[^MRSVGCIF]/g, '').slice(0, 12) }));
     return o;

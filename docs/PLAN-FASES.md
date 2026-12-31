@@ -13,10 +13,10 @@ atrás a pulir cuando haga falta.
 | Página gratis (desde la 3.0.0 se gana jugando o se abre todo con un botón), donar, descargas y dónde comprar | ✅ Publicada el 25‑dic, con permiso del autor. ⏳ 👤 Los enlaces de `juego/config.js` |
 | Estética de cómic ruda y cambiante | ✅ Reemplazada en la 2.2.0 |
 | Gráficos vectoriales en 2D: 16 escenarios, 18 personajes y color en las cartas (`juego/escenas.js`) | ✅ |
-| 10 idiomas, 823 textos cada uno (`node tools/textos.js`) | ✅ ⏳ 👤 Revisión de personas nativas |
+| 10 idiomas, 921 textos cada uno (`node tools/textos.js`) | ✅ ⏳ 👤 Revisión de personas nativas |
 | Optimizar | ✅ Con el procesador 6 veces más lento abre en 0,5 s y va a 60 cuadros |
 | Programas de Windows, Mac y Linux, y la edición de pago | ✅ armados. ⏳ 👤 Probarlos en un Windows y un Mac de verdad |
-| APK y AAB 3.0.0 firmados con la llave nueva | ✅ ⏳ 👤 Probar la APK en celulares |
+| APK y AAB 4.0.0 firmados con la llave nueva | ✅ ⏳ 👤 Probar la APK en celulares |
 | Negocio, lanzamiento, comunidad, historia y diseños | ✅ |
 | AAB para Google Play (`tools/aab.sh`), ficha en 10 idiomas, capturas (`tools/capturas.js`) y política de privacidad | ✅ |
 | App de iPhone | ⏳ Necesita la cuenta de Apple y un Mac |
@@ -25,6 +25,7 @@ atrás a pulir cuando haga falta.
 | **2.2.2:** corrige lo que halló la auditoría externa (reloj, dos pestañas, APK abierta, Android 36, letra grande, tipos e hilos a la vista, celular acostado, teclado, idiomas) | ✅ Salió dentro de la 3.0.0 |
 | **3.0.0, la definitiva: gráficos.** Ruido procedural, normales, rugosidad, oclusión, texturas PBR, sombras direccionales suaves, dispersión subsuperficial, luz de borde, reflejo plano, cáusticas, cielo HDR con dispersión atmosférica y nubes volumétricas, niebla y rayos, partículas, emisivos, día y noche, desenfoque de movimiento, etalonaje por tomo, ACES y geometría procedural (`juego/luz.js`), sin cambiar el arte de tela y tinta | ✅ Publicada el 29‑dic. ⏳ 👤 Verla en un celular modesto |
 | **3.0.0: lo que quedaba de la auditoría.** Duelos que se pueden perder, dificultad que sube, premios que valgan, «Con tu gente» primero, modo «Juntos», menos pausas, melodía por tomo, negocio corregido y documentos sin repetir | ✅ |
+| **4.0.0, Con aguja y dedal:** ver partidas reales de otros juegos (`docs/REFERENCIAS.md`), controles nuevos (`juego/aguja.js`), «El telar» (`juego/telas.js` y `telar.js`), «Polilla infiltrada» y reporte completo | ✅ En la rama. ⏳ Permiso para unir y publicar |
 | Auditoría, lo que depende del autor: rama por defecto (H‑011), correo de contacto (H‑021) y nombre (H‑025) | ⏳ 👤 |
 | Skills de otros proyectos en este repositorio (H‑020) | Se quedan: el autor pidió compartirlas |
 | **2.2.0:** que no parezca hecho por IA: tela y tinta, tipografías nuevas, personajes detallados, 17 objetos redibujados, nombre e ícono | ✅ Publicada en la página el 25‑dic, con permiso del autor |

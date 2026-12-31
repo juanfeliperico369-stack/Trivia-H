@@ -3,7 +3,7 @@
  * 8 capturas de celular (1080 × 2160) y la portada de Google Play (1024 × 500). Necesita Playwright. */
 const path = require('path'), fs = require('fs'), R = path.join(__dirname, '..'), L = process.argv[2] || 'es', D = path.join(R, 'dist/tienda', L), URL = 'file://' + path.join(R, 'juego/index.html');
 const cose = n => { const m = Hilos.resolver(Solo.J.v, Solo.J.cad.slice()).mejor.cad; for (const x of m.slice(Solo.J.cad.length, n)) document.querySelector('[data-a=pone][data-v="' + x + '"]').click(); };
-const V = [['portada', () => {}], ['mapa', () => { HV.ACC.campana(); HV.ACC.tomo({ dataset: { v: 4 } }); }], ['coser', () => Solo.empezar(12), () => 0, cose],
+const V = [['portada', () => {}], ['telar', () => { HV.ACC.telar(); HV.ACC.ttSi(); const q = Telar.q; q.r = 3; q.rem = ['cS', 'trio', 'oro']; Telas.tela(q, Hilos.azar(8)); q.pts = 120; HV.escribir('hilvana.telar', q); HV.ACC.ttSigue(); Telas.mejor(q, [], 9000).cad.slice(0, 3).forEach(c => document.querySelector('#mano [data-v="' + c + '"]').click()); }], ['coser', () => Solo.empezar(12), () => 0, cose],
   ['resultado', () => Solo.empezar(12), () => { for (let q = 0; q < 3; q++) { const m = Hilos.resolver(Solo.J.v, Solo.J.cad.slice()).mejor.cad; for (const x of m.slice(Solo.J.cad.length)) { const b = document.querySelector('[data-a=pone][data-v="' + x + '"]'); if (b) b.click(); } HV.ACC.cierraV(); } }],
   ['duelo', () => Solo.empezar(20)], ['historia', () => { HV.ACC.campana(); HV.ACC.tomo({ dataset: { v: 6 } }); document.querySelector('[data-a=releer]').click(); document.querySelector('[data-a=sigueP], .pie .hilo').click(); }], ['grupo', () => HV.ACC.mesa()], ['coleccion', () => { HV.ACC.coleccion(); document.querySelectorAll('.tabs button')[3].click(); }]];
 (async () => {

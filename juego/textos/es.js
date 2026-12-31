@@ -101,6 +101,10 @@ Noche de brujas: que tenga lógica y que asuste.
 Día de inocentes: una de estas historias es mentira.
 Puntada secreta: {0}
 Puntadas secretas
+Cose con {0} de tu mano
+Llévala hasta el hilo, o tócala
+Pasa el dedo de una carta a otra para coserlas. También puedes tocarlas.
+Control conectado
 Inventa rápido. Que tenga lógica.
 Con tu gente
 Inventen historias entre todos, en un solo celular
@@ -108,6 +112,9 @@ Campaña
 Nivel {0} · {1}
 Tomo {0}
 Terminada
+El telar
+Tu mejor partida: tela {0}
+Cada partida es distinta. ¿Hasta qué tela llegas?
 Hilo del día
 Hecho
 Una mano igual para todos
@@ -231,6 +238,39 @@ Racha: {0}
 La mejor historia posible vale {0}.
 Mejorar mi historia
 Aquí quedan las historietas que armes en la campaña.
+Nueve telas, cada vez más grandes
+Cada tela pide puntos. Tienes tres hilos para juntarlos.
+¿Mala mano? Cambia las cartas que no hayas cosido.
+Al terminar una tela, escoge un remiendo: cambia cómo se cuentan los puntos.
+Cada tercera tela viene mordida por la Polilla.
+Ganadas: {0}
+Seguir en la tela {0}
+Empezar una partida
+¿Empezar de nuevo?
+La partida que dejaste empezada se pierde.
+Tela {0}
+{0} de {1} puntos
+Cambiar
+Coser
+En esta tela caben cinco cartas por hilo
+Cartas cambiadas
+¡Tejiste las nueve!
+Nueve telas y ni un hueco. No sé si felicitarte o ponerme a dieta.
+Seguir tejiendo sin fin
+Terminar aquí
+Tela {0} terminada
+Escoge un remiendo
+Los que ya tienes
+Seguir sin ninguno
+La que sigue pide {0} puntos
+Y viene mordida.
+Ya llevas cinco. ¿Cuál descoses?
+Se acabó el hilo
+Faltaron {0} puntos.
+Terminaste {0} telas.
+La próxima, busca cartas que compartan sus dos hilos.
+Otra partida
+Queda guardada. Puedes seguir cuando quieras.
 La aguja
 Se gana en el nivel {0} de la campaña.
 Cambiar por {0} carretes
@@ -268,6 +308,7 @@ Menos movimiento
 Letra grande
 Alto contraste
 Luz y relieve en los dibujos
+Botones para mano izquierda
 Idioma
 Tu partida es tuya
 Se guarda solo en este dispositivo. Copia este texto para llevarla a otro.
@@ -294,11 +335,14 @@ Clasificatoria
 La cadena con 3 vidas. Si no logras seguir la historia, pierdes una. Gana quien quede en pie.
 Juntos
 Nadie compite: una sola historia y tres vidas para todo el grupo. Ganan si llegan a la meta entre todos.
+Polilla infiltrada
+Todos saben de qué trata la historia, menos una persona: la Polilla. Cada quien suma una parte y al final señalan quién fingía. De 3 personas en adelante.
 Propósito al azar
 El grupo lo escribe
 Los dos
 Jugador {0}
 Jugador
+El propósito es secreto. Que la Polilla no lo descubra.
 Contexto del grupo: {0}
 Reto
 Cada turno empieza así: el celular pasa a quien le toca y los demás no miran sus cartas.
@@ -334,6 +378,7 @@ El grupo decide.
 Regla de oro:
 si no tiene lógica, no vale. Nada de ideas al azar solo por completar.
 Jugar una partida guiada
+Para este modo hacen falta 3 personas o más
 El contexto del grupo
 Pónganse de acuerdo: ¿dónde, cuándo o con qué tono pasa la historia?
 Ej.: en un pueblo, en Navidad
@@ -342,6 +387,7 @@ Listo
 Escriban un contexto corto
 Una historia libre que respete el contexto del grupo
 Todo el grupo
+Vuelta {0} de {1}
 meta {0}
 La historia va así
 Pasa el celular a
@@ -378,7 +424,25 @@ Llegó a la meta
 La historia completa
 Las historias que valieron
 Compartir la historia
-Otra partida
+Mira tu secreto sin que nadie más lo vea.
+Ver mi secreto
+Eres la Polilla
+No sabes de qué trata la historia. Escucha, disimula y descúbrelo.
+La historia trata de
+Cuenta tu parte sin decirlo con todas las letras: la Polilla está escuchando.
+Ya lo vi
+¿Quién es la Polilla?
+Hablen un minuto. A la cuenta de tres, todos señalan a la vez. Toquen a quien tenga más dedos encima.
+Hubo empate
+Se les escapó: la Polilla era {0}.
+¡La atraparon!
+{0}, te queda una salida: ¿de qué trataba la historia?
+La atraparon, pero descubrió el propósito. Gana la Polilla.
+La atraparon y no supo de qué trataba. Gana el grupo.
+Gana la Polilla
+Gana el grupo
+La historia trataba de
+Otra ronda
 Sin problema. Sigue la historia
 Carta cambiada
 Hilos
@@ -821,4 +885,38 @@ La vuelta al barrio en ochenta minutos
 Una casa que camina con patas de gallina
 Un zapato que solo le sirve a una persona
 La trasnochada número mil y uno
-Todos en la cuadra saben el final, menos la víctima`;
+Todos en la cuadra saben el final, menos la víctima
+Dedal
+El combo empieza en ×2
+Doble faz
+La costura doble vale 60
+Cinta larga
+Con 6 cartas o más: +120
+Retazo corto
+Con 3 cartas exactas: vale el doble
+Elenco
+Cada personaje suma 20
+Baúl
+Cada objeto suma 20
+Cada lugar suma 20
+Tijera
+Un cambio más en cada tela
+Aguja de oro
+La última puntada vale el triple
+Nudo ciego
+Una vez por hilo, une dos cartas que no cosen
+Bolsillo
+Una carta más en la mano
+Final feliz
+Si cierra un personaje: la mitad más
+Trío
+Personaje, objeto y lugar: 80 en vez de 20
+Cada tela terminada suma 15 a tus hilos
+Vuelta completa
+Si la última cose con la primera: la mitad más
+Carrete de {0}
+Cada puntada de {0} suma 20 antes del combo
+Aquí no hay combo
+Cinco cartas por hilo, máximo
+Solo dos hilos
+La costura doble vale como una sencilla`;

@@ -63,6 +63,11 @@ Solo la escena grande se mueve; las demás se pintan una vez. Baja la calidad so
 **La estética:** todo está cosido, como el pueblo. Los lugares son retazos estampados con pespunte; los personajes, tinta índigo pegada con hilván rojo; los botones, parches con corte de tijera de zigzag; los retratos, bordados en su bastidor. Dos colores cambian con cada tomo. **Para no volver a lo genérico:** nada de marcos negros parejos, sombras de bloque, trama de puntos ni íconos de catálogo; todo trazo pasa por `mano()` y todo personaje es asimétrico y tiene un remiendo. Se ve completa en `docs/DISENOS.html`, y la historia en `docs/HISTORIA.md`.
 
 
+## 0b. Lo que suma la 4.0
+- **La aguja:** el gesto es coser. El hilo sigue el dedo, devolverse descose y dejar el dedo quieto muestra con cuáles cose. Todo gesto tiene su alternativa con un toque, un botón o una tecla.
+- **El telar:** metas que crecen y remiendos que cambian la cuenta. Un remiendo se explica en un renglón, y salta cuando pone sus puntos.
+- **Polilla infiltrada:** una persona no sabe el propósito y disimula.
+
 ## 1. Concepto
 Un juego de cartas para contar historias rápidas y **verosímiles**. Cada jugador recibe cartas de **personajes,
 objetos y lugares** y, con un **propósito** sacado al azar (un papelito con un nicho o tipo de historia), debe

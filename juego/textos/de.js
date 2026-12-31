@@ -101,6 +101,10 @@ Halloween: Es soll logisch sein und gruseln.
 Tag der Streiche: Eine dieser Geschichten ist gelogen.
 Geheimer Stich: {0}
 Geheime Stiche
+Passt zu {0} auf deiner Hand
+Zieh sie zum Faden oder tippe sie an
+Zieh den Finger von Karte zu Karte, um sie zu vernähen. Antippen geht auch.
+Controller verbunden
 Erfinde schnell. Aber mit Logik.
 Mit deinen Leuten
 Erfindet zusammen Geschichten, mit nur einem Handy
@@ -108,6 +112,9 @@ Kampagne
 Level {0} · {1}
 Band {0}
 Beendet
+Der Webstuhl
+Deine beste Partie: Tuch {0}
+Jede Partie ist anders. Bis zu welchem Tuch kommst du?
 Faden des Tages
 Erledigt
 Dieselben Karten für alle
@@ -231,6 +238,39 @@ Serie: {0}
 Die beste mögliche Geschichte bringt {0}.
 Meine Geschichte verbessern
 Hier bleiben die Comics, die du in der Kampagne nähst.
+Neun Tücher, eins größer als das andere
+Jedes Tuch verlangt Punkte. Du hast drei Fäden, um sie zu sammeln.
+Schlechte Hand? Tausche die Karten, die du nicht vernäht hast.
+Nach jedem Tuch wählst du einen Flicken: Er ändert, wie Punkte zählen.
+Jedes dritte Tuch hat die Motte angeknabbert.
+Gewonnen: {0}
+Weiter bei Tuch {0}
+Partie beginnen
+Neu anfangen?
+Deine angefangene Partie geht verloren.
+Tuch {0}
+{0} von {1} Punkten
+Tauschen
+Nähen
+Auf dieses Tuch passen fünf Karten pro Faden
+Karten getauscht
+Alle neun gewebt!
+Neun Tücher und kein einziges Loch. Soll ich gratulieren oder auf Diät gehen?
+Endlos weiterweben
+Hier aufhören
+Tuch {0} fertig
+Wähle einen Flicken
+Die hast du schon
+Ohne weitermachen
+Das nächste verlangt {0} Punkte
+Und es ist angeknabbert.
+Du hast schon fünf. Welchen trennst du ab?
+Der Faden ist alle
+Es fehlten {0} Punkte.
+Fertige Tücher: {0}.
+Such beim nächsten Mal Karten, die beide Fäden teilen.
+Noch ein Spiel
+Sie ist gespeichert. Mach weiter, wann du willst.
 Die Nadel
 Gibt es in Level {0} der Kampagne.
 Für {0} Garnrollen tauschen
@@ -268,6 +308,7 @@ Weniger Bewegung
 Große Schrift
 Hoher Kontrast
 Licht und Relief in den Bildern
+Tasten für Linkshänder
 Sprache
 Dein Spielstand gehört dir
 Er liegt nur auf diesem Gerät. Kopiere diesen Text, um ihn auf ein anderes mitzunehmen.
@@ -294,11 +335,14 @@ K.-o.-Runde
 Die Kette mit 3 Leben. Kannst du nicht weitererzählen, verlierst du eins. Wer übrig bleibt, gewinnt.
 Zusammen
 Niemand tritt gegen andere an: eine Geschichte und drei Leben für die ganze Gruppe. Ihr gewinnt, wenn ihr gemeinsam das Ziel erreicht.
+Motte undercover
+Alle wissen, worum es geht, außer einer Person: der Motte. Jeder erzählt ein Stück, dann zeigt ihr auf die, die nur so tat. Ab 3 Personen.
 Zufälliges Thema
 Die Gruppe schreibt es
 Beides
 Spieler {0}
 Spieler
+Der Zweck ist geheim. Die Motte darf ihn nicht erfahren.
 Kontext der Gruppe: {0}
 Aufgabe
 Jede Runde beginnt so: Das Handy geht an die nächste Person, und die anderen schauen nicht auf ihre Karten.
@@ -334,6 +378,7 @@ War es glaubhaft und kamen die Karten vor? „Ja“ bringt Punkte, „Halb“ br
 Goldene Regel:
 Ohne Logik zählt es nicht. Keine Zufallsideen, nur um fertig zu werden.
 Geführtes Spiel starten
+Für diesen Modus braucht ihr 3 oder mehr
 Der Kontext der Gruppe
 Einigt euch: Wo, wann oder in welchem Ton spielt die Geschichte?
 Z. B.: in einem Dorf, an Weihnachten
@@ -342,6 +387,7 @@ Bereit
 Schreibt einen kurzen Kontext
 Eine freie Geschichte, die zum Kontext der Gruppe passt
 Die ganze Gruppe
+Runde {0} von {1}
 Ziel {0}
 Die Geschichte bisher
 Gib das Handy an
@@ -378,7 +424,25 @@ Beste Naht des Abends!
 Die ganze Geschichte
 Die Geschichten, die zählten
 Geschichte teilen
-Noch ein Spiel
+Schau dir dein Geheimnis an, ohne dass es jemand sieht.
+Mein Geheimnis ansehen
+Du bist die Motte
+Du weißt nicht, worum es geht. Hör zu, tu so als ob und find es heraus.
+In der Geschichte geht es um
+Erzähl dein Stück, ohne es zu verraten: Die Motte hört zu.
+Gesehen
+Wer ist die Motte?
+Redet eine Minute. Bei drei zeigen alle zugleich. Tippt die Person an, auf die die meisten zeigen.
+Es gab Gleichstand
+Entwischt: Die Motte war {0}.
+Erwischt!
+{0}, ein Ausweg bleibt: Worum ging es in der Geschichte?
+Erwischt, aber sie hat den Zweck erraten. Die Motte gewinnt.
+Erwischt und keine Ahnung. Die Gruppe gewinnt.
+Die Motte gewinnt
+Die Gruppe gewinnt
+In der Geschichte ging es um
+Noch eine Runde
 Kein Problem. Die Geschichte geht weiter
 Karte getauscht
 Fäden
@@ -821,4 +885,38 @@ In achtzig Minuten um das Viertel
 Ein Haus, das auf Hühnerbeinen läuft
 Ein Schuh, der nur einer Person passt
 Die tausendundeinste schlaflose Nacht
-Alle im Block kennen das Ende, nur das Opfer nicht`;
+Alle im Block kennen das Ende, nur das Opfer nicht
+Fingerhut
+Combo beginnt bei ×2
+Doppelseitig
+Doppelnaht zählt 60
+Langes Band
+Ab 6 Karten: +120
+Kurzer Rest
+Mit genau 3 Karten: zählt doppelt
+Besetzung
+Jede Figur bringt 20
+Truhe
+Jeder Gegenstand bringt 20
+Jeder Ort bringt 20
+Schere
+Ein Tausch mehr pro Tuch
+Goldene Nadel
+Der letzte Stich zählt dreifach
+Blinder Knoten
+Verbindet einmal pro Faden zwei Karten, die nicht passen
+Tasche
+Eine Karte mehr auf der Hand
+Happy End
+Endet es mit einer Figur: die Hälfte mehr
+Trio
+Figur, Gegenstand und Ort: 80 statt 20
+Jedes fertige Tuch gibt deinen Fäden 15 dazu
+Voller Kreis
+Passt die letzte zur ersten: die Hälfte mehr
+Spule: {0}
+Jeder Stich mit {0} bringt 20 vor der Combo
+Hier gibt es keine Combo
+Höchstens fünf Karten pro Faden
+Nur zwei Fäden
+Doppelnähte zählen wie einfache`;
