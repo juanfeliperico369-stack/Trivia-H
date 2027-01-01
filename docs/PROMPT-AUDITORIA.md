@@ -1,6 +1,6 @@
 # Prompt para la IA que audita HILVANA
 
-*Cópialo entero en una sesión nueva, con una IA distinta a la que hizo el juego y con acceso a este repositorio. 29‑dic‑2026, versión 3.0.0.*
+*Cópialo entero en una sesión nueva, con una IA distinta a la que hizo el juego y con acceso a este repositorio. 31‑dic‑2026, versión 4.0.0.*
 
 ---
 
@@ -41,7 +41,7 @@ El autor quiere que evalúes **todo el proyecto, sin zonas vedadas.** Lo que sig
 
 - **Dos juegos:** la campaña usa 50 cartas; con tu gente se suman las 12 del mazo «Del barrio».
   - **Solo:** una campaña de 100 niveles donde se «cosen» cartas que comparten hilo. Tiene 10 duelos, 11 tomos, 3 decisiones, 3 finales, Hilo del día e Hilo infinito.
-  - **Con tu gente:** 6 modos para contar historias en voz alta, de 2 a 10 personas con un celular, y 112 propósitos.
+  - **Con tu gente:** 7 modos para contar historias en voz alta, de 2 a 10 personas con un celular, y 112 propósitos.
 - **100 objetos** que se ganan jugando, sin ventajas.
 - **10 idiomas:** español de Colombia (el original), inglés, portugués, francés, italiano, alemán, ruso, japonés, chino e hindi. Son 759 textos por idioma.
 - **Un solo HTML,** sin librerías ni internet. También APK de Android y programas de Windows, Mac y Linux.
@@ -210,4 +210,4 @@ Qué haría yo:                                Esfuerzo: horas aproximadas
 - ¿Hay algo que exageraste para parecer duro? Corrígelo.
 - ¿`00-RESUMEN.md` lo entiende alguien que no programa, en 2 minutos?
 
-Al terminar, abre el PR «Auditoría externa de HILVANA 3.0.0» y dile al autor, en 10 líneas o menos: el veredicto, lo más grave, lo mejor y lo primero que debe hacer.
+Al terminar, abre el PR «Auditoría externa de HILVANA 4.0.0» y dile al autor, en 10 líneas o menos: el veredicto, lo más grave, lo mejor y lo primero que debe hacer.

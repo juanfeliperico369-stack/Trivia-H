@@ -101,6 +101,10 @@ Halloween: que tenha lógica e que assuste.
 Dia da mentira: uma destas histórias é falsa.
 Ponto secreto: {0}
 Pontos secretos
+Costura com {0} da sua mão
+Leve-a até o fio, ou toque nela
+Passe o dedo de uma carta a outra para costurá-las. Também dá para tocar.
+Controle conectado
 Invente rápido. Com lógica.
 Com a sua turma
 Inventem histórias juntos, num só celular
@@ -108,6 +112,9 @@ Campanha
 Nível {0} · {1}
 Tomo {0}
 Terminada
+O tear
+Sua melhor partida: tecido {0}
+Cada partida é diferente. Até que tecido você chega?
 Fio do dia
 Feito
 A mesma mão para todos
@@ -231,6 +238,39 @@ Sequência: {0}
 A melhor história possível vale {0}.
 Melhorar minha história
 Aqui ficam os quadrinhos que você montar na campanha.
+Nove tecidos, cada vez maiores
+Cada tecido pede pontos. Você tem três fios para juntá-los.
+Mão ruim? Troque as cartas que ainda não costurou.
+Ao terminar um tecido, escolha um remendo: ele muda como os pontos são contados.
+A cada três tecidos, um vem mordido pela Mariposa.
+Vencidas: {0}
+Continuar no tecido {0}
+Começar uma partida
+Começar de novo?
+A partida que você deixou começada se perde.
+Tecido {0}
+{0} de {1} pontos
+Trocar
+Costurar
+Neste tecido cabem cinco cartas por fio
+Cartas trocadas
+Você teceu as nove!
+Nove tecidos e nem um buraco. Não sei se dou parabéns ou começo uma dieta.
+Continuar tecendo sem fim
+Terminar aqui
+Tecido {0} terminado
+Escolha um remendo
+Os que você já tem
+Seguir sem nenhum
+O próximo pede {0} pontos
+E vem mordido.
+Você já tem cinco. Qual vai descosturar?
+Acabou o fio
+Faltaram {0} pontos.
+Tecidos terminados: {0}.
+Na próxima, procure cartas que compartilhem os dois fios.
+Outra partida
+Fica guardada. Você pode continuar quando quiser.
 A agulha
 Você ganha no nível {0} da campanha.
 Trocar por {0} carretéis
@@ -268,6 +308,7 @@ Menos movimento
 Letra grande
 Alto contraste
 Luz e relevo nos desenhos
+Botões para canhotos
 Idioma
 Sua partida é sua
 Fica salva só neste aparelho. Copie este texto para levá-la a outro.
@@ -294,11 +335,14 @@ Eliminatória
 A corrente com 3 vidas. Se não conseguir seguir a história, perde uma. Ganha quem ficar de pé.
 Juntos
 Ninguém compete: uma só história e três vidas para o grupo todo. Vencem se chegarem à meta juntos.
+Mariposa infiltrada
+Todos sabem do que trata a história, menos uma pessoa: a Mariposa. Cada um soma uma parte e no fim apontam quem fingia. A partir de 3 pessoas.
 Propósito ao acaso
 O grupo escreve
 Os dois
 Jogador {0}
 Jogador
+O propósito é secreto. Que a Mariposa não o descubra.
 Contexto do grupo: {0}
 Desafio
 Cada turno começa assim: o celular passa para quem é a vez e os outros não olham as cartas.
@@ -334,6 +378,7 @@ Foi verossímil e usou as cartas? «Sim» soma, «Mais ou menos» soma pouco e �
 Regra de ouro:
 se não tem lógica, não vale. Nada de ideias soltas só para completar.
 Jogar uma partida guiada
+Este modo precisa de 3 pessoas ou mais
 O contexto do grupo
 Combinem: onde, quando ou em que tom a história acontece?
 Ex.: numa cidadezinha, no Natal
@@ -342,6 +387,7 @@ Pronto
 Escrevam um contexto curto
 Uma história livre que respeite o contexto do grupo
 O grupo todo
+Volta {0} de {1}
 meta {0}
 A história até aqui
 Passe o celular para
@@ -378,7 +424,25 @@ A melhor alinhavada da noite!
 A história completa
 As histórias que valeram
 Compartilhar a história
-Outra partida
+Veja seu segredo sem que ninguém mais veja.
+Ver meu segredo
+Você é a Mariposa
+Você não sabe do que trata a história. Escute, disfarce e descubra.
+A história trata de
+Conte sua parte sem dizer com todas as letras: a Mariposa está escutando.
+Já vi
+Quem é a Mariposa?
+Conversem um minuto. No três, todos apontam ao mesmo tempo. Toquem em quem tiver mais dedos apontados.
+Deu empate
+Escapou: a Mariposa era {0}.
+Pegaram!
+{0}, resta uma saída: do que tratava a história?
+Foi pega, mas descobriu o propósito. A Mariposa ganha.
+Foi pega e não soube do que tratava. O grupo ganha.
+A Mariposa ganha
+O grupo ganha
+A história tratava de
+Outra rodada
 Sem problema. A história continua
 Carta trocada
 Fios
@@ -821,4 +885,38 @@ A volta ao bairro em oitenta minutos
 Uma casa que anda com pés de galinha
 Um sapato que só serve em uma pessoa
 A milésima primeira noite em claro
-Todos na quadra sabem o final, menos a vítima`;
+Todos na quadra sabem o final, menos a vítima
+Dedal
+O combo começa em ×2
+Dupla face
+A costura dupla vale 60
+Fita longa
+Com 6 cartas ou mais: +120
+Retalho curto
+Com 3 cartas exatas: vale o dobro
+Elenco
+Cada personagem soma 20
+Baú
+Cada objeto soma 20
+Cada lugar soma 20
+Tesoura
+Uma troca a mais em cada tecido
+Agulha de ouro
+O último ponto vale o triplo
+Nó cego
+Uma vez por fio, une duas cartas que não costuram
+Bolso
+Uma carta a mais na mão
+Final feliz
+Se um personagem fecha: metade a mais
+Trio
+Personagem, objeto e lugar: 80 em vez de 20
+Cada tecido terminado soma 15 aos seus fios
+Volta completa
+Se a última costura com a primeira: metade a mais
+Carretel: {0}
+Cada ponto de {0} soma 20 antes do combo
+Aqui não há combo
+Cinco cartas por fio, no máximo
+Só dois fios
+A costura dupla vale como uma simples`;

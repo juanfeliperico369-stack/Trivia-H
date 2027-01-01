@@ -37,7 +37,7 @@
   ACC.tienda = tienda;
 
   // ---------- ajustes ----------
-  const SI = [['musica', 'Música'], ['efectos', 'Efectos de sonido'], ['vibra', 'Vibración'], ['calma', 'Menos movimiento'], ['grande', 'Letra grande'], ['contraste', 'Alto contraste'], ['luz', 'Luz y relieve en los dibujos']];
+  const SI = [['musica', 'Música'], ['efectos', 'Efectos de sonido'], ['vibra', 'Vibración'], ['calma', 'Menos movimiento'], ['grande', 'Letra grande'], ['contraste', 'Alto contraste'], ['luz', 'Luz y relieve en los dibujos'], ['zurda', 'Botones para mano izquierda']];
   function ajustes() {
     ver('<div class="pag">' + barra(T('Ajustes'), '') + '<label class="campo" for="idi">' + esc(T('Idioma')) + '</label><select id="idi">' + ID.LISTA.map(x => '<option value="' + x[0] + '"' + (x[0] === ID.id ? ' selected' : '') + ' lang="' + x[0] + '">' + x[1] + '</option>').join('') + '</select>' +
       '<div class="llaves">' + SI.map(x => '<button role="switch" aria-checked="' + AJ[x[0]] + '" data-a="llave" data-v="' + x[0] + '"><span>' + esc(T(x[1])) + '</span><i></i></button>').join('') + '</div>' +

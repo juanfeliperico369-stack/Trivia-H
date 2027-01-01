@@ -101,6 +101,10 @@ Halloween: make it logical, and make it scary.
 Fools' day: one of these stories is a lie.
 Secret stitch: {0}
 Secret stitches
+Stitches to {0} in your hand
+Drag it to the thread, or tap it
+Slide your finger from card to card to stitch them. Tapping works too.
+Controller connected
 Make it up fast. Make it make sense.
 With your people
 Make up stories together, on a single phone
@@ -108,6 +112,9 @@ Campaign
 Level {0} · {1}
 Volume {0}
 Finished
+The Loom
+Your best run: cloth {0}
+Every run is different. How many cloths can you finish?
 Thread of the day
 Done
 Same hand for everyone
@@ -231,6 +238,39 @@ Streak: {0}
 The best possible story is worth {0}.
 Improve my story
 The comics you build in the campaign are kept here.
+Nine cloths, each bigger than the last
+Each cloth asks for points. You have three threads to earn them.
+Bad hand? Swap the cards you haven't stitched.
+After each cloth, pick a patch: it changes how points are counted.
+Every third cloth has been bitten by the Moth.
+Won: {0}
+Continue at cloth {0}
+Start a run
+Start over?
+The run you left unfinished will be lost.
+Cloth {0}
+{0} of {1} points
+Swap
+Stitch
+This cloth holds five cards per thread
+Cards swapped
+You wove all nine!
+Nine cloths and not one hole. I don't know whether to congratulate you or go on a diet.
+Keep weaving endlessly
+Finish here
+Cloth {0} finished
+Pick a patch
+The ones you have
+Continue without one
+The next one asks for {0} points
+And it's been bitten.
+You have five already. Which one comes off?
+Out of thread
+You were {0} points short.
+Cloths finished: {0}.
+Next time, look for cards that share both threads.
+Another game
+It's saved. Come back whenever you like.
 The needle
 Won at level {0} of the campaign.
 Trade for {0} spools
@@ -268,6 +308,7 @@ Less motion
 Large text
 High contrast
 Light and depth in the art
+Left-handed buttons
 Language
 Your game is yours
 It's saved only on this device. Copy this text to take it to another one.
@@ -294,11 +335,14 @@ Knockout
 Chain with 3 lives. Fail to continue the story and you lose one. Last one standing wins.
 Together
 Nobody competes: one story and three lives for the whole group. You win if you reach the goal together.
+Undercover Moth
+Everyone knows what the story is about except one person: the Moth. Each player adds a part, then you all point at who was faking. For 3 or more.
 Random purpose
 The group writes it
 Both
 Player {0}
 Player
+The purpose is secret. Don't let the Moth find out.
 Group's context: {0}
 Challenge
 Every turn starts like this: the phone goes to whoever is next and nobody else looks at their cards.
@@ -334,6 +378,7 @@ Was it believable and did it use the cards? “Yes” scores, “Halfway” scor
 Golden rule:
 if it makes no sense, it doesn't count. No random ideas just to fill in.
 Play a guided game
+This mode needs 3 or more people
 The group's context
 Agree on it: where, when or in what tone does the story happen?
 E.g.: in a small town, at Christmas
@@ -342,6 +387,7 @@ Ready
 Write a short context
 A free story that respects the group's context
 The whole group
+Round {0} of {1}
 goal {0}
 The story so far
 Pass the phone to
@@ -378,7 +424,25 @@ Best stitcher of the night!
 The full story
 The stories that counted
 Share the story
-Another game
+Look at your secret without anyone else seeing.
+See my secret
+You are the Moth
+You don't know what the story is about. Listen, blend in and find out.
+The story is about
+Tell your part without giving it away: the Moth is listening.
+Got it
+Who is the Moth?
+Talk for a minute. On three, everyone points at once. Tap whoever has the most fingers on them.
+It was a tie
+It got away: the Moth was {0}.
+Caught!
+{0}, one way out: what was the story about?
+Caught, but it worked out the purpose. The Moth wins.
+Caught, and it had no idea. The group wins.
+The Moth wins
+The group wins
+The story was about
+Another round
 No problem. The story goes on
 Card changed
 Threads
@@ -821,4 +885,38 @@ Around the neighborhood in eighty minutes
 A house that walks on chicken legs
 A shoe that fits only one person
 The one thousand and first sleepless night
-Everyone on the block knows the ending, except the victim`;
+Everyone on the block knows the ending, except the victim
+Thimble
+Combo starts at ×2
+Double-sided
+Double stitch is worth 60
+Long ribbon
+With 6 cards or more: +120
+Short scrap
+With exactly 3 cards: worth double
+Cast
+Each character adds 20
+Trunk
+Each object adds 20
+Each place adds 20
+Scissors
+One more swap per cloth
+Golden needle
+The last stitch counts triple
+Blind knot
+Once per thread, joins two cards that don't stitch
+Pocket
+One more card in hand
+Happy ending
+If a character ends it: half as much again
+Trio
+Character, object and place: 80 instead of 20
+Each finished cloth adds 15 to your threads
+Full circle
+If the last stitches to the first: half as much again
+Spool: {0}
+Each {0} stitch adds 20 before the combo
+No combo here
+Five cards per thread at most
+Only two threads
+Double stitches count as single ones`;

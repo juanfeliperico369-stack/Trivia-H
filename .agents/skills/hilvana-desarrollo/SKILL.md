@@ -19,7 +19,9 @@ description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivi
 | `luz.js` | **La luz (3.0):** WebGL2 propio. Lee cada `<svg data-luz>`, saca relieve, cielo, luz y acabado, y lo cambia por un `<canvas>`. Los grupos `ci` (cielo), `lu` (luna) y `fi` (figura) de `escenas.js` le dicen qué es qué. Si algo falla, vuelve el SVG. En las pruebas, `HILVANA_RAPIDO` la apaga y `HILVANA_LUZ='fija'\|'viva'` la obliga |
 | `nucleo.js` | `VERSION`, ajustes, cartas, botones y ayudas comunes (`HV`) |
 | `secretos.js` | Las seis puntadas secretas (`hilvana.secretos`) y la frase de la portada en fechas especiales |
-| `solo.js`, `tienda.js`, `mesa.js` | Campaña y modos para una persona; colección y tienda; los 6 modos en grupo |
+| `solo.js`, `tienda.js`, `mesa.js` | Campaña y modos para una persona; colección y tienda; los 7 modos en grupo |
+| `aguja.js` | **Los controles (4.0):** hilvanar con el dedo, teclado y control de juegos. Cada pantalla se declara con `Aguja.usa({ cad, puede, pon, prueba, una })` |
+| `telas.js`, `telar.js` | «El telar»: las cuentas, sin interfaz (`REM` remiendos, `JEFES` mordidas, `meta`), y sus pantallas. La partida va en `hilvana.telar` y pasa por `Telas.sanear` |
 | `estilo.css` | El libro de tela: `--ac` y `--cielo` cambian con `.tomo-0` a `.tomo-9`; `--zz` es el corte de tijera, `--cos` el pespunte y `--ra` la esquina recortada a mano |
 | `fuente.css` | Las dos letras. No se edita: sale de `tools/fuentes.py` (solo si entran caracteres nuevos) |
 
@@ -29,8 +31,9 @@ description: Cómo trabajar en HILVANA (Cartas para Historias, repositorio Trivi
 | `node tools/build.js` | `dist/web` y `dist/HILVANA-<v>.html`, con CSP por hash |
 | `node tools/textos.js [--escribir]` | Revisa las traducciones, o rehace `es.js` |
 | `node tools/semillas.js` | Comprueba que los 100 niveles se pueden ganar |
-| `node tools/bot.js [campana\|gente\|secretos\|arreglos\|luz\|idiomas]` | Juega todo en Chromium. Abre `juego/index.html` |
+| `node tools/bot.js [campana\|gente\|secretos\|arreglos\|luz\|controles\|telar\|idiomas]` | Juega todo en Chromium. Abre `juego/index.html` |
 | `node tools/medir.js [N]` | La dificultad: viñetas y duelos con quien toca al azar y con quien piensa |
+| `node tools/medir-telar.js [N]` | Hasta qué tela llega cada tipo de jugador. Córrelo si tocas `telas.js` |
 | `node tools/documentos.js` | Rehace `docs/HISTORIA.md`, `docs/HISTORIA.html` y `docs/DISENOS.html` |
 | `bash tools/apk.sh [--prueba]`, `bash tools/escritorio.sh [pago]` | APK y programas de computador |
 | `node tools/simular-lanzamiento.js` | La simulación de `docs/NEGOCIO.md` |

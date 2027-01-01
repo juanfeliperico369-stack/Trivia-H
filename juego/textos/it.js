@@ -101,6 +101,10 @@ Halloween: che abbia logica e faccia paura.
 Giorno degli scherzi: una di queste storie è falsa.
 Punto segreto: {0}
 Punti segreti
+Si cuce con {0} della tua mano
+Portala fino al filo, o toccala
+Passa il dito da una carta all'altra per cucirle. Puoi anche toccarle.
+Controller collegato
 Inventa in fretta. Che abbia senso.
 Con la tua gente
 Inventate storie insieme, con un solo telefono
@@ -108,6 +112,9 @@ Campagna
 Livello {0} · {1}
 Tomo {0}
 Finita
+Il telaio
+La tua partita migliore: tela {0}
+Ogni partita è diversa. Fino a che tela arrivi?
 Filo del giorno
 Fatto
 La stessa mano per tutti
@@ -231,6 +238,39 @@ Serie: {0}
 La migliore storia possibile vale {0}.
 Migliora la mia storia
 Qui restano i fumetti che componi nella campagna.
+Nove tele, sempre più grandi
+Ogni tela chiede punti. Hai tre fili per raccoglierli.
+Mano sfortunata? Cambia le carte che non hai cucito.
+Finita una tela, scegli una toppa: cambia il modo di contare i punti.
+Ogni terza tela è stata morsa dalla Falena.
+Vinte: {0}
+Continua dalla tela {0}
+Inizia una partita
+Ricominciare?
+La partita lasciata a metà andrà persa.
+Tela {0}
+{0} di {1} punti
+Cambia
+Cuci
+In questa tela stanno cinque carte per filo
+Carte cambiate
+Le hai tessute tutte e nove!
+Nove tele e nemmeno un buco. Non so se farti i complimenti o mettermi a dieta.
+Continua a tessere senza fine
+Finisci qui
+Tela {0} finita
+Scegli una toppa
+Quelle che hai già
+Continua senza
+La prossima chiede {0} punti
+Ed è morsa.
+Ne hai già cinque. Quale scuci?
+Filo finito
+Mancavano {0} punti.
+Tele finite: {0}.
+La prossima volta cerca carte che condividano entrambi i fili.
+Un'altra partita
+Resta salvata. Puoi continuare quando vuoi.
 L'ago
 Si vince al livello {0} della campagna.
 Scambia per {0} rocchetti
@@ -268,6 +308,7 @@ Meno movimento
 Testo grande
 Alto contrasto
 Luce e rilievo nei disegni
+Pulsanti per mancini
 Lingua
 La tua partita è tua
 È salvata solo su questo dispositivo. Copia questo testo per portarla su un altro.
@@ -294,11 +335,14 @@ A eliminazione
 La catena con 3 vite. Se non riesci a seguire la storia, ne perdi una. Vince chi resta in piedi.
 Insieme
 Nessuno compete: una sola storia e tre vite per tutto il gruppo. Vincete se arrivate alla meta insieme.
+Falena infiltrata
+Tutti sanno di cosa parla la storia, tranne una persona: la Falena. Ognuno aggiunge una parte e alla fine si indica chi fingeva. Da 3 persone in su.
 Tema a caso
 Lo scrive il gruppo
 Entrambi
 Giocatore {0}
 Giocatore
+Lo scopo è segreto. Che la Falena non lo scopra.
 Contesto del gruppo: {0}
 Sfida
 Ogni turno comincia così: il telefono passa a chi tocca e gli altri non guardano le sue carte.
@@ -334,6 +378,7 @@ Era credibile e ha usato le carte? «Sì» dà punti, «A metà» ne dà pochi e
 Regola d'oro:
 se non ha senso, non vale. Niente idee a caso solo per finire.
 Gioca una partita guidata
+Per questa modalità servono 3 o più persone
 Il contesto del gruppo
 Mettetevi d'accordo: dove, quando o con che tono si svolge la storia?
 Es.: in un paesino, a Natale
@@ -342,6 +387,7 @@ Pronto
 Scrivete un contesto breve
 Una storia libera che rispetti il contesto del gruppo
 Tutto il gruppo
+Giro {0} di {1}
 traguardo {0}
 La storia finora
 Passa il telefono a
@@ -378,7 +424,25 @@ La migliore cucitura della serata!
 La storia completa
 Le storie che hanno contato
 Condividi la storia
-Un'altra partita
+Guarda il tuo segreto senza farlo vedere a nessuno.
+Vedi il mio segreto
+Sei la Falena
+Non sai di cosa parla la storia. Ascolta, fingi e scoprilo.
+La storia parla di
+Racconta la tua parte senza dirlo apertamente: la Falena ascolta.
+L'ho visto
+Chi è la Falena?
+Parlate un minuto. Al tre, tutti indicano insieme. Toccate chi ha più dita puntate.
+C'è stato un pareggio
+Vi è sfuggita: la Falena era {0}.
+Presa!
+{0}, ti resta una via d'uscita: di cosa parlava la storia?
+Presa, ma ha scoperto lo scopo. Vince la Falena.
+Presa, e non ha indovinato. Vince il gruppo.
+Vince la Falena
+Vince il gruppo
+La storia parlava di
+Un altro giro
 Nessun problema. La storia continua
 Carta cambiata
 Fili
@@ -821,4 +885,38 @@ Il giro del quartiere in ottanta minuti
 Una casa che cammina su zampe di gallina
 Una scarpa che va bene a una sola persona
 La milleunesima notte in bianco
-Tutti nell'isolato sanno il finale, tranne la vittima`;
+Tutti nell'isolato sanno il finale, tranne la vittima
+Ditale
+La combo parte da ×2
+Doppia faccia
+La doppia cucitura vale 60
+Nastro lungo
+Con 6 carte o più: +120
+Ritaglio corto
+Con 3 carte esatte: vale il doppio
+Cast
+Ogni personaggio aggiunge 20
+Baule
+Ogni oggetto aggiunge 20
+Ogni luogo aggiunge 20
+Forbici
+Un cambio in più per ogni tela
+Ago d'oro
+L'ultimo punto vale il triplo
+Nodo cieco
+Una volta per filo, unisce due carte che non si cuciono
+Tasca
+Una carta in più in mano
+Lieto fine
+Se chiude un personaggio: metà in più
+Trio
+Personaggio, oggetto e luogo: 80 invece di 20
+Ogni tela finita aggiunge 15 ai tuoi fili
+Giro completo
+Se l'ultima si cuce con la prima: metà in più
+Rocchetto: {0}
+Ogni punto di {0} aggiunge 20 prima della combo
+Qui non c'è combo
+Cinque carte per filo al massimo
+Solo due fili
+La doppia cucitura vale come una semplice`;

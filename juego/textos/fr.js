@@ -101,6 +101,10 @@ Halloween : que ça se tienne et que ça fasse peur.
 Jour des farces : une de ces histoires est fausse.
 Point secret : {0}
 Points secrets
+Se coud avec {0} de ta main
+Amène-la jusqu'au fil, ou touche-la
+Glisse le doigt d'une carte à l'autre pour les coudre. Tu peux aussi les toucher.
+Manette connectée
 Invente vite. Reste logique.
 Avec ta bande
 Inventez des histoires ensemble, sur un seul téléphone
@@ -108,6 +112,9 @@ Campagne
 Niveau {0} · {1}
 Tome {0}
 Terminée
+Le métier à tisser
+Ta meilleure partie : toile {0}
+Chaque partie est différente. Jusqu'à quelle toile iras-tu ?
 Fil du jour
 Fait
 La même main pour tous
@@ -231,6 +238,39 @@ Série : {0}
 La meilleure histoire possible vaut {0}.
 Améliorer mon histoire
 Ici restent les planches que tu composes dans la campagne.
+Neuf toiles, de plus en plus grandes
+Chaque toile demande des points. Tu as trois fils pour les réunir.
+Mauvaise main ? Change les cartes que tu n'as pas cousues.
+Après chaque toile, choisis une pièce : elle change le compte des points.
+Une toile sur trois a été mordue par la Mite.
+Gagnées : {0}
+Reprendre à la toile {0}
+Commencer une partie
+Recommencer ?
+La partie que tu as laissée en cours sera perdue.
+Toile {0}
+{0} sur {1} points
+Changer
+Coudre
+Cette toile n'accepte que cinq cartes par fil
+Cartes changées
+Tu as tissé les neuf !
+Neuf toiles et pas un trou. Je ne sais pas si je dois te féliciter ou me mettre au régime.
+Continuer à tisser sans fin
+Terminer ici
+Toile {0} terminée
+Choisis une pièce
+Celles que tu as déjà
+Continuer sans pièce
+La suivante demande {0} points
+Et elle est mordue.
+Tu en as déjà cinq. Laquelle découds-tu ?
+Plus de fil
+Il manquait {0} points.
+Toiles terminées : {0}.
+La prochaine fois, cherche des cartes qui partagent leurs deux fils.
+Une autre partie
+Elle est enregistrée. Reprends quand tu veux.
 L'aiguille
 Se gagne au niveau {0} de la campagne.
 Échanger contre {0} bobines
@@ -268,6 +308,7 @@ Moins de mouvement
 Grands caractères
 Contraste élevé
 Lumière et relief des dessins
+Boutons pour gauchers
 Langue
 Ta partie est à toi
 Elle n'est enregistrée que sur cet appareil. Copie ce texte pour l'emporter ailleurs.
@@ -294,11 +335,14 @@ La chaîne à toute vitesse. Si vous ne dites rien avec votre carte à temps, pa
 La chaîne avec 3 vies. Si tu ne peux pas suivre l'histoire, tu en perds une. Le dernier debout gagne.
 Ensemble
 Personne ne s'affronte : une seule histoire et trois vies pour tout le groupe. Vous gagnez en atteignant le but ensemble.
+Mite infiltrée
+Tout le monde sait de quoi parle l'histoire, sauf une personne : la Mite. Chacun ajoute une partie, puis on désigne qui faisait semblant. À partir de 3.
 Thème au hasard
 Le groupe l'écrit
 Les deux
 Joueur {0}
 Joueur
+Le but est secret. Que la Mite ne le découvre pas.
 Contexte du groupe : {0}
 Défi
 Chaque tour commence ainsi : le téléphone passe à la personne suivante et les autres ne regardent pas ses cartes.
@@ -334,6 +378,7 @@ Le groupe décide.
 Règle d'or :
 si ce n'est pas logique, ça ne compte pas. Pas d'idées au hasard juste pour finir.
 Jouer une partie guidée
+Ce mode se joue à 3 ou plus
 Le contexte du groupe
 Mettez-vous d'accord : où, quand ou sur quel ton se passe l'histoire ?
 Ex. : dans un village, à Noël
@@ -342,6 +387,7 @@ C'est prêt
 Écrivez un contexte court
 Une histoire libre qui respecte le contexte du groupe
 Tout le groupe
+Tour {0} sur {1}
 objectif {0}
 L'histoire jusqu'ici
 Passe le téléphone à
@@ -378,7 +424,25 @@ La meilleure couture de la soirée !
 L'histoire complète
 Les histoires qui ont compté
 Partager l'histoire
-Une autre partie
+Regarde ton secret sans que personne ne le voie.
+Voir mon secret
+Tu es la Mite
+Tu ne sais pas de quoi parle l'histoire. Écoute, fais semblant et découvre-le.
+L'histoire parle de
+Raconte ta partie sans le dire clairement : la Mite écoute.
+C'est vu
+Qui est la Mite ?
+Discutez une minute. À trois, tout le monde pointe en même temps. Touchez la personne la plus désignée.
+Égalité
+Elle s'est échappée : la Mite était {0}.
+Attrapée !
+{0}, il te reste une issue : de quoi parlait l'histoire ?
+Attrapée, mais elle a deviné le but. La Mite gagne.
+Attrapée, et elle n'a pas deviné. Le groupe gagne.
+La Mite gagne
+Le groupe gagne
+L'histoire parlait de
+Encore une manche
 Pas de souci. L'histoire continue
 Carte changée
 Fils
@@ -821,4 +885,38 @@ Le tour du quartier en quatre-vingts minutes
 Une maison qui marche sur des pattes de poule
 Une chaussure qui ne va qu'à une personne
 La mille et unième nuit blanche
-Toute la rue connaît la fin, sauf la victime`;
+Toute la rue connaît la fin, sauf la victime
+Dé à coudre
+Le combo commence à ×2
+Double face
+La double couture vaut 60
+Long ruban
+Avec 6 cartes ou plus : +120
+Petite chute
+Avec 3 cartes exactement : compte double
+Distribution
+Chaque personnage ajoute 20
+Malle
+Chaque objet ajoute 20
+Chaque lieu ajoute 20
+Ciseaux
+Un changement de plus par toile
+Aiguille d'or
+Le dernier point compte triple
+Nœud aveugle
+Une fois par fil, unit deux cartes qui ne se cousent pas
+Poche
+Une carte de plus en main
+Fin heureuse
+Si un personnage conclut : moitié en plus
+Trio
+Personnage, objet et lieu : 80 au lieu de 20
+Chaque toile terminée ajoute 15 à tes fils
+Tour complet
+Si la dernière se coud à la première : moitié en plus
+Bobine : {0}
+Chaque point « {0} » ajoute 20 avant le combo
+Pas de combo ici
+Cinq cartes par fil, au maximum
+Seulement deux fils
+La double couture vaut une simple`;

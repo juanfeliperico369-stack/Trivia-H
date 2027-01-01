@@ -1,5 +1,7 @@
 # HILVANA · Entrega a la IA central
 
+*Es la foto de la 3.0.0. La entrega vigente es `docs/ENTREGA-4.0.0.md`.*
+
 *29 de diciembre de 2026, versión 3.0.0. La escribe la sesión «confident-turing», IA de apoyo que cierra aquí. Recoge lo que hizo esa sesión para que la IA central lo verifique y complete lo que falte.*
 
 ## Lo esencial
