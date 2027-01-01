@@ -1,6 +1,7 @@
 # Relevo de HILVANA (nombre provisional) · Cartas para Historias
 
-> **Estado (31‑dic‑2026): versión 4.0.0, «Con aguja y dedal», completa y firmada en la rama `claude/confident-turing-nh28px`.** Esa sesión es ahora la IA central de HILVANA, por pedido del autor (30‑dic). En `main` y en la página sigue la 3.0.0 hasta que el autor dé permiso.
+> **Para la IA central:** empieza por `docs/ENTREGA-4.0.0.md`, con lo hecho, cómo verificarlo y lo que nadie ha comprobado.
+> **Estado (31‑dic‑2026): versión 4.0.0, «Con aguja y dedal», completa y firmada en la rama `claude/confident-turing-nh28px`.** Esa sesión cerró el 1‑ene‑2027, por pedido del autor. En `main` y en la página sigue la 3.0.0 hasta que el autor dé permiso.
 > **Lo nuevo (4.0.0):** `juego/aguja.js` (hilvanar con el dedo, teclado y control de juegos), `juego/telas.js` y `juego/telar.js` («El telar»: remiendos y telas mordidas) y el modo en grupo «Polilla infiltrada» (`mesa.js`). De dónde salieron las ideas: `docs/REFERENCIAS.md`. El juego entero: `docs/REPORTE-COMPLETO.md`. Lo de la 3.0.0 (`luz.js`, reglas por tomo): `docs/ENTREGA-IA-CENTRAL.md`.
 > **Aprendizaje:** tras un deslizamiento rápido, Chrome se come el toque siguiente; `aguja.js` lo da por su cuenta durante un segundo. No lo quites. Y como el dedo cose, desde las cartas no se puede bajar la pantalla: `cabe()` acomoda la mano para que siempre se vea entera.
 > **No muevas:** las cartas 0 a 49 de `contenido.js` (la campaña sale de ellas); las del mazo «Del barrio» van de la 50 en adelante. Si tocas `hilos.js`, corre `semillas.js` y `medir.js`; si tocas `telas.js`, `medir-telar.js`.
